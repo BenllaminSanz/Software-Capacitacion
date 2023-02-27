@@ -1,3 +1,4 @@
+//Clase con los metodos de consulta que se hacen a la tabla Usuario
 package Model;
 
 import java.sql.Connection;
@@ -7,6 +8,7 @@ import java.sql.SQLException;
 
 public class ConsultasLogin extends Conexion {
 
+    //Consulta de los datos en la tabla Usuario de la base de datos
     public boolean iniciar(Usuario usr) {
         PreparedStatement ps = null;
         ResultSet rs = null;
@@ -17,7 +19,9 @@ public class ConsultasLogin extends Conexion {
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, usr.getUsername());
+            System.out.println(usr.getUsername());
             ps.setString(2, usr.getPassword());
+            System.out.println(usr.getPassword());
             rs = ps.executeQuery();
 
             if (rs.next()) {

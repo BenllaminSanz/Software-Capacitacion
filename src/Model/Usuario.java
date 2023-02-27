@@ -1,3 +1,4 @@
+//Modelo de la Tabla Usuario
 package Model;
 
 public class Usuario {
@@ -55,6 +56,4 @@ public class Usuario {
     public void setRegistrado_por(String registrado_por) {
         this.registrado_por = registrado_por;
     }
-    
-    
 }

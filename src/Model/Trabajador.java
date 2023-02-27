@@ -1,18 +1,22 @@
-//Creacion de la clase Trabajador
+//Modelo de la Tabla Trabajador
 package Model;
-
-import java.sql.Date;
 
 public class Trabajador {
     private String Folio_Trabajador; 
     private String Nombre_Trabajador; 
     private String CURP_Trabajador; 
     private String RFC_Trabajador; 
-    private Date Fecha_Antiguedad; 
-    private String Área_Trabajador; 
-    private String Turno_Trabajador; 
-    private String Puesto_Trabajador;
+    private String IMSS_Trabajador; 
+    private String Fecha_Antiguedad; 
+    private String Nombre_Area; 
+    private int Área_Trabajador;
+    private String Nombre_Turno; 
+    private int Turno_Trabajador;
+    private String Nombre_Puesto; 
+    private int Puesto_Trabajador;
     private Double SalarioDiario_Trabajador;
+    private String Email_Trabajador;
+    private String Tel_Trabajador;
 
     public String getFolio_Trabajador() {
         return Folio_Trabajador;
@@ -46,35 +50,67 @@ public class Trabajador {
         this.RFC_Trabajador = RFC_Trabajador;
     }
 
-    public Date getFecha_Antiguedad() {
+    public String getIMSS_Trabajador() {
+        return IMSS_Trabajador;
+    }
+
+    public void setIMSS_Trabajador(String IMSS_Trabajador) {
+        this.IMSS_Trabajador = IMSS_Trabajador;
+    }
+
+    public String getFecha_Antiguedad() {
         return Fecha_Antiguedad;
     }
 
-    public void setFecha_Antiguedad(Date Fecha_Antiguedad) {
+    public void setFecha_Antiguedad(String Fecha_Antiguedad) {
         this.Fecha_Antiguedad = Fecha_Antiguedad;
     }
 
-    public String getÁrea_Trabajador() {
+    public String getNombre_Area() {
+        return Nombre_Area;
+    }
+
+    public void setNombre_Area(String Nombre_Area) {
+        this.Nombre_Area = Nombre_Area;
+    }
+
+    public int getÁrea_Trabajador() {
         return Área_Trabajador;
     }
 
-    public void setÁrea_Trabajador(String Área_Trabajador) {
+    public void setÁrea_Trabajador(int Área_Trabajador) {
         this.Área_Trabajador = Área_Trabajador;
     }
 
-    public String getTurno_Trabajador() {
+    public String getNombre_Turno() {
+        return Nombre_Turno;
+    }
+
+    public void setNombre_Turno(String Nombre_Turno) {
+        this.Nombre_Turno = Nombre_Turno;
+    }
+
+    public int getTurno_Trabajador() {
         return Turno_Trabajador;
     }
 
-    public void setTurno_Trabajador(String Turno_Trabajador) {
+    public void setTurno_Trabajador(int Turno_Trabajador) {
         this.Turno_Trabajador = Turno_Trabajador;
     }
 
-    public String getPuesto_Trabajador() {
+    public String getNombre_Puesto() {
+        return Nombre_Puesto;
+    }
+
+    public void setNombre_Puesto(String Nombre_Puesto) {
+        this.Nombre_Puesto = Nombre_Puesto;
+    }
+
+    public int getPuesto_Trabajador() {
         return Puesto_Trabajador;
     }
 
-    public void setPuesto_Trabajador(String Puesto_Trabajador) {
+    public void setPuesto_Trabajador(int Puesto_Trabajador) {
         this.Puesto_Trabajador = Puesto_Trabajador;
     }
 
@@ -85,6 +121,20 @@ public class Trabajador {
     public void setSalarioDiario_Trabajador(Double SalarioDiario_Trabajador) {
         this.SalarioDiario_Trabajador = SalarioDiario_Trabajador;
     }
-    
-    
+
+    public String getEmail_Trabajador() {
+        return Email_Trabajador;
+    }
+
+    public void setEmail_Trabajador(String Email_Trabajador) {
+        this.Email_Trabajador = Email_Trabajador;
+    }
+
+    public String getTel_Trabajador() {
+        return Tel_Trabajador;
+    }
+
+    public void setTel_Trabajador(String Tel_Trabajador) {
+        this.Tel_Trabajador = Tel_Trabajador;
+    }
 }

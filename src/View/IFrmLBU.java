@@ -1,0 +1,455 @@
+package View;
+
+import Funtions.CbBoxFuctions;
+import Model.Conexion;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.event.ItemEvent;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.ImageIcon;
+
+public class IFrmLBU extends javax.swing.JInternalFrame {
+
+    public static String x;
+    ImageIcon icon = new ImageIcon(ClassLoader.getSystemResource("Images/IconParkdale.png"));
+
+    public IFrmLBU() {
+        initComponents();
+        x = "x";
+        this.setFrameIcon(icon);
+        consultaTotalLBU();
+        lbName.setHorizontalAlignment(0);
+        lbPropuesto.setHorizontalAlignment(0);
+        lbDiferencia.setHorizontalAlignment(0);
+        lbPlantilla.setHorizontalAlignment(0);
+        lbA.setHorizontalAlignment(0);
+        lbB.setHorizontalAlignment(0);
+        lbC.setHorizontalAlignment(0);
+        lbD.setHorizontalAlignment(0);
+        lbLV.setHorizontalAlignment(0);
+    }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        View_Entregable = new javax.swing.JTabbedPane();
+        View_Resúmen = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jPanel1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        View_LBU = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTable_LBU = new javax.swing.JTable();
+        TbLBU = new javax.swing.JPanel();
+        cb_area = new javax.swing.JComboBox<>();
+        cb_puesto = new javax.swing.JComboBox<>();
+        cb_turno = new javax.swing.JComboBox<>();
+        jButton1 = new javax.swing.JButton();
+        btn_RefreshTabla = new javax.swing.JButton();
+        btn_Imprimir = new javax.swing.JButton();
+        jSeparator1 = new javax.swing.JSeparator();
+        Panel_Resumen_LBU = new javax.swing.JPanel();
+        lbName = new javax.swing.JLabel();
+        lbPropuesto = new javax.swing.JLabel();
+        lbDiferencia = new javax.swing.JLabel();
+        lbPlantilla = new javax.swing.JLabel();
+        lbA = new javax.swing.JLabel();
+        lbB = new javax.swing.JLabel();
+        lbC = new javax.swing.JLabel();
+        lbD = new javax.swing.JLabel();
+        lbLV = new javax.swing.JLabel();
+        jSeparator2 = new javax.swing.JSeparator();
+        jSeparator3 = new javax.swing.JSeparator();
+        jSeparator4 = new javax.swing.JSeparator();
+        jSeparator5 = new javax.swing.JSeparator();
+        jSeparator6 = new javax.swing.JSeparator();
+        jSeparator7 = new javax.swing.JSeparator();
+        jSeparator8 = new javax.swing.JSeparator();
+        jSeparator9 = new javax.swing.JSeparator();
+        Bar_LBU = new javax.swing.JMenuBar();
+        itemReporte = new javax.swing.JMenu();
+        itemLBU = new javax.swing.JMenu();
+        itemRptLBU_PDF = new javax.swing.JMenuItem();
+
+        setClosable(true);
+        setIconifiable(true);
+        setResizable(true);
+        addInternalFrameListener(new javax.swing.event.InternalFrameListener() {
+            public void internalFrameActivated(javax.swing.event.InternalFrameEvent evt) {
+            }
+            public void internalFrameClosed(javax.swing.event.InternalFrameEvent evt) {
+            }
+            public void internalFrameClosing(javax.swing.event.InternalFrameEvent evt) {
+                formInternalFrameClosing(evt);
+            }
+            public void internalFrameDeactivated(javax.swing.event.InternalFrameEvent evt) {
+            }
+            public void internalFrameDeiconified(javax.swing.event.InternalFrameEvent evt) {
+            }
+            public void internalFrameIconified(javax.swing.event.InternalFrameEvent evt) {
+            }
+            public void internalFrameOpened(javax.swing.event.InternalFrameEvent evt) {
+            }
+        });
+
+        jScrollPane1.setBackground(new java.awt.Color(193, 193, 193));
+        jScrollPane1.setBorder(null);
+
+        jPanel1.setLayout(new javax.swing.BoxLayout(jPanel1, javax.swing.BoxLayout.Y_AXIS));
+        jScrollPane1.setViewportView(jPanel1);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel1.setText("Supervisor");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel2.setText("Propuesto");
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel3.setText("Diferencia");
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel4.setText("Plantilla");
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel5.setText("Turno B");
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel6.setText("Turno A");
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel7.setText("Turno C");
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel8.setText("Turno D");
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel9.setText("Turno LV");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(89, 89, 89)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel3)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel4)
+                .addGap(27, 27, 27)
+                .addComponent(jLabel6)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel5)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel7)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel8)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel9)
+                .addGap(73, 73, 73))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel6)
+                    .addComponent(jLabel7)
+                    .addComponent(jLabel8)
+                    .addComponent(jLabel9))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout View_ResúmenLayout = new javax.swing.GroupLayout(View_Resúmen);
+        View_Resúmen.setLayout(View_ResúmenLayout);
+        View_ResúmenLayout.setHorizontalGroup(
+            View_ResúmenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 841, Short.MAX_VALUE)
+        );
+        View_ResúmenLayout.setVerticalGroup(
+            View_ResúmenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(View_ResúmenLayout.createSequentialGroup()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 450, Short.MAX_VALUE))
+        );
+
+        View_Entregable.addTab("Resúmen", View_Resúmen);
+
+        jTable_LBU.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+
+            }
+        ));
+        jScrollPane3.setViewportView(jTable_LBU);
+
+        TbLBU.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        cb_area.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cb_areaItemStateChanged(evt);
+            }
+        });
+        TbLBU.add(cb_area, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 10, 200, -1));
+
+        TbLBU.add(cb_puesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, 200, -1));
+
+        TbLBU.add(cb_turno, new org.netbeans.lib.awtextra.AbsoluteConstraints(415, 10, 110, -1));
+
+        jButton1.setText("Consultar");
+        TbLBU.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 10, 100, -1));
+
+        btn_RefreshTabla.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconRefresh.png"))); // NOI18N
+        TbLBU.add(btn_RefreshTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 0, 30, 30));
+
+        btn_Imprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPrint.png"))); // NOI18N
+        TbLBU.add(btn_Imprimir, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 0, 30, 30));
+
+        jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        TbLBU.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 0, 10, 30));
+
+        javax.swing.GroupLayout View_LBULayout = new javax.swing.GroupLayout(View_LBU);
+        View_LBU.setLayout(View_LBULayout);
+        View_LBULayout.setHorizontalGroup(
+            View_LBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, View_LBULayout.createSequentialGroup()
+                .addGap(0, 0, 0)
+                .addGroup(View_LBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 841, Short.MAX_VALUE)
+                    .addComponent(TbLBU, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+        );
+        View_LBULayout.setVerticalGroup(
+            View_LBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(View_LBULayout.createSequentialGroup()
+                .addComponent(TbLBU, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane3))
+        );
+
+        View_Entregable.addTab("LBU Operativo", View_LBU);
+
+        Panel_Resumen_LBU.setPreferredSize(new java.awt.Dimension(288, 50));
+        Panel_Resumen_LBU.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lbName.setText("Totales");
+        Panel_Resumen_LBU.add(lbName, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 230, -1));
+
+        lbPropuesto.setText("Num...");
+        Panel_Resumen_LBU.add(lbPropuesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 10, 70, -1));
+
+        lbDiferencia.setText("Num...");
+        Panel_Resumen_LBU.add(lbDiferencia, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 10, 70, -1));
+
+        lbPlantilla.setText("Num..");
+        Panel_Resumen_LBU.add(lbPlantilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 10, 70, -1));
+
+        lbA.setText("Num..");
+        Panel_Resumen_LBU.add(lbA, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 10, 70, -1));
+
+        lbB.setText("Num...");
+        Panel_Resumen_LBU.add(lbB, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 10, 60, -1));
+
+        lbC.setText("Num...");
+        Panel_Resumen_LBU.add(lbC, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 10, 60, -1));
+
+        lbD.setText("Num...");
+        Panel_Resumen_LBU.add(lbD, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 10, 70, -1));
+
+        lbLV.setText("Num...");
+        Panel_Resumen_LBU.add(lbLV, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, 70, -1));
+
+        jSeparator2.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        Panel_Resumen_LBU.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 10, 10, 20));
+
+        jSeparator3.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        Panel_Resumen_LBU.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 10, 10, 20));
+
+        jSeparator4.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        Panel_Resumen_LBU.add(jSeparator4, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 10, 10, 20));
+
+        jSeparator5.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        Panel_Resumen_LBU.add(jSeparator5, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 10, 10, 20));
+
+        jSeparator6.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        Panel_Resumen_LBU.add(jSeparator6, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 10, 10, 20));
+
+        jSeparator7.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        Panel_Resumen_LBU.add(jSeparator7, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 10, 10, 20));
+
+        jSeparator8.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        Panel_Resumen_LBU.add(jSeparator8, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 10, 10, 20));
+
+        jSeparator9.setOrientation(javax.swing.SwingConstants.VERTICAL);
+        Panel_Resumen_LBU.add(jSeparator9, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 10, 10, 20));
+
+        itemReporte.setText("Reporte");
+
+        itemLBU.setText("LBU Operativo");
+
+        itemRptLBU_PDF.setText("Via PDF");
+        itemLBU.add(itemRptLBU_PDF);
+
+        itemReporte.add(itemLBU);
+
+        Bar_LBU.add(itemReporte);
+
+        setJMenuBar(Bar_LBU);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(View_Entregable)
+            .addComponent(Panel_Resumen_LBU, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(View_Entregable)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(Panel_Resumen_LBU, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void formInternalFrameClosing(javax.swing.event.InternalFrameEvent evt) {//GEN-FIRST:event_formInternalFrameClosing
+        x = null;
+    }//GEN-LAST:event_formInternalFrameClosing
+
+    private void cb_areaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cb_areaItemStateChanged
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            if (cb_area.getSelectedIndex() > 0) {
+                try {
+                    String idx = CbBoxFuctions.Capturar("area", "idArea",
+                            "Nombre_Area", cb_area.getSelectedItem().toString());
+                    
+                    CbBoxFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
+                            idx, "Nombre_Puesto", cb_puesto);
+                } catch (SQLException ex) {
+                    Logger.getLogger(IFrmLBU.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+        }
+    }//GEN-LAST:event_cb_areaItemStateChanged
+
+    private void consultaTotalLBU() {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Conexion conn = new Conexion();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM view_lbu_total";
+
+        try {
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                lbPropuesto.setText(String.valueOf(rs.getInt("Total_P")));
+                if (rs.getInt("Total_D") == 0) {
+                    lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
+                    lbDiferencia.setFont(new Font(null, Font.BOLD, 12));
+                } else if (rs.getInt("Total_D") < 0) {
+                    lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
+                    lbDiferencia.setForeground(Color.red);
+                } else {
+                    lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
+                    lbDiferencia.setForeground(new Color(0, 153, 0));
+                }
+                lbPlantilla.setText(String.valueOf(rs.getInt("Total_Pl")));
+                lbA.setText(String.valueOf(rs.getInt("A")));
+                lbB.setText(String.valueOf(rs.getInt("B")));
+                lbC.setText(String.valueOf(rs.getInt("C")));
+                lbD.setText(String.valueOf(rs.getInt("D")));
+                lbLV.setText(String.valueOf(rs.getInt("LV")));
+            }
+        } catch (SQLException e) {
+            System.err.println(e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuBar Bar_LBU;
+    private javax.swing.JPanel Panel_Resumen_LBU;
+    public javax.swing.JPanel TbLBU;
+    public javax.swing.JTabbedPane View_Entregable;
+    public javax.swing.JPanel View_LBU;
+    public javax.swing.JPanel View_Resúmen;
+    public javax.swing.JButton btn_Imprimir;
+    public javax.swing.JButton btn_RefreshTabla;
+    public javax.swing.JComboBox<String> cb_area;
+    public javax.swing.JComboBox<String> cb_puesto;
+    public javax.swing.JComboBox<String> cb_turno;
+    public javax.swing.JMenu itemLBU;
+    private javax.swing.JMenu itemReporte;
+    public javax.swing.JMenuItem itemRptLBU_PDF;
+    public javax.swing.JButton jButton1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    public javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
+    private javax.swing.JSeparator jSeparator3;
+    private javax.swing.JSeparator jSeparator4;
+    private javax.swing.JSeparator jSeparator5;
+    private javax.swing.JSeparator jSeparator6;
+    private javax.swing.JSeparator jSeparator7;
+    private javax.swing.JSeparator jSeparator8;
+    private javax.swing.JSeparator jSeparator9;
+    public javax.swing.JTable jTable_LBU;
+    public javax.swing.JLabel lbA;
+    public javax.swing.JLabel lbB;
+    public javax.swing.JLabel lbC;
+    public javax.swing.JLabel lbD;
+    public javax.swing.JLabel lbDiferencia;
+    public javax.swing.JLabel lbLV;
+    private javax.swing.JLabel lbName;
+    public javax.swing.JLabel lbPlantilla;
+    public javax.swing.JLabel lbPropuesto;
+    // End of variables declaration//GEN-END:variables
+}

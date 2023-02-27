@@ -8,7 +8,7 @@ public class Conexion {
     //Variables para iniciar la conexion 
     //Variables locales
     //Posible cambio a un servidor de la empresa (Necesita asesoria)
-    private final String Base = "treiningsystem";
+    private final String Base = "sistema_capacitacion";
     private final String URL = "jdbc:mysql://localhost:3306/"+Base;
     private final String User = "root";
     private final String Password = "root";
@@ -19,7 +19,6 @@ public class Conexion {
         try{
             Class.forName("com.mysql.cj.jdbc.Driver");
             con = DriverManager.getConnection(URL, User, Password);
-            System.out.println("Conexíon Existosa");
         }catch(ClassNotFoundException | SQLException e){
             System.err.println(e);
         }
