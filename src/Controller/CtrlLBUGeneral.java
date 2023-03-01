@@ -124,6 +124,7 @@ public class CtrlLBUGeneral implements ActionListener {
         task.addPropertyChangeListener((evt) -> {
             if ("progress".equals(evt.getPropertyName())) {
                 int progress = (Integer) evt.getNewValue();
+                System.out.println(progress);
                 frm.jProgressBar.setValue(progress);
             }
         });

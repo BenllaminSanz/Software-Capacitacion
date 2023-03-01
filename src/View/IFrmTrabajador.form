@@ -137,24 +137,6 @@
             </MenuItem>
           </SubComponents>
         </Menu>
-        <Menu class="javax.swing.JMenu" name="Menu_BajasTrabajador">
-          <Properties>
-            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/Images/IconMinus.png"/>
-            </Property>
-            <Property name="text" type="java.lang.String" value="Bajas"/>
-          </Properties>
-          <SubComponents>
-            <Menu class="javax.swing.JMenu" name="Menu_Lista_Tb_Baja">
-              <Properties>
-                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/Images/IconList.png"/>
-                </Property>
-                <Property name="text" type="java.lang.String" value="Listar Bajas"/>
-              </Properties>
-            </Menu>
-          </SubComponents>
-        </Menu>
       </SubComponents>
     </Menu>
   </NonVisualComponents>

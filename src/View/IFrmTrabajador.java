@@ -47,8 +47,6 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         Menu_NuevosTrabajadores = new javax.swing.JMenu();
         Item_TrabajadoresExcel = new javax.swing.JMenuItem();
         Item_Lista_Nuevos_Tbr = new javax.swing.JMenuItem();
-        Menu_BajasTrabajador = new javax.swing.JMenu();
-        Menu_Lista_Tb_Baja = new javax.swing.JMenu();
 
         ItemAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         ItemAgregar.setText("Agregar");
@@ -250,15 +248,6 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
 
         Bar_Trabajador.add(Menu_NuevoTrabajador);
 
-        Menu_BajasTrabajador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
-        Menu_BajasTrabajador.setText("Bajas");
-
-        Menu_Lista_Tb_Baja.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconList.png"))); // NOI18N
-        Menu_Lista_Tb_Baja.setText("Listar Bajas");
-        Menu_BajasTrabajador.add(Menu_Lista_Tb_Baja);
-
-        Bar_Trabajador.add(Menu_BajasTrabajador);
-
         setJMenuBar(Bar_Trabajador);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -295,8 +284,6 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem Item_Lista_Nuevos_Tbr;
     public javax.swing.JMenuItem Item_NuevoTrabajador;
     public javax.swing.JMenuItem Item_TrabajadoresExcel;
-    private javax.swing.JMenu Menu_BajasTrabajador;
-    private javax.swing.JMenu Menu_Lista_Tb_Baja;
     public javax.swing.JMenu Menu_NuevoTrabajador;
     private javax.swing.JMenu Menu_NuevosTrabajadores;
     private javax.swing.JPanel Panel_Atajos;
