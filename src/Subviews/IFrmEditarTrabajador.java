@@ -52,7 +52,6 @@ public class IFrmEditarTrabajador extends javax.swing.JInternalFrame {
         jLabel12 = new javax.swing.JLabel();
         jTextField3 = new javax.swing.JTextField();
 
-        setBackground(new java.awt.Color(175, 196, 174));
         setClosable(true);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setFrameIcon(null);

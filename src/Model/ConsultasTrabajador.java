@@ -3,6 +3,8 @@ package Model;
 
 import Funtions.CbBoxFuctions;
 import Funtions.DateTools;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.sql.Connection;
@@ -13,10 +15,14 @@ import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
@@ -184,7 +190,6 @@ public class ConsultasTrabajador extends Conexion {
     }
 
     //Funcion de Registro para Trabajadores a travez de archivo Excel
-    //**Lee las id no lee los textos, no es funcional para el usuario**//
     public boolean cargarExcel(String file) throws IOException, SQLException, ParseException, InvalidFormatException {
         PreparedStatement ps;
         Connection con = getConnection();
@@ -193,52 +198,44 @@ public class ConsultasTrabajador extends Conexion {
         String sql = "INSERT INTO `trabajador`\n"
                 + "(`Folio_Trabajador`, `Nombre_Trabajador`,`CURP_Trabajador`,\n"
                 + "`RFC_Trabajador`,`IMSS_Trabajador`,`Fecha_Antiguedad`,\n"
-                + "`puesto_area_idArea`,`puesto_idPuesto`,`turno_idTurno`,\n"
                 + "`SalarioDiario_Trabajador`,`Email_Trabajador`,`Teléfono_Trabajador`)\n"
-                + "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
+                + "VALUES (?,?,?,?,?,?,?,?,?)";
 
         String consulta = "SELECT `trabajador`.`Folio_Trabajador`"
                 + "FROM `trabajador` "
                 + "WHERE `trabajador`.`Folio_Trabajador` = ?;";
 
         try {
-            XSSFWorkbook wb = new XSSFWorkbook(file);
-            XSSFSheet hoja = wb.getSheetAt(0);
+            Sheet hoja = getWorkbook(file);
             int numFilas = hoja.getLastRowNum();
-            System.out.println(numFilas);
-
-            for (int a = 0; a <= numFilas; a++) {
+            for (int a = 3; a <= numFilas; a++) {
                 Row fila = hoja.getRow(a);
-
-                ps = con.prepareStatement(consulta);
-                ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
-                System.out.println(fila.getCell(0).getNumericCellValue());
-//                String folio = String.valueOf(fila.getCell(0).getNumericCellValue());
-                rs = ps.executeQuery();
-
-                if (rs.next()) {
-//                    modificarExcel(folio, fila);
-
+                int folio = (int) fila.getCell(0).getNumericCellValue();
+                if (folio == 0.0) {
+                    break;
                 } else {
-                    ps = con.prepareStatement(sql);
+
+                    ps = con.prepareStatement(consulta);
                     ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
-                    ps.setString(2, fila.getCell(1).getStringCellValue());
-                    ps.setString(3, fila.getCell(2).getStringCellValue());
-                    ps.setString(4, fila.getCell(3).getStringCellValue());
-                    ps.setInt(5, (int) fila.getCell(4).getNumericCellValue());
-                    Cell celda1 = fila.getCell(5);
-                    ps.setString(6, DateTools.ExceltoMySQLfromCell(celda1));
-                    ps.setString(7, CbBoxFuctions.Capturar(
-                            "area", "idArea", "Nombre_Area", fila.getCell(6).getStringCellValue()));
-                    ps.setString(8, CbBoxFuctions.Capturar(
-                            "puesto", "idPuesto", "Nombre_Puesto", fila.getCell(7).getStringCellValue()));
-                    ps.setString(9, CbBoxFuctions.Capturar(
-                            "turno", "idTurno", "Nombre_Turno", fila.getCell(8).getStringCellValue()));
-                    ps.setString(10, cmbDec(fila.getCell(9)));
-                    ps.setString(11, fila.getCell(10).getStringCellValue());
-                    ps.setString(12, String.valueOf(fila.getCell(11).getNumericCellValue()));
-                    ps.execute();
-                    registros++;
+                    System.out.println(fila.getCell(0).getNumericCellValue());
+                    rs = ps.executeQuery();
+
+                    if (rs.next()) {
+                    } else {
+                        ps = con.prepareStatement(sql);
+                        ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
+                        ps.setString(2, fila.getCell(1).getStringCellValue());
+                        ps.setString(3, fila.getCell(8).getStringCellValue());
+                        ps.setString(4, fila.getCell(11).getStringCellValue());
+                        ps.setInt(5, (int) fila.getCell(12).getNumericCellValue());
+                        Cell celda1 = fila.getCell(5);
+                        ps.setString(6, DateTools.ExceltoMySQLfromCell(celda1));
+                        ps.setString(7, cmbDec(fila.getCell(3)));
+                        ps.setString(8, fila.getCell(15).getStringCellValue());
+                        ps.setString(9, fila.getCell(16).getStringCellValue());
+                        ps.execute();
+                        registros++;
+                    }
                 }
             }
             return true;
@@ -306,6 +303,24 @@ public class ConsultasTrabajador extends Conexion {
         DecimalFormat formato = new DecimalFormat("#.00");
         String a = formato.format(cell.getNumericCellValue());
         return a;
+    }
+
+    public static Sheet getWorkbook(String fileName) throws IOException, InvalidFormatException {
+        File file = new File(fileName);
+        String name = file.toString();
+        Workbook workbook = WorkbookFactory.create(file);
+
+        Sheet hoja = null;
+        try (FileInputStream inputStream = new FileInputStream(name)) {
+            if (fileName.toLowerCase().endsWith(".xlsx")) {
+                workbook = new XSSFWorkbook(inputStream);
+                hoja = workbook.getSheetAt(0);
+            } else if (fileName.toLowerCase().endsWith(".xls")) {
+                workbook = new HSSFWorkbook(inputStream);
+                hoja = workbook.getSheetAt(0);
+            }
+        }
+        return hoja;
     }
 
     //Metodo Original

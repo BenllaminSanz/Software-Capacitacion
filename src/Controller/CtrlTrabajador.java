@@ -124,18 +124,28 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             int select = jf.showOpenDialog(frm);
 
             if (select == JFileChooser.APPROVE_OPTION) {
-                archivo = jf.getSelectedFile();
-                String ruta = archivo.getAbsolutePath();
-                try {
-                    if (modC.cargarExcel(ruta)) {
-                        int registros = modC.registros;
-                        JOptionPane.showMessageDialog(null,
-                                "Carga de exitosa, " + registros + " registros nuevos.");
-                        actualizar();
+
+                int option = JOptionPane.showConfirmDialog(null, 
+                        "Recuerda cerrar el archivo de consulta antes", "Confirmación", 
+                        JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+                if (option == JOptionPane.OK_OPTION) {
+                    archivo = jf.getSelectedFile();
+                    String ruta = archivo.getAbsolutePath();
+                    try {
+                        if (modC.cargarExcel(ruta)) {
+                            int registros = modC.registros;
+                            JOptionPane.showMessageDialog(null,
+                                    "Carga de exitosa, " + registros + " registros nuevos.");
+                            actualizar();
+                        }
+                    } catch (IOException | SQLException | ParseException | InvalidFormatException ex) {
+                        JOptionPane.showMessageDialog(null, "Error al cargar archivo: " + ex);
                     }
-                } catch (IOException | SQLException | ParseException | InvalidFormatException ex) {
-                    JOptionPane.showMessageDialog(null, "Error al cargar archivo: " + ex);
+                } else if (option == JOptionPane.CANCEL_OPTION) {
+
                 }
+
             }
         }
 

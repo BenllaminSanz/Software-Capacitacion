@@ -231,9 +231,11 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         Menu_NuevoTrabajador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         Menu_NuevoTrabajador.setText("Nuevo(s)");
 
+        Item_NuevoTrabajador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         Item_NuevoTrabajador.setText("Trabajador");
         Menu_NuevoTrabajador.add(Item_NuevoTrabajador);
 
+        Menu_NuevosTrabajadores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         Menu_NuevosTrabajadores.setText("Trabajadores");
 
         Item_TrabajadoresExcel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconExcel.png"))); // NOI18N
