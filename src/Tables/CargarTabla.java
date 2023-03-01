@@ -37,7 +37,6 @@ public class CargarTabla {
     public static ResultSet rs = null;
     public static Conexion conn = new Conexion();
 
-    //Carga una lista estandar de la tabla trabajador
     public static List<Trabajador> cargarTablaTrabajador() throws ParseException {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -279,7 +278,6 @@ public class CargarTabla {
         return lbu;
     }
 
-    //Carga una lista con los datos que recibe
     public static List<Trabajador> buscarTablaTrabajador(String texto) {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -325,7 +323,6 @@ public class CargarTabla {
         return trabajador;
     }
 
-    //Carga una lista con los datos que recibe
     public static List<Bajas> buscarTablaBajas(String texto) {
         List<Bajas> bajas = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -535,7 +532,6 @@ public class CargarTabla {
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_Trabajador);
     }
 
-    //Metodo para definir el diseño de la tabla bajas
     public static void disignBajas(IFrmTrabajador frm) throws ParseException {
         //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
         //por el metodo cargarTablaBajas
