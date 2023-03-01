@@ -23,6 +23,8 @@ public class CargarDatosTask extends SwingWorker<Void, MenuItem> {
     @Override
     protected Void doInBackground() throws Exception {
         List<LBU> lbu = CargarTabla.cargarTablaLBUResumen();
+        int progress = 0;
+        int total = lbu.size();
         for (LBU l : lbu) {
             mod.setId_Supervisor(l.getId_Supervisor());
             List<Puesto> lbuP = CargarTabla.cargarTablaPuesto(mod);
@@ -37,6 +39,9 @@ public class CargarDatosTask extends SwingWorker<Void, MenuItem> {
                     l.getSupervisor_Plantilla(), l.getTurnoA(), l.getTurnoB(), l.getTurnoC(),
                     l.getTurnoD(), l.getTurnoLV(), null, submenuArray);
             publish(menu);
+            int percentComplete = (int) ((double) progress / total * 100);
+            setProgress(percentComplete);
+            progress++;
         }
         return null;
     }

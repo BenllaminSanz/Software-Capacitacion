@@ -124,10 +124,11 @@ public class CtrlLBUGeneral implements ActionListener {
         task.addPropertyChangeListener((evt) -> {
             if ("progress".equals(evt.getPropertyName())) {
                 int progress = (Integer) evt.getNewValue();
-                System.out.println(progress);
                 frm.jProgressBar.setValue(progress);
             }
         });
+        // Establecer el valor máximo de la barra de progreso
+        frm.jProgressBar.setMaximum(100);
         task.execute();
         frm.jProgressBar.setVisible(true);
     }
