@@ -10,8 +10,8 @@ import javax.swing.JProgressBar;
 import static javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE;
 
 public class CargaDialog extends JDialog {
-    private JProgressBar progressBar;
-    private JLabel label;
+    private final JProgressBar progressBar;
+    private final JLabel label;
 
     public CargaDialog(Frame parent) {
         super(parent, true); // Modal

@@ -206,22 +206,21 @@ public class ConsultasTrabajador extends Conexion {
                 + "WHERE `trabajador`.`Folio_Trabajador` = ?;";
 
         try {
-            CargaDialog cargaDialog = new CargaDialog(null);
-            cargaDialog.setVisible(true); // Muestra la ventana de diálogo
-            
             Sheet hoja = getWorkbook(file);
             int numFilas = hoja.getLastRowNum();
 
+            CargaDialog cargaDialog = new CargaDialog(null);
+            cargaDialog.setVisible(true);
+
             for (int a = 3; a <= numFilas; a++) {
                 Row fila = hoja.getRow(a);
+                System.out.println(fila.getCell(0).getNumericCellValue());
                 String folio = String.valueOf(fila.getCell(0).getNumericCellValue());
                 if ("0.0".equals(folio)) {
                     break;
                 } else {
-
                     ps = con.prepareStatement(consulta);
                     ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
-                    System.out.println(fila.getCell(0).getNumericCellValue());
                     rs = ps.executeQuery();
 
                     if (rs.next()) {
@@ -240,10 +239,6 @@ public class ConsultasTrabajador extends Conexion {
                         ps.setString(9, fila.getCell(16).getStringCellValue());
                         ps.execute();
                         registros++;
-
-                        int progreso = (a - 3) * 100 / (numFilas - 3);
-                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
-                        cargaDialog.setProgreso(progreso);
                     }
                 }
             }
@@ -336,11 +331,4 @@ public class ConsultasTrabajador extends Conexion {
         }
         return hoja;
     }
-
-    //Metodo Original
-//    private static String cmbDec(Cell cell) {
-//        DecimalFormat formato = new DecimalFormat("#.00");
-//        String a = formato.format((double) cell.getNumericCellValue());
-//        return a;
-//    }
 }
