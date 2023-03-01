@@ -64,6 +64,9 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         btn_RefreshTabla = new javax.swing.JButton();
         btn_Imprimir = new javax.swing.JButton();
         jSeparator1 = new javax.swing.JSeparator();
+        jPanel3 = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
         Panel_Resumen_LBU = new javax.swing.JPanel();
         lbName = new javax.swing.JLabel();
         lbPropuesto = new javax.swing.JLabel();
@@ -261,6 +264,38 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
 
         View_Entregable.addTab("LBU Operativo", View_LBU);
 
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {},
+                {},
+                {},
+                {}
+            },
+            new String [] {
+
+            }
+        ));
+        jScrollPane2.setViewportView(jTable1);
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 829, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(76, Short.MAX_VALUE))
+        );
+
+        View_Entregable.addTab("Supervisores", jPanel3);
+
         Panel_Resumen_LBU.setPreferredSize(new java.awt.Dimension(288, 50));
         Panel_Resumen_LBU.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -437,8 +472,10 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel9;
     public javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     public javax.swing.JProgressBar jProgressBar;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
@@ -449,6 +486,7 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     private javax.swing.JSeparator jSeparator7;
     private javax.swing.JSeparator jSeparator8;
     private javax.swing.JSeparator jSeparator9;
+    private javax.swing.JTable jTable1;
     public javax.swing.JTable jTable_LBU;
     public javax.swing.JLabel lbA;
     public javax.swing.JLabel lbB;
