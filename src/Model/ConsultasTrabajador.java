@@ -1,6 +1,7 @@
 //Consultas SQL para la clase Trabajador
 package Model;
 
+import Funtions.CargaDialog;
 import Funtions.CbBoxFuctions;
 import Funtions.DateTools;
 import java.io.File;
@@ -23,7 +24,6 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
-import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class ConsultasTrabajador extends Conexion {
@@ -206,12 +206,16 @@ public class ConsultasTrabajador extends Conexion {
                 + "WHERE `trabajador`.`Folio_Trabajador` = ?;";
 
         try {
+            CargaDialog cargaDialog = new CargaDialog(null);
+            cargaDialog.setVisible(true); // Muestra la ventana de diálogo
+            
             Sheet hoja = getWorkbook(file);
             int numFilas = hoja.getLastRowNum();
+
             for (int a = 3; a <= numFilas; a++) {
                 Row fila = hoja.getRow(a);
-                int folio = (int) fila.getCell(0).getNumericCellValue();
-                if (folio == 0.0) {
+                String folio = String.valueOf(fila.getCell(0).getNumericCellValue());
+                if ("0.0".equals(folio)) {
                     break;
                 } else {
 
@@ -221,6 +225,7 @@ public class ConsultasTrabajador extends Conexion {
                     rs = ps.executeQuery();
 
                     if (rs.next()) {
+                        modificarExcel(folio, fila);
                     } else {
                         ps = con.prepareStatement(sql);
                         ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
@@ -235,6 +240,10 @@ public class ConsultasTrabajador extends Conexion {
                         ps.setString(9, fila.getCell(16).getStringCellValue());
                         ps.execute();
                         registros++;
+
+                        int progreso = (a - 3) * 100 / (numFilas - 3);
+                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
+                        cargaDialog.setProgreso(progreso);
                     }
                 }
             }
@@ -255,32 +264,37 @@ public class ConsultasTrabajador extends Conexion {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
-        String sql = "UPDATE `trabajador`\n"
-                + "SET\n"
+        String sql = "UPDATE `trabajador` SET\n"
                 + "`Nombre_Trabajador` = ?,`CURP_Trabajador` = ?,\n"
                 + "`RFC_Trabajador` = ?,`IMSS_Trabajador` = ?,`Fecha_Antiguedad` = ?,\n"
-                + "`puesto_area_idArea` = ?,`puesto_idPuesto` = ?,`turno_idTurno` = ?,\n"
                 + "`SalarioDiario_Trabajador` = ?,`Email_Trabajador` = ?,`Teléfono_Trabajador` = ?\n"
                 + "WHERE `Folio_Trabajador` = ?";
 
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, fila.getCell(1).getStringCellValue());
-            ps.setString(2, fila.getCell(2).getStringCellValue());
-            ps.setString(3, fila.getCell(3).getStringCellValue());
-            ps.setInt(4, (int) fila.getCell(4).getNumericCellValue());
+            ps.setString(2, fila.getCell(8).getStringCellValue());
+            ps.setString(3, fila.getCell(11).getStringCellValue());
+            ps.setInt(4, (int) fila.getCell(12).getNumericCellValue());
             Cell celda1 = fila.getCell(5);
             ps.setString(5, DateTools.ExceltoMySQLfromCell(celda1));
-            ps.setString(6, CbBoxFuctions.Capturar(
-                    "area", "idArea", "Nombre_Area", fila.getCell(6).getStringCellValue()));
-            ps.setString(7, CbBoxFuctions.Capturar(
-                    "puesto", "idPuesto", "Nombre_Puesto", fila.getCell(7).getStringCellValue()));
-            ps.setString(8, CbBoxFuctions.Capturar(
-                    "turno", "idTurno", "Nombre_Turno", fila.getCell(8).getStringCellValue()));
-            ps.setString(9, cmbDec(fila.getCell(9)));
-            ps.setString(10, fila.getCell(10).getStringCellValue());
-            ps.setString(11, fila.getCell(11).getStringCellValue());
-            ps.setString(12, String.valueOf(fila.getCell(0).getNumericCellValue()));
+            ps.setString(6, cmbDec(fila.getCell(3)));
+            ps.setString(7, fila.getCell(15).getStringCellValue());
+            Cell celda = fila.getCell(16);
+            if (celda != null) {
+                switch (celda.getCellTypeEnum()) {
+                    case NUMERIC:
+                        ps.setInt(8, (int) fila.getCell(16).getNumericCellValue());
+                        break;
+                    case STRING:
+                        ps.setString(8, fila.getCell(15).getStringCellValue());
+                        break;
+                    default:
+                        ps.setString(8, "");
+                        break;
+                }
+            }
+            ps.setInt(9, (int) fila.getCell(0).getNumericCellValue());
             ps.execute();
             return true;
         } catch (SQLException e) {

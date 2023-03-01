@@ -125,14 +125,15 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
 
             if (select == JFileChooser.APPROVE_OPTION) {
 
-                int option = JOptionPane.showConfirmDialog(null, 
-                        "Recuerda cerrar el archivo de consulta antes", "Confirmación", 
-                        JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+                int option = JOptionPane.showConfirmDialog(null,
+                        "Recuerda guardar y cerrar el archivo Excel antes de hacer la carga...", "Confirmación",
+                        JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
 
                 if (option == JOptionPane.OK_OPTION) {
                     archivo = jf.getSelectedFile();
                     String ruta = archivo.getAbsolutePath();
                     try {
+
                         if (modC.cargarExcel(ruta)) {
                             int registros = modC.registros;
                             JOptionPane.showMessageDialog(null,

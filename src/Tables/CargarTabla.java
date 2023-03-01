@@ -6,6 +6,7 @@ import Model.Bajas;
 import Model.Conexion;
 import Model.LBU;
 import Model.Puesto;
+import Model.Supervisor;
 import Model.Trabajador;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
@@ -236,6 +237,31 @@ public class CargarTabla {
             }
         }
         return lbu;
+    }
+
+    public static List<Supervisor> cargarTablaSupervisor() throws ParseException {
+        List<Supervisor> supervisor = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "Select * from view_supervisor";
+
+        try {
+
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Supervisor tbr = new Supervisor();
+                tbr.setNombre_supervisor(rs.getString("Nombre_Supervisor"));
+                tbr.setPropuesto_trabajadores(rs.getInt("Propuesto_Trabajadores"));
+                tbr.setNombre_area(rs.getString("Nombre_Area"));
+                tbr.setNombre_turno(rs.getString("Nombre_Turno"));
+                supervisor.add(tbr);
+            }
+        } catch (SQLException e) {
+            System.err.println(e);
+        }
+        return supervisor;
     }
 
     public static List<Puesto> cargarTablaPuesto(LBU modr) {
@@ -532,6 +558,33 @@ public class CargarTabla {
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_Trabajador);
     }
 
+    public static void disignTrabajadorB(IFrmTrabajador frm, String texto) {
+        //Modelo de la tabla personaliza de trabajador
+        TableTrabajador Ttbr = new TableTrabajador(CargarTabla.buscarTablaTrabajador(texto));
+        frm.jTable_Trabajadores.setModel(Ttbr);
+
+        JTableHeader header = frm.jTable_Trabajadores.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(300);
+        colum.getColumn(2).setPreferredWidth(200);
+        colum.getColumn(3).setPreferredWidth(170);
+        colum.getColumn(4).setPreferredWidth(100);
+        colum.getColumn(5).setPreferredWidth(200);
+        colum.getColumn(6).setPreferredWidth(90);
+        colum.getColumn(7).setPreferredWidth(300);
+        colum.getColumn(8).setPreferredWidth(60);
+
+        TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
+        frm.jTable_Trabajadores.setRowSorter(sorter);
+        frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        //Asignamos un MenuPop en la tabla
+        frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_Trabajador);
+    }
+
     public static void disignBajas(IFrmTrabajador frm) throws ParseException {
         //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
         //por el metodo cargarTablaBajas
@@ -566,33 +619,6 @@ public class CargarTabla {
         frm.jTable_Bajas.setComponentPopupMenu(frm.PopMenu_Baja);
     }
 
-    public static void disignTrabajadorB(IFrmTrabajador frm, String texto) {
-        //Modelo de la tabla personaliza de trabajador
-        TableTrabajador Ttbr = new TableTrabajador(CargarTabla.buscarTablaTrabajador(texto));
-        frm.jTable_Trabajadores.setModel(Ttbr);
-
-        JTableHeader header = frm.jTable_Trabajadores.getTableHeader();
-        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
-                JLabel.CENTER);
-
-        TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
-        colum.getColumn(0).setPreferredWidth(60);
-        colum.getColumn(1).setPreferredWidth(300);
-        colum.getColumn(2).setPreferredWidth(200);
-        colum.getColumn(3).setPreferredWidth(170);
-        colum.getColumn(4).setPreferredWidth(100);
-        colum.getColumn(5).setPreferredWidth(200);
-        colum.getColumn(6).setPreferredWidth(90);
-        colum.getColumn(7).setPreferredWidth(300);
-        colum.getColumn(8).setPreferredWidth(60);
-
-        TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
-        frm.jTable_Trabajadores.setRowSorter(sorter);
-        frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        //Asignamos un MenuPop en la tabla
-        frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_Trabajador);
-    }
-    
     public static void disignBajasB(IFrmTrabajador frm, String texto) throws ParseException {
         //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
         //por el metodo cargarTablaBajas
@@ -687,6 +713,32 @@ public class CargarTabla {
 
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Tlbu);
         frm.setRowSorter(sorter);
+    }
+
+    public static void disignSupervisor(IFrmLBU frm) throws ParseException{
+        //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
+        //por el metodo cargarTablaBajas
+        TableSupervisor Ttbr = new TableSupervisor(CargarTabla.cargarTablaSupervisor());
+        //Definimos el modelo a jTable1 en la vista
+        frm.jTable1.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable1.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable1.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(300);
+        colum.getColumn(2).setPreferredWidth(100);
+        colum.getColumn(3).setPreferredWidth(200);
+
+        ToolTipManager.sharedInstance().registerComponent(frm.jTable1);
+
+        TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
+        frm.jTable1.setRowSorter(sorter);
+        frm.jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
 
     public static DefaultTableCellRenderer createTooltipRenderer() {

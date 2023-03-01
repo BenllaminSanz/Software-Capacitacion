@@ -35,7 +35,7 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.btn_Imprimir.addActionListener(this);
     }
 
-    public void iniciar() {
+    public void iniciar() throws ParseException {
         frm.setResizable(false);
         frm.setTitle("LBU Operativo");
         frm.cb_area.addItem("Todas las áreas...");
@@ -45,6 +45,7 @@ public class CtrlLBUGeneral implements ActionListener {
         CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
         CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
         CargarTabla.disignLBU(frm, mod);
+        CargarTabla.disignSupervisor(frm);
         execute();
         frm.repaint();
     }
