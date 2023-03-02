@@ -208,8 +208,8 @@ public class ConsultasTrabajador extends Conexion {
             Sheet hoja = getWorkbook(file);
             int numFilas = hoja.getLastRowNum();
 
-            CargaDialog cargaDialog = new CargaDialog(null);
-            cargaDialog.setVisible(true);
+//            CargaDialog cargaDialog = new CargaDialog(null);
+//            cargaDialog.setVisible(true);
 
             for (int a = 3; a <= numFilas; a++) {
                 Row fila = hoja.getRow(a);
@@ -226,8 +226,8 @@ public class ConsultasTrabajador extends Conexion {
 
                     if (rs.next()) {
                         modificarExcel(folio, fila);
-                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
-                        cargaDialog.setProgreso(progreso);
+//                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
+//                        cargaDialog.setProgreso(progreso);
                     } else {
                         ps = con.prepareStatement(sql);
                         ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
@@ -242,8 +242,8 @@ public class ConsultasTrabajador extends Conexion {
                         ps.setString(9, fila.getCell(16).getStringCellValue());
                         ps.execute();
                         registros++;
-                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
-                        cargaDialog.setProgreso(progreso);
+//                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
+//                        cargaDialog.setProgreso(progreso);
                     }
                 }
             }

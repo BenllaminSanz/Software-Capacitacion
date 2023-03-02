@@ -9,20 +9,20 @@ public class Conexion {
 
     //Variables para iniciar la conexion 
     //Variables locales
+    static Connection conn;
     static String bd = "sistema_capacitacion";
-    static String url = "jdbc:mysql://10.102.128.63/" + bd;
+    static String url = "jdbc:mysql://10.102.128.63:3306/" + bd;
     static String user = "sc.admin";
-    static String pass = "root";
-    private Connection con = null;
+    static String password = "root";
 
     public Connection getConnection() {
         //Intento de conexion a la base de datos
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            con = DriverManager.getConnection(url, user, pass);
+            conn = DriverManager.getConnection(url, user, password);
         } catch (ClassNotFoundException | SQLException e) {
             System.err.println(e);
         }
-        return con;
+        return conn;
     }
 }

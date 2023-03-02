@@ -33,6 +33,7 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.jButton1.addActionListener(this);
         frm.btn_RefreshTabla.addActionListener(this);
         frm.btn_Imprimir.addActionListener(this);
+        frm.itemRptLBU_PDF.addActionListener(this);
     }
 
     public void iniciar() throws ParseException {
@@ -117,6 +118,18 @@ public class CtrlLBUGeneral implements ActionListener {
 
         if (e.getSource() == frm.btn_RefreshTabla) {
             actualizar();
+        }
+
+        if (e.getSource() == frm.itemRptLBU_PDF) {
+            try {
+                if (Generator_PDF.LBUOperativo()) {
+
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al generar documento");
+                }
+            } catch (ParseException ex) {
+                Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
+            }
         }
     }
 

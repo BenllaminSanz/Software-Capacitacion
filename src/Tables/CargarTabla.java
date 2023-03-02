@@ -42,7 +42,7 @@ public class CargarTabla {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        String sql = "Select * from view_trabajador ";
+        String sql = "Select * from view_trabajador";
 
         try {
 
@@ -64,7 +64,7 @@ public class CargarTabla {
                 trabajador.add(tbr);
             }
         } catch (SQLException e) {
-            System.err.println(e);
+            System.err.println("Error al cargar tabla trabajador: "+e);
         }
         return trabajador;
     }
@@ -97,7 +97,7 @@ public class CargarTabla {
                 bajas.add(tbr);
             }
         } catch (SQLException e) {
-            System.err.println(e);
+            System.err.println("Error al cargar tabla bajas: "+e);
         }
         return bajas;
     }
@@ -106,7 +106,7 @@ public class CargarTabla {
         List<LBU> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        String sql = "Select * from view_lbu order by idArea, id_puesto, id_Turno";
+        String sql = "Select * from view_lbu";
 
         try {
 
