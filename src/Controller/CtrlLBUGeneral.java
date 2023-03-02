@@ -59,15 +59,10 @@ public class CtrlLBUGeneral implements ActionListener {
             String turno = frm.cb_turno.getSelectedItem().toString();
 
             if (area.equals("Todas las áreas...") && puesto.equals("Todos...") && turno.equals("Todos...")) {
-                try {
-
-                    if (Generator_PDF.LBUGenereal()) {
-
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Error al generar documento");
-                    }
-                } catch (ParseException ex) {
-                    Logger.getLogger(CtrlListaNuevosTrabajadores.class.getName()).log(Level.SEVERE, null, ex);
+                if (Generator_PDF.LBUGenereal()) {
+                    
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al generar documento");
                 }
             }
         }
@@ -121,14 +116,10 @@ public class CtrlLBUGeneral implements ActionListener {
         }
 
         if (e.getSource() == frm.itemRptLBU_PDF) {
-            try {
-                if (Generator_PDF.LBUOperativo()) {
-
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar documento");
-                }
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
+            if (Generator_PDF.LBUOperativo()) {
+                
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al generar documento");
             }
         }
     }

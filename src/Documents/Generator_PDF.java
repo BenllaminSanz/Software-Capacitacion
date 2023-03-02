@@ -24,7 +24,7 @@ import javax.swing.JOptionPane;
 public class Generator_PDF extends Conexion {
 
     private static int cont;
-    public static Conexion conn = new Conexion();
+    private static Conexion conn = new Conexion();
 
     public static boolean Nuevos_Trabajadores(Trabajador mod) throws ParseException {
         Document doc = new Document();
@@ -34,7 +34,7 @@ public class Generator_PDF extends Conexion {
 
         try {
             PdfWriter.getInstance(doc,
-                    new FileOutputStream("\\\\sum-yec-san\\Publico\\Capacitacion\\Benjamin\\Hola" + fecha2 + ".pdf"));
+                    new FileOutputStream("//sum-yec-san/Publico/Capacitacion/Benjamin/ListaPersonalNuevo" + fecha2 + ".pdf"));
             doc.setPageSize(PageSize.A4.rotate());
             doc.setMargins(50, 50, 50, 50);
             doc.open();
@@ -62,8 +62,8 @@ public class Generator_PDF extends Conexion {
             tabla.addCell(new Phrase("DOMINGO \n" + DateTools.calcularFechas(7, fecha), font));
 
             try {
-                Connection con = DriverManager.getConnection(
-                        "jdbc:mysql://10.102.128.63:3306/sistema_capacitacion", "sc.admin", "root");
+                Connection con = conn.getConnection();
+
                 PreparedStatement ps
                         = con.prepareStatement("Select Folio_Trabajador, Nombre_Trabajador, turno.Nombre_Turno "
                                 + "from trabajador inner join turno "
@@ -100,111 +100,12 @@ public class Generator_PDF extends Conexion {
         }
     }
 
-    public static boolean LBUGenereal() throws ParseException {
-        Document doc = new Document();
-        String fecha = DateTools.FechaActualDoc();
+    public static boolean LBUGenereal() {
 
-        try {
-            PdfWriter.getInstance(doc,
-                    new FileOutputStream("\\\\sum-yec-san\\Publico\\Capacitacion\\Benjamin\\Hola" + fecha + ".pdf"));
-            doc.setPageSize(PageSize.A4);
-            doc.setMargins(50, 50, 50, 50);
-            doc.open();
-
-            float[] relativeWidths = {0.5F, 2F, 0.5F, 1.5F};
-            PdfPTable tabla = new PdfPTable(relativeWidths);
-            tabla.setWidthPercentage(100);
-            Font font = new Font();
-            font.setSize(9);
-
-            doc.add(new Paragraph("LBU Operativo"));
-            doc.add(new Paragraph("Fecha: " + fecha));
-            doc.add(new Paragraph("\n"));
-
-            tabla.addCell(new Phrase("FOLIO", font));
-            tabla.addCell(new Phrase("TRABAJADOR", font));
-            tabla.addCell(new Phrase("TURNO", font));
-            tabla.addCell(new Phrase("PUESTO", font));
-
-            try {
-                Connection con = conn.getConnection();
-                PreparedStatement ps
-                        = con.prepareStatement("SELECT * FROM view_lbu");
-                ResultSet rs = ps.executeQuery();
-
-                if (rs.next()) {
-                    do {
-                        tabla.addCell(new Phrase(rs.getString(9), font));
-                        tabla.addCell(new Phrase(rs.getString(10), font));
-                        tabla.addCell(new Phrase(rs.getString(8), font));
-                        tabla.addCell(new Phrase(rs.getString(4), font));
-                    } while (rs.next());
-                    doc.add(tabla);
-                }
-            } catch (SQLException e) {
-                System.err.println(e);
-            }
-            doc.close();
-            JOptionPane.showMessageDialog(null, "Archivo Generado");
-            return true;
-        } catch (DocumentException | FileNotFoundException e) {
-            System.err.println(e);
-            return false;
-        }
+        return true;
     }
 
-    public static boolean LBUOperativo() throws ParseException {
-        Document doc = new Document();
-        String fecha = DateTools.FechaActualDoc();
-
-        try {
-            PdfWriter.getInstance(doc,
-                    new FileOutputStream("\\\\sum-yec-san\\Publico\\Capacitacion\\Benjamin\\LBU OPERATIVO" + fecha + ".pdf"));
-            doc.setPageSize(PageSize.A4);
-            doc.setMargins(50, 50, 50, 50);
-            doc.open();
-
-            float[] relativeWidths = {1.5F, 1.5F, 0.4F, 0.5F, 3F};
-            PdfPTable tabla = new PdfPTable(relativeWidths);
-            tabla.setWidthPercentage(100);
-            Font font = new Font();
-            font.setSize(9);
-
-            doc.add(new Paragraph("LBU Operativo"));
-            doc.add(new Paragraph("Fecha: " + fecha));
-            doc.add(new Paragraph("\n"));
-
-            tabla.addCell(new Phrase("Area", font));
-            tabla.addCell(new Phrase("Puesto", font));
-            tabla.addCell(new Phrase("Turno", font));
-            tabla.addCell(new Phrase("Folio", font));
-            tabla.addCell(new Phrase("Trabajador", font));
-
-            try {
-                Connection con = conn.getConnection();
-                PreparedStatement ps
-                        = con.prepareStatement("SELECT * FROM view_lbu");
-                ResultSet rs = ps.executeQuery();
-
-                if (rs.next()) {
-                    do {
-                        tabla.addCell(new Phrase(rs.getString(2), font));
-                        tabla.addCell(new Phrase(rs.getString(4), font));
-                        tabla.addCell(new Phrase(rs.getString(8), font));
-                        tabla.addCell(new Phrase(rs.getString(9), font));
-                        tabla.addCell(new Phrase(rs.getString(10), font));
-                    } while (rs.next());
-                    doc.add(tabla);
-                }
-            } catch (SQLException e) {
-                System.err.println(e);
-            }
-            doc.close();
-            JOptionPane.showMessageDialog(null, "Archivo Generado");
-            return true;
-        } catch (DocumentException | FileNotFoundException e) {
-            System.err.println(e);
-            return false;
-        }
+    public static boolean LBUOperativo() {
+        return true;
     }
 }

@@ -43,7 +43,7 @@ public class CtrlListaNuevosTrabajadores implements ActionListener {
 
             try {
                 if (Generator_PDF.Nuevos_Trabajadores(mod)) {
-                    
+
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al generar");
                 }
