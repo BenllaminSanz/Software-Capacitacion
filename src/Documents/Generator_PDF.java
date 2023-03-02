@@ -9,12 +9,12 @@ import com.itextpdf.text.Font;
 import com.itextpdf.text.PageSize;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.Phrase;
+import com.itextpdf.text.pdf.PdfPCell;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -24,7 +24,7 @@ import javax.swing.JOptionPane;
 public class Generator_PDF extends Conexion {
 
     private static int cont;
-    private static Conexion conn = new Conexion();
+    private static final Conexion conn = new Conexion();
 
     public static boolean Nuevos_Trabajadores(Trabajador mod) throws ParseException {
         Document doc = new Document();
@@ -63,7 +63,6 @@ public class Generator_PDF extends Conexion {
 
             try {
                 Connection con = conn.getConnection();
-
                 PreparedStatement ps
                         = con.prepareStatement("Select Folio_Trabajador, Nombre_Trabajador, turno.Nombre_Turno "
                                 + "from trabajador inner join turno "
@@ -100,9 +99,8 @@ public class Generator_PDF extends Conexion {
         }
     }
 
-    public static boolean LBUGenereal() {
-
-        return true;
+    public static boolean LBUGeneral() throws ParseException {
+       return true;
     }
 
     public static boolean LBUOperativo() {

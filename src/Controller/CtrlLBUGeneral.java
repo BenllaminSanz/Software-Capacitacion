@@ -59,10 +59,14 @@ public class CtrlLBUGeneral implements ActionListener {
             String turno = frm.cb_turno.getSelectedItem().toString();
 
             if (area.equals("Todas las áreas...") && puesto.equals("Todos...") && turno.equals("Todos...")) {
-                if (Generator_PDF.LBUGenereal()) {
-                    
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar documento");
+                try {
+                    if (Generator_PDF.LBUGeneral()) {
+                        
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Error al generar documento");
+                    }
+                } catch (ParseException ex) {
+                    Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
         }
