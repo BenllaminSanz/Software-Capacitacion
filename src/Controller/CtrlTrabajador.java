@@ -133,7 +133,6 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                     archivo = jf.getSelectedFile();
                     String ruta = archivo.getAbsolutePath();
                     try {
-
                         if (modC.cargarExcel(ruta)) {
                             int registros = modC.registros;
                             JOptionPane.showMessageDialog(null,

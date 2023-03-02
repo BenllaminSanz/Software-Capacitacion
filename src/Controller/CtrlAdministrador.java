@@ -102,7 +102,11 @@ public class CtrlAdministrador implements ActionListener {
                 IFrmLBU frmL = new IFrmLBU();
                 //Llamada al Controlador de trabajador
                 CtrlLBUGeneral ctrl = new CtrlLBUGeneral(modL, frmL);
-                ctrl.iniciar();
+                try {
+                    ctrl.iniciar();
+                } catch (ParseException ex) {
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+                }
 
                 //LLamado de la vista Trabajador
                 ViewTools.Centrar(frm, frmL);

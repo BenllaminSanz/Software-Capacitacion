@@ -2,7 +2,6 @@
 package Model;
 
 import Funtions.CargaDialog;
-import Funtions.CbBoxFuctions;
 import Funtions.DateTools;
 import java.io.File;
 import java.io.FileInputStream;
@@ -216,6 +215,8 @@ public class ConsultasTrabajador extends Conexion {
                 Row fila = hoja.getRow(a);
                 System.out.println(fila.getCell(0).getNumericCellValue());
                 String folio = String.valueOf(fila.getCell(0).getNumericCellValue());
+
+                int progreso = (a - 3) * 100 / (numFilas - 3);
                 if ("0.0".equals(folio)) {
                     break;
                 } else {
@@ -225,6 +226,8 @@ public class ConsultasTrabajador extends Conexion {
 
                     if (rs.next()) {
                         modificarExcel(folio, fila);
+                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
+                        cargaDialog.setProgreso(progreso);
                     } else {
                         ps = con.prepareStatement(sql);
                         ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
@@ -239,6 +242,8 @@ public class ConsultasTrabajador extends Conexion {
                         ps.setString(9, fila.getCell(16).getStringCellValue());
                         ps.execute();
                         registros++;
+                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
+                        cargaDialog.setProgreso(progreso);
                     }
                 }
             }
