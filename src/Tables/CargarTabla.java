@@ -401,7 +401,7 @@ public class CargarTabla {
         switch (i) {
             case 1: {
                 String sql = "SELECT * FROM view_lbu "
-                        + "where idArea=? order by id_puesto, id_Turno";
+                        + "where idArea=? order by idPuesto, idTurno";
 
                 try {
                     ps = con.prepareStatement(sql);
@@ -432,7 +432,7 @@ public class CargarTabla {
             }
             case 2: {
                 String sql = "SELECT * FROM view_lbu "
-                        + "where idArea=? and id_Turno=? order by id_Puesto";
+                        + "where idArea=? and idTurno=? order by idPuesto";
 
                 try {
                     ps = con.prepareStatement(sql);
@@ -464,7 +464,7 @@ public class CargarTabla {
             }
             case 3: {
                 String sql = "SELECT * FROM view_lbu "
-                        + "where idArea=? and id_Puesto=? order by id_Turno";
+                        + "where idArea=? and idPuesto=? order by idTurno";
 
                 try {
                     ps = con.prepareStatement(sql);
@@ -496,7 +496,7 @@ public class CargarTabla {
             }
             case 4: {
                 String sql = "SELECT * FROM view_lbu "
-                        + "where idArea=? and id_Puesto=? and id_Turno=?";
+                        + "where idArea=? and idPuesto=? and idTurno=?";
 
                 try {
                     ps = con.prepareStatement(sql);
