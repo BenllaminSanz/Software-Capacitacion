@@ -34,17 +34,17 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 
 public class CtrlTrabajador implements ActionListener, KeyListener {
-
+    
     private final Trabajador mod;
     private final ConsultasTrabajador modC;
     private final Bajas mod2;
     private final ConsultasBaja modC2;
     private final IFrmTrabajador frm;
-
+    
     private final FrmAdministrador frmA;
     private final JFileChooser jf = new JFileChooser();
     private File archivo;
-
+    
     private final FileNameExtensionFilter filter = new FileNameExtensionFilter(
             "Archivo Excel", "xlsx", "xls");
 
@@ -79,31 +79,31 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
         setWindowProperties();
         frm.txt_total.setText(String.valueOf(frm.jTable_Trabajadores.getRowCount()));
     }
-
+    
     private void setPlaceholderText() {
         TextPrompt placeholder1 = new TextPrompt("Folio/Nombre", frm.txt_buscar);
     }
-
+    
     private void setWindowProperties() {
         frm.setResizable(false);
         frm.setTitle("Trabajadores en Nomina");
         frm.setSize(925, 630);
         frm.txt_total.setText(String.valueOf(frm.jTable_Trabajadores.getRowCount()));
     }
-
+    
     @Override
     public void actionPerformed(ActionEvent e) {
         //Botones "Agregar Trabajador"
         if (e.getSource() == frm.btn_AgregarTrabajador || e.getSource() == frm.ItemAgregar
                 || e.getSource() == frm.Item_NuevoTrabajador) {
-
+            
             try {
                 IFrmEditarTrabajador frmT = new IFrmEditarTrabajador();
                 //Llamada al Controlador de trabajador
                 String txtBoton = "Guardar";
                 CtrlEditarTrabajador ctrl = new CtrlEditarTrabajador(mod, modC, frmT, txtBoton, null);
                 ctrl.iniciar();
-
+                
                 ViewTools.Centrar(frmA, frmT);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
@@ -123,14 +123,14 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
         if (e.getSource() == frm.Item_TrabajadoresExcel) {
             jf.setFileFilter(filter);
             int select = jf.showOpenDialog(frm);
-
+            
             if (select == JFileChooser.APPROVE_OPTION) {
                 int option = JOptionPane.showConfirmDialog(null,
                         "Recuerde guardar y cerrar el Excel de consulta... \n"
                         + "¿Desea actualizar los trabajadores ya existes en la base de datos? \n"
                         + "(Esto modificara los trabajadores con la información de archivo Excel seleccionado)",
                         "Actualizar", JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
-
+                
                 archivo = jf.getSelectedFile();
                 String ruta = archivo.getAbsolutePath();
                 try {
@@ -153,15 +153,13 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             try {
                 String folio = frm.jTable_Trabajadores.getValueAt(
                         frm.jTable_Trabajadores.getSelectedRow(), 0).toString();
-
-                System.out.println(folio);
-
+                
                 IFrmEditarTrabajador frmT = new IFrmEditarTrabajador();
                 //Llamada al Controlador de trabajador
                 String txtBoton = "Actualizar";
                 CtrlEditarTrabajador ctrl = new CtrlEditarTrabajador(mod, modC, frmT, txtBoton, folio);
                 ctrl.iniciar();
-
+                
                 ViewTools.Centrar(frmA, frmT);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
@@ -172,11 +170,11 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
         if (e.getSource() == frm.ItemEliminar) {
             String folio = frm.jTable_Trabajadores.getValueAt(
                     frm.jTable_Trabajadores.getSelectedRow(), 0).toString();
-
+            
             mod.setFolio_Trabajador(folio);
-
+            
             int i = JOptionPane.showConfirmDialog(null, "¿Seguro de Eliminar este Trabajador?");
-
+            
             if (i == 0) {
                 if (modC.eliminar(mod)) {
                     JOptionPane.showMessageDialog(null, "Registro Eliminado");
@@ -193,14 +191,54 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
         }
 
         //Elimina un trabajador seleccionado en la tabla
+        if (e.getSource() == frm.ItemRestaurar) {
+            String folio = frm.jTable_Bajas.getValueAt(
+                    frm.jTable_Bajas.getSelectedRow(), 0).toString();
+            
+            mod2.setFolio_Trabajador(folio);
+            
+            int i = JOptionPane.showConfirmDialog(null, "¿Seguro de restaurar este Trabajador");
+            
+            if (i == 0) {
+                try {
+                    if (modC2.buscar(mod2)) {
+                        mod.setFolio_Trabajador(mod2.getFolio_Trabajador());
+                        mod.setNombre_Trabajador(mod2.getNombre_Trabajador());
+                        mod.setCURP_Trabajador(mod2.getCURP_Trabajador());
+                        mod.setRFC_Trabajador(mod2.getRFC_Trabajador());
+                        mod.setIMSS_Trabajador(mod2.getIMSS_Trabajador());
+                        mod.setFecha_Antiguedad(mod2.getFecha_Antiguedad());
+                        mod.setÁrea_Trabajador(mod2.getÁrea_Trabajador());
+                        mod.setPuesto_Trabajador(mod2.getPuesto_Trabajador());
+                        mod.setTurno_Trabajador(mod2.getTurno_Trabajador());
+                        mod.setSalarioDiario_Trabajador(mod2.getSalarioDiario_Trabajador());
+                        mod.setFecha_Cumpleaños(mod2.getFecha_Cumpleaños());
+                        mod.setEmail_Trabajador(mod2.getEmail_Trabajador());
+                        mod.setTel_Trabajador(mod2.getTeléfono_Trabajador());
+                        mod.setComentario(mod2.getComentario());
+                        
+                        if (modC.registrar(mod) && modC2.eliminar(mod2)) {
+                            JOptionPane.showMessageDialog(null, "Trabajador: "
+                                    + mod2.getFolio_Trabajador() + " restaurado");
+                        }
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Error al restaurar");
+                    }
+                } catch (ParseException ex) {
+                    Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+        }
+
+        //Elimina un trabajador seleccionado en la tabla
         if (e.getSource() == frm.ItemEliminar_Baja) {
             String folio = frm.jTable_Bajas.getValueAt(
                     frm.jTable_Bajas.getSelectedRow(), 0).toString();
-
+            
             mod2.setFolio_Trabajador(folio);
-
+            
             int i = JOptionPane.showConfirmDialog(null, "¿Seguro de Eliminar este Trabajador permanentemente?");
-
+            
             if (i == 0) {
                 if (modC2.eliminar(mod2)) {
                     JOptionPane.showMessageDialog(null, "Registro Eliminado Permanentemente");
@@ -215,16 +253,15 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             } else if (i == 1) {
             }
         }
-
-        //
+        
         if (e.getSource() == frm.Item_Lista_Nuevos_Tbr) {
             IFrmVentanaFechaListaTrabajador frmT = new IFrmVentanaFechaListaTrabajador();
             CtrlListaNuevosTrabajadores ctrl = new CtrlListaNuevosTrabajadores(mod, frmT);
             ctrl.iniciar();
-
+            
             ViewTools.Centrar(frmA, frmT);
         }
-
+        
         if (e.getSource() == frm.btn_RefreshTabla2) {
             try {
                 actualizar_bajas();
@@ -233,15 +270,15 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             }
         }
     }
-
+    
     @Override
     public void keyTyped(KeyEvent e) {
     }
-
+    
     @Override
     public void keyPressed(KeyEvent e) {
     }
-
+    
     @Override
     public void keyReleased(KeyEvent e) {
         if (e.getSource() == frm.txt_buscar) {
@@ -256,7 +293,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                 CargarTabla.disignTrabajadorB(frm, texto);
             }
         }
-
+        
         if (e.getSource() == frm.txt_buscar2) {
             String texto = frm.txt_buscar2.getText();
             if (texto.equals("")) {
@@ -274,17 +311,17 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             }
         }
     }
-
+    
     public void limpiar() {
         frm.txt_buscar.setText(null);
     }
-
+    
     public void actualizar() throws ParseException {
         CargarTabla.disignTrabajador(frm);
         frm.txt_total.setText(String.valueOf(frm.jTable_Trabajadores.getRowCount()));
         limpiar();
     }
-
+    
     public void actualizar_bajas() throws ParseException {
         CargarTabla.disignBajas(frm);
     }

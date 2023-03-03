@@ -64,7 +64,7 @@ public class CargarTabla {
                 trabajador.add(tbr);
             }
         } catch (SQLException e) {
-            System.err.println("Error al cargar tabla trabajador: "+e);
+            System.err.println("Error al cargar tabla trabajador: " + e);
         }
         return trabajador;
     }
@@ -89,15 +89,15 @@ public class CargarTabla {
                 tbr.setCURP_Trabajador(rs.getString("Curp_Trabajador"));
                 tbr.setRFC_Trabajador(rs.getString("RFC_Trabajador"));
                 tbr.setFecha_Antiguedad(DateTools.MySQLtoString(rs.getDate("Fecha_Antiguedad")));
-                tbr.setÁrea_Trabajador(rs.getString("Nombre_Area"));
-                tbr.setTurno_Trabajador(rs.getString("Nombre_Turno"));
-                tbr.setPuesto_Trabajador(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                tbr.setNombre_Turno(rs.getString("Nombre_Turno"));
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
                 tbr.setSalarioDiario_Trabajador(Double.valueOf(
                         rs.getString("SalarioDiario_Trabajador")));
                 bajas.add(tbr);
             }
         } catch (SQLException e) {
-            System.err.println("Error al cargar tabla bajas: "+e);
+            System.err.println("Error al cargar tabla bajas: " + e);
         }
         return bajas;
     }
@@ -349,7 +349,7 @@ public class CargarTabla {
         return trabajador;
     }
 
-    public static List<Bajas> buscarTablaBajas(String texto) {
+    public static List<Bajas> buscarTablaBajas(String texto) throws ParseException {
         List<Bajas> bajas = new ArrayList<>();
         Connection con = conn.getConnection();
 
@@ -367,17 +367,14 @@ public class CargarTabla {
                 Bajas tbr = new Bajas();
                 tbr.setFolio_Trabajador(rs.getString("Folio_Trabajador"));
                 tbr.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
+                tbr.setFecha_Baja(DateTools.MySQLtoString(rs.getDate("Fecha_Baja")));
+                tbr.setComentario(rs.getString("Comentario"));
                 tbr.setCURP_Trabajador(rs.getString("Curp_Trabajador"));
                 tbr.setRFC_Trabajador(rs.getString("RFC_Trabajador"));
-                try {
-                    tbr.setFecha_Antiguedad(DateTools.MySQLtoString(
-                            rs.getDate("Fecha_Antiguedad")));
-                } catch (ParseException ex) {
-                    Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                tbr.setÁrea_Trabajador(rs.getString("Nombre_Area"));
-                tbr.setTurno_Trabajador(rs.getString("Nombre_Turno"));
-                tbr.setPuesto_Trabajador(rs.getString("Nombre_Puesto"));
+                tbr.setFecha_Antiguedad(DateTools.MySQLtoString(rs.getDate("Fecha_Antiguedad")));
+                tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                tbr.setNombre_Turno(rs.getString("Nombre_Turno"));
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
                 tbr.setSalarioDiario_Trabajador(Double.valueOf(
                         rs.getString("SalarioDiario_Trabajador")));
                 bajas.add(tbr);
@@ -715,7 +712,7 @@ public class CargarTabla {
         frm.setRowSorter(sorter);
     }
 
-    public static void disignSupervisor(IFrmLBU frm) throws ParseException{
+    public static void disignSupervisor(IFrmLBU frm) throws ParseException {
         //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
         //por el metodo cargarTablaBajas
         TableSupervisor Ttbr = new TableSupervisor(CargarTabla.cargarTablaSupervisor());

@@ -1,7 +1,6 @@
 package Tables;
 
 import Model.Bajas;
-import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
@@ -45,11 +44,11 @@ public class TableBajas extends AbstractTableModel {
             case 4:
                 return bajas.get(rowIndex).getFecha_Antiguedad();
             case 5:
-                return bajas.get(rowIndex).getÁrea_Trabajador();
+                return bajas.get(rowIndex).getNombre_Area();
             case 6:
-                return bajas.get(rowIndex).getPuesto_Trabajador();
+                return bajas.get(rowIndex).getNombre_Puesto();
             case 7:
-                return bajas.get(rowIndex).getTurno_Trabajador();
+                return bajas.get(rowIndex).getNombre_Turno();
             case 8:
                 return bajas.get(rowIndex).getSalarioDiario_Trabajador();
         }
@@ -75,11 +74,11 @@ public class TableBajas extends AbstractTableModel {
             case 4:
                 return b.getFecha_Antiguedad().toString();
             case 5:
-                return b.getÁrea_Trabajador();
+                return b.getNombre_Area();
             case 6:
-                return b.getPuesto_Trabajador();
+                return b.getNombre_Puesto();
             case 7:
-                return b.getTurno_Trabajador();
+                return b.getNombre_Turno();
             case 8:
                 return b.getSalarioDiario_Trabajador().toString();
             default:

@@ -11,12 +11,24 @@ public class Bajas {
     private String RFC_Trabajador;
     private String IMSS_Trabajador;
     private String Fecha_Antiguedad;
-    private String Área_Trabajador;
-    private String Turno_Trabajador;
-    private String Puesto_Trabajador;
+    private String Nombre_Area;
+    private int Área_Trabajador;
+    private String Nombre_Turno;
+    private int Turno_Trabajador;
+    private String Nombre_Puesto;
+    private int Puesto_Trabajador;
     private Double SalarioDiario_Trabajador;
     private String Email_Trabajador;
     private String Teléfono_Trabajador;
+    private String Fecha_Cumpleaños;
+
+    public String getFecha_Cumpleaños() {
+        return Fecha_Cumpleaños;
+    }
+
+    public void setFecha_Cumpleaños(String Fecha_Cumpleaños) {
+        this.Fecha_Cumpleaños = Fecha_Cumpleaños;
+    }
 
     public int getId_Baja() {
         return id_Baja;
@@ -90,27 +102,51 @@ public class Bajas {
         this.Fecha_Antiguedad = Fecha_Antiguedad;
     }
 
-    public String getÁrea_Trabajador() {
+    public String getNombre_Area() {
+        return Nombre_Area;
+    }
+
+    public void setNombre_Area(String Nombre_Area) {
+        this.Nombre_Area = Nombre_Area;
+    }
+
+    public int getÁrea_Trabajador() {
         return Área_Trabajador;
     }
 
-    public void setÁrea_Trabajador(String Área_Trabajador) {
+    public void setÁrea_Trabajador(int Área_Trabajador) {
         this.Área_Trabajador = Área_Trabajador;
     }
 
-    public String getTurno_Trabajador() {
+    public String getNombre_Turno() {
+        return Nombre_Turno;
+    }
+
+    public void setNombre_Turno(String Nombre_Turno) {
+        this.Nombre_Turno = Nombre_Turno;
+    }
+
+    public int getTurno_Trabajador() {
         return Turno_Trabajador;
     }
 
-    public void setTurno_Trabajador(String Turno_Trabajador) {
+    public void setTurno_Trabajador(int Turno_Trabajador) {
         this.Turno_Trabajador = Turno_Trabajador;
     }
 
-    public String getPuesto_Trabajador() {
+    public String getNombre_Puesto() {
+        return Nombre_Puesto;
+    }
+
+    public void setNombre_Puesto(String Nombre_Puesto) {
+        this.Nombre_Puesto = Nombre_Puesto;
+    }
+
+    public int getPuesto_Trabajador() {
         return Puesto_Trabajador;
     }
 
-    public void setPuesto_Trabajador(String Puesto_Trabajador) {
+    public void setPuesto_Trabajador(int Puesto_Trabajador) {
         this.Puesto_Trabajador = Puesto_Trabajador;
     }
 

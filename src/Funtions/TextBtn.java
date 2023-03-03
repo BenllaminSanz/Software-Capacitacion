@@ -32,9 +32,8 @@ public class TextBtn {
                     frm.txt_Nombre.setText(mod.getNombre_Trabajador());
                     frm.txt_Curp.setText(mod.getCURP_Trabajador());
                     frm.txt_RFC.setText(mod.getRFC_Trabajador());
-                    frm.txt_Nombre.setText(mod.getNombre_Trabajador());
-                    frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad().toString()));
-
+                    frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
+                    frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
                     String idx2 = CbBoxFuctions.Capturar("area", "idArea",
                             "Nombre_Area", mod.getNombre_Area());
                     CbBoxFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
@@ -48,6 +47,10 @@ public class TextBtn {
                     frm.txt_turno.setSelectedIndex(Integer.parseInt(idx3) - 1);
 
                     frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
+                    frm.dt_Cumpleaños.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
+                    frm.txt_Email.setText(mod.getEmail_Trabajador());
+                    frm.txt_tel.setText(mod.getTel_Trabajador());
+                    frm.txtA_Com.setText(mod.getComentario());
                 } catch (ParseException ex) {
                     Logger.getLogger(TextBtn.class.getName()).log(Level.SEVERE, null, ex);
                 }
