@@ -20,6 +20,10 @@ public class FrmAdministrador extends javax.swing.JFrame {
         Panel_Botones = new javax.swing.JPanel();
         btn_Trabajadores = new javax.swing.JButton();
         btn_LBU = new javax.swing.JButton();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        jMenuItem2 = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setIconImage(getIconImage());
@@ -37,7 +41,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
 
         btn_Trabajadores.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_Trabajadores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconWorker.png"))); // NOI18N
-        btn_Trabajadores.setText("Trabajador");
+        btn_Trabajadores.setText("Trabajadores");
         btn_Trabajadores.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_Trabajadores.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         Panel_Botones.add(btn_Trabajadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 15, 150, 45));
@@ -51,6 +55,18 @@ public class FrmAdministrador extends javax.swing.JFrame {
 
         Panel_Funciones_Administrador.add(Panel_Botones, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 0, -1, 75));
 
+        jMenu1.setText("Navegar");
+
+        jMenuItem1.setText("Trabajadores");
+        jMenu1.add(jMenuItem1);
+
+        jMenuItem2.setText("LBU Operativo");
+        jMenu1.add(jMenuItem2);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -63,7 +79,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(Panel_Funciones_Administrador, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
-                .addComponent(Desktop_Administrador, javax.swing.GroupLayout.DEFAULT_SIZE, 525, Short.MAX_VALUE))
+                .addComponent(Desktop_Administrador, javax.swing.GroupLayout.DEFAULT_SIZE, 502, Short.MAX_VALUE))
         );
 
         pack();
@@ -76,5 +92,9 @@ public class FrmAdministrador extends javax.swing.JFrame {
     public javax.swing.JButton btn_LBU;
     public javax.swing.JButton btn_Trabajadores;
     public javax.swing.JLabel jLabel_Logo;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
+    public javax.swing.JMenuItem jMenuItem1;
+    public javax.swing.JMenuItem jMenuItem2;
     // End of variables declaration//GEN-END:variables
 }

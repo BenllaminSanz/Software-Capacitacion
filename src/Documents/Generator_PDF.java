@@ -99,63 +99,7 @@ public class Generator_PDF extends Conexion {
     }
 
     public static boolean LBUGeneral() throws ParseException {
-        Document doc = new Document();
-        try {
-            PdfWriter.getInstance(doc, new FileOutputStream("C://Users//jesanchez//Desktop//hola.pdf"));
-            doc.setPageSize(PageSize.A4);
-            doc.setMargins(50, 50, 50, 50);
-            doc.open();
-
-            float[] relativeWidths = {1F, 1F};
-            Font font = new Font();
-            font.setSize(9);
-
-            try {
-                Connection con = conn.getConnection();
-                PreparedStatement ps = con.prepareStatement("SELECT * FROM view_lbu ORDER BY idArea, idPuesto");
-                ResultSet rs = ps.executeQuery();
-
-                String areaAnterior = null;
-                boolean primeraTabla = true;
-
-                while (rs.next()) {
-                    String areaActual = rs.getString(2);
-                    String puestoActual = rs.getString(4);
-                    String folioActual = rs.getString(9);
-
-                    if (areaAnterior == null || !areaActual.equals(areaAnterior)) {
-                        if (!primeraTabla) {
-                            doc.newPage();
-                        }
-                        doc.add(new Paragraph("Area: " + areaActual);
-                        primeraTabla = false;
-                        PdfPTable tabla = new PdfPTable(relativeWidths);
-                        tabla.setWidthPercentage(100);
-                        tabla.addCell(new Phrase("Puesto", font));
-                        tabla.addCell(new Phrase("Folio", font));
-                        doc.add(tabla);
-                    }
-
-                    PdfPTable tabla = new PdfPTable(relativeWidths);
-                    tabla.setWidthPercentage(100);
-                    tabla.addCell(new Phrase(puestoActual, font));
-                    tabla.addCell(new Phrase(folioActual, font));
-                    doc.add(tabla);
-
-                    areaAnterior = areaActual;
-                }
-            } catch (SQLException e) {
-                System.err.println(e);
-                return false;
-            }
-
-            doc.close();
-            JOptionPane.showMessageDialog(null, "Archivo Creado");
-            return true;
-        } catch (DocumentException | FileNotFoundException e) {
-            System.err.println(e);
-            return false;
-        }
+        return false;
     }
 
     public static boolean LBUOperativo() {

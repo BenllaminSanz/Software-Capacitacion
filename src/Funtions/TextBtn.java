@@ -17,7 +17,7 @@ public class TextBtn {
     /*Metodo creado para asignar los valores dentro de los componentes de la 
     vista editar trabajador respecto a la seleccion echa en la vista trabajador*/
     public static void TxtBtnTrabajador(
-            String texto, String folio, IFrmEditarTrabajador frm, Trabajador mod, ConsultasTrabajador modC) throws SQLException {
+            String texto, String folio, IFrmEditarTrabajador frm, Trabajador mod, ConsultasTrabajador modC) throws SQLException, ParseException {
         if (texto.equals("Guardar")) {
             frm.btn_guardar.setText(texto);
             frm.txt_area.addItem("Seleccionar Area");

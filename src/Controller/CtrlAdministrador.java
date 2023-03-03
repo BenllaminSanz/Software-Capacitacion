@@ -15,6 +15,7 @@ import Model.Trabajador;
 import View.FrmAdministrador;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
+import java.awt.Cursor;
 import static java.awt.Frame.MAXIMIZED_BOTH;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
@@ -36,6 +37,8 @@ public class CtrlAdministrador implements ActionListener {
         this.frm = frm;
         this.frm.btn_Trabajadores.addActionListener(this);
         this.frm.btn_LBU.addActionListener(this);
+        this.frm.jMenuItem1.addActionListener(this);
+        this.frm.jMenuItem2.addActionListener(this);
     }
 
     public void iniciar() {
@@ -69,9 +72,9 @@ public class CtrlAdministrador implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         //Botón para iniciar la pantalla Trabajador
-        if (e.getSource() == frm.btn_Trabajadores) {
+        if (e.getSource() == frm.btn_Trabajadores ||e.getSource() == frm.jMenuItem1) {
             String x = IFrmTrabajador.x;
-
+            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
                 //Llamamos las clases necesarias para trabajador
                 Trabajador modT = new Trabajador();
@@ -83,8 +86,11 @@ public class CtrlAdministrador implements ActionListener {
                 CtrlTrabajador ctrl = new CtrlTrabajador(modT, modC, mod2, modC2, frmT, frm);
                 try {
                     ctrl.iniciar();
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
-                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
+                            null, "Error al cargar ventana trabajador" + ex);
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 }
 
                 //LLamado de la vista Trabajador
@@ -93,9 +99,9 @@ public class CtrlAdministrador implements ActionListener {
         }
 
         //Botón del LBU
-        if (e.getSource() == frm.btn_LBU) {
+        if (e.getSource() == frm.btn_LBU || e.getSource() == frm.jMenuItem2) {
             String x = IFrmLBU.x;
-
+            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
                 //Llamamos las clases necesarias para trabajador
                 LBU modL = new LBU();
@@ -104,8 +110,11 @@ public class CtrlAdministrador implements ActionListener {
                 CtrlLBUGeneral ctrl = new CtrlLBUGeneral(modL, frmL);
                 try {
                     ctrl.iniciar();
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
-                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, 
+                            null, "Error al cargar la pantalla LBU Operativo"+ex);
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 }
 
                 //LLamado de la vista Trabajador

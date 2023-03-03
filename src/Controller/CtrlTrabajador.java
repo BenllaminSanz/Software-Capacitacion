@@ -17,6 +17,7 @@ import Subviews.IFrmEditarTrabajador;
 import Subviews.IFrmVentanaFechaListaTrabajador;
 import Tables.CargarTabla;
 import View.IFrmTrabajador;
+import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
@@ -104,7 +105,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                 ctrl.iniciar();
 
                 ViewTools.Centrar(frmA, frmT);
-            } catch (SQLException ex) {
+            } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
@@ -124,28 +125,26 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             int select = jf.showOpenDialog(frm);
 
             if (select == JFileChooser.APPROVE_OPTION) {
-
                 int option = JOptionPane.showConfirmDialog(null,
-                        "Recuerda guardar y cerrar el archivo Excel antes de hacer la carga...", "Confirmación",
-                        JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
+                        "Recuerde guardar y cerrar el Excel de consulta... \n"
+                        + "¿Desea actualizar los trabajadores ya existes en la base de datos? \n"
+                        + "(Esto modificara los trabajadores con la información de archivo Excel seleccionado)",
+                        "Actualizar", JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
 
-                if (option == JOptionPane.OK_OPTION) {
-                    archivo = jf.getSelectedFile();
-                    String ruta = archivo.getAbsolutePath();
-                    try {
-                        if (modC.cargarExcel(ruta)) {
-                            int registros = modC.registros;
-                            JOptionPane.showMessageDialog(null,
-                                    "Carga de exitosa, " + registros + " registros nuevos.");
-                            actualizar();
-                        }
-                    } catch (IOException | SQLException | ParseException | InvalidFormatException ex) {
-                        JOptionPane.showMessageDialog(null, "Error al cargar archivo: " + ex);
+                archivo = jf.getSelectedFile();
+                String ruta = archivo.getAbsolutePath();
+                try {
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                    if (modC.cargarExcel(ruta, option)) {
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                        int registros = modC.registros;
+                        JOptionPane.showMessageDialog(null,
+                                "Carga de exitosa, " + registros + " registros nuevos.");
+                        actualizar();
                     }
-                } else if (option == JOptionPane.CANCEL_OPTION) {
-
+                } catch (IOException | SQLException | ParseException | InvalidFormatException ex) {
+                    JOptionPane.showMessageDialog(null, "Error al cargar archivo: " + ex);
                 }
-
             }
         }
 
@@ -164,7 +163,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                 ctrl.iniciar();
 
                 ViewTools.Centrar(frmA, frmT);
-            } catch (SQLException ex) {
+            } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }

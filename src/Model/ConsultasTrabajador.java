@@ -1,7 +1,6 @@
 //Consultas SQL para la clase Trabajador
 package Model;
 
-import Funtions.CargaDialog;
 import Funtions.DateTools;
 import java.io.File;
 import java.io.FileInputStream;
@@ -13,8 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.ParseException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.ss.usermodel.Cell;
@@ -30,15 +28,26 @@ public class ConsultasTrabajador extends Conexion {
     public int registros;
 
     //Funcion de Registro para Trabajadores
-    public boolean registrar(Trabajador tbr) {
+    public boolean registrar(Trabajador tbr) throws ParseException {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
         String sql = "INSERT INTO `trabajador`\n"
-                + "(`Folio_Trabajador`, `Nombre_Trabajador`, `CURP_Trabajador`,\n"
-                + "`RFC_Trabajador`, `Fecha_Antiguedad`, `puesto_area_idArea`,\n"
-                + "`turno_idTurno`, `puesto_idPuesto`, `SalarioDiario_Trabajador`)\n"
-                + "VALUES (?,?,?,?,?,?,?,?,?)";
+                + "(`Folio_Trabajador`,\n"
+                + "`Nombre_Trabajador`,\n"
+                + "`CURP_Trabajador`,\n"
+                + "`RFC_Trabajador`,\n"
+                + "`IMSS_Trabajador`,\n"
+                + "`Fecha_Antiguedad`,\n"
+                + "`puesto_area_idArea`,\n"
+                + "`puesto_idPuesto`,\n"
+                + "`turno_idTurno`,\n"
+                + "`SalarioDiario_Trabajador`,\n"
+                + "`Fecha_Cumpleaños`,\n"
+                + "`Email_Trabajador`,\n"
+                + "`Teléfono_Trabajador`,\n"
+                + "`Comentario`)\n"
+                + "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
         try {
             ps = con.prepareStatement(sql);
@@ -46,15 +55,16 @@ public class ConsultasTrabajador extends Conexion {
             ps.setString(2, tbr.getNombre_Trabajador());
             ps.setString(3, tbr.getCURP_Trabajador());
             ps.setString(4, tbr.getRFC_Trabajador());
-            try {
-                ps.setString(5, DateTools.StringtoMySQL(tbr.getFecha_Antiguedad()));
-            } catch (ParseException ex) {
-                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-            }
-            ps.setInt(6, tbr.getÁrea_Trabajador());
-            ps.setInt(7, tbr.getTurno_Trabajador());
-            ps.setInt(8, tbr.getPuesto_Trabajador());
-            ps.setDouble(9, tbr.getSalarioDiario_Trabajador());
+            ps.setString(5, tbr.getIMSS_Trabajador());
+            ps.setString(6, DateTools.StringtoMySQL(tbr.getFecha_Antiguedad()));
+            ps.setInt(7, tbr.getÁrea_Trabajador());
+            ps.setInt(8, tbr.getTurno_Trabajador());
+            ps.setInt(9, tbr.getPuesto_Trabajador());
+            ps.setDouble(10, tbr.getSalarioDiario_Trabajador());
+            ps.setString(11, DateTools.StringtoMySQL(tbr.getFecha_Cumpleaños()));
+            ps.setString(12, tbr.getEmail_Trabajador());
+            ps.setString(13, tbr.getTel_Trabajador());
+            ps.setString(14, tbr.getComentario());
             ps.execute();
             return true;
 
@@ -71,41 +81,45 @@ public class ConsultasTrabajador extends Conexion {
     }
 
     //Funcion de Moficar para Trabajadores
-    public boolean modificar(Trabajador tbr, String folio) {
+    public boolean modificar(Trabajador tbr, String folio) throws ParseException {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
-        String sql = "UPDATE `trabajador` SET "
-                + "`Folio_Trabajador` = ?, "
-                + "`Nombre_Trabajador` = ?, "
-                + "`CURP_Trabajador` = ?,"
-                + "`RFC_Trabajador` = ?,"
-                + "`Fecha_Antiguedad` = ?,"
-                + "`puesto_area_idArea` = ?,"
-                + "`turno_idTurno` = ?,"
-                + "`puesto_idPuesto` = ?,"
-                + "`SalarioDiario_Trabajador` = ? "
-                + "WHERE (`Folio_Trabajador` = ?)";
+        String sql = "UPDATE `sistema_capacitacion`.`trabajador`\n"
+                + "SET\n"
+                + "`Folio_Trabajador` = ?,\n"
+                + "`Nombre_Trabajador` = ?,\n"
+                + "`CURP_Trabajador` = ?,\n"
+                + "`RFC_Trabajador` = ?,\n"
+                + "`IMSS_Trabajador` = ?,\n"
+                + "`Fecha_Antiguedad` = ?,\n"
+                + "`puesto_area_idArea` = ?,\n"
+                + "`puesto_idPuesto` = ?,\n"
+                + "`turno_idTurno` = ?,\n"
+                + "`SalarioDiario_Trabajador` = ?,\n"
+                + "`Fecha_Cumpleaños` = ?,\n"
+                + "`Email_Trabajador` = ?,\n"
+                + "`Teléfono_Trabajador` = ?,\n"
+                + "`Comentario` = ?,\n"
+                + "`Status_Trabajador` = ?\n"
+                + "WHERE `Folio_Trabajador` = ?;";
 
         try {
             ps = con.prepareStatement(sql);
-
             ps.setString(1, tbr.getFolio_Trabajador());
             ps.setString(2, tbr.getNombre_Trabajador());
             ps.setString(3, tbr.getCURP_Trabajador());
             ps.setString(4, tbr.getRFC_Trabajador());
-            try {
-                ps.setString(5, DateTools.StringtoMySQL(
-                        tbr.getFecha_Antiguedad()));
-            } catch (ParseException ex) {
-                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-            }
-            ps.setInt(6, tbr.getÁrea_Trabajador());
-            ps.setInt(7, tbr.getTurno_Trabajador());
-            ps.setInt(8, tbr.getPuesto_Trabajador());
-            ps.setDouble(9, tbr.getSalarioDiario_Trabajador());
-            ps.setString(10, folio);
-
+            ps.setString(5, tbr.getIMSS_Trabajador());
+            ps.setString(6, DateTools.StringtoMySQL(tbr.getFecha_Antiguedad()));
+            ps.setInt(7, tbr.getÁrea_Trabajador());
+            ps.setInt(8, tbr.getTurno_Trabajador());
+            ps.setInt(9, tbr.getPuesto_Trabajador());
+            ps.setDouble(10, tbr.getSalarioDiario_Trabajador());
+            ps.setString(11, DateTools.StringtoMySQL(tbr.getFecha_Cumpleaños()));
+            ps.setString(12, tbr.getEmail_Trabajador());
+            ps.setString(13, tbr.getTel_Trabajador());
+            ps.setString(14, tbr.getComentario());
             ps.execute();
             return true;
         } catch (SQLException e) {
@@ -125,7 +139,8 @@ public class ConsultasTrabajador extends Conexion {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
-        String sql = "DELETE FROM `trabajador` WHERE (`Folio_Trabajador` = ?)";
+        String sql = "DELETE FROM `sistema_capacitacion`.`trabajador`\n"
+                + "WHERE `Folio_Trabajador` = ?;";
 
         try {
             ps = con.prepareStatement(sql);
@@ -146,7 +161,7 @@ public class ConsultasTrabajador extends Conexion {
     }
 
     //Funcion de Registro para Trabajadores
-    public boolean buscar(Trabajador tbr) {
+    public boolean buscar(Trabajador tbr) throws ParseException {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection con = getConnection();
@@ -162,17 +177,16 @@ public class ConsultasTrabajador extends Conexion {
                 tbr.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
                 tbr.setCURP_Trabajador(rs.getString("Curp_Trabajador"));
                 tbr.setRFC_Trabajador(rs.getString("RFC_Trabajador"));
-                try {
-                    tbr.setFecha_Antiguedad(DateTools.MySQLtoString(
-                            rs.getDate("Fecha_Antiguedad")));
-                } catch (ParseException ex) {
-                    Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                tbr.setIMSS_Trabajador(rs.getString("IMSS_Trabajador"));
+                tbr.setFecha_Antiguedad(DateTools.MySQLtoString(rs.getDate("Fecha_Antiguedad")));
                 tbr.setNombre_Area(rs.getString("Nombre_Area"));
                 tbr.setNombre_Turno(rs.getString("Nombre_Turno"));
                 tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
-                tbr.setSalarioDiario_Trabajador(Double.valueOf(
-                        rs.getString("SalarioDiario_Trabajador")));
+                tbr.setSalarioDiario_Trabajador(Double.valueOf(rs.getString("SalarioDiario_Trabajador")));
+                tbr.setFecha_Cumpleaños(DateTools.MySQLtoString(rs.getDate("Fecha_Cumpleaños")));
+                tbr.setEmail_Trabajador(rs.getString("Email_Trabajador"));
+                tbr.setTel_Trabajador(rs.getString("Teléfono_Trabajador"));
+                tbr.setComentario(rs.getString("Comentario"));
                 return true;
             }
             return false;
@@ -189,16 +203,23 @@ public class ConsultasTrabajador extends Conexion {
     }
 
     //Funcion de Registro para Trabajadores a travez de archivo Excel
-    public boolean cargarExcel(String file) throws IOException, SQLException, ParseException, InvalidFormatException {
+    public boolean cargarExcel(String file, int option) throws IOException, SQLException, ParseException, InvalidFormatException {
         PreparedStatement ps;
         Connection con = getConnection();
         ResultSet rs = null;
 
         String sql = "INSERT INTO `trabajador`\n"
-                + "(`Folio_Trabajador`, `Nombre_Trabajador`,`CURP_Trabajador`,\n"
-                + "`RFC_Trabajador`,`IMSS_Trabajador`,`Fecha_Antiguedad`,\n"
-                + "`SalarioDiario_Trabajador`,`Email_Trabajador`,`Teléfono_Trabajador`)\n"
-                + "VALUES (?,?,?,?,?,?,?,?,?)";
+                + "(`Folio_Trabajador`,\n"
+                + "`Nombre_Trabajador`,\n"
+                + "`SalarioDiario_Trabajador`,\n"
+                + "`Fecha_Antiguedad`,\n"
+                + "`Fecha_Cumpleaños`,\n"
+                + "`CURP_Trabajador`,\n"
+                + "`RFC_Trabajador`,\n"
+                + "`IMSS_Trabajador`,\n"
+                + "`Email_Trabajador`,\n"
+                + "`Teléfono_Trabajador`\n"
+                + "VALUES (?,?,?,?,?,?,?,?,?,?)";
 
         String consulta = "SELECT `trabajador`.`Folio_Trabajador`"
                 + "FROM `trabajador` "
@@ -208,16 +229,12 @@ public class ConsultasTrabajador extends Conexion {
             Sheet hoja = getWorkbook(file);
             int numFilas = hoja.getLastRowNum();
 
-//            CargaDialog cargaDialog = new CargaDialog(null);
-//            cargaDialog.setVisible(true);
-
             for (int a = 3; a <= numFilas; a++) {
                 Row fila = hoja.getRow(a);
-                System.out.println(fila.getCell(0).getNumericCellValue());
-                String folio = String.valueOf(fila.getCell(0).getNumericCellValue());
+                int folio = (int) fila.getCell(0).getNumericCellValue();
+                System.out.println(folio);
 
-                int progreso = (a - 3) * 100 / (numFilas - 3);
-                if ("0.0".equals(folio)) {
+                if (folio == 0) {
                     break;
                 } else {
                     ps = con.prepareStatement(consulta);
@@ -225,25 +242,35 @@ public class ConsultasTrabajador extends Conexion {
                     rs = ps.executeQuery();
 
                     if (rs.next()) {
-                        modificarExcel(folio, fila);
-//                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
-//                        cargaDialog.setProgreso(progreso);
+                        if (option == JOptionPane.OK_OPTION) {
+                            modificarExcel(folio, fila);
+                        }
                     } else {
                         ps = con.prepareStatement(sql);
                         ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
                         ps.setString(2, fila.getCell(1).getStringCellValue());
-                        ps.setString(3, fila.getCell(8).getStringCellValue());
-                        ps.setString(4, fila.getCell(11).getStringCellValue());
-                        ps.setInt(5, (int) fila.getCell(12).getNumericCellValue());
-                        Cell celda1 = fila.getCell(5);
-                        ps.setString(6, DateTools.ExceltoMySQLfromCell(celda1));
-                        ps.setString(7, cmbDec(fila.getCell(3)));
-                        ps.setString(8, fila.getCell(15).getStringCellValue());
-                        ps.setString(9, fila.getCell(16).getStringCellValue());
+                        ps.setString(3, cmbDec(fila.getCell(3)));
+                        Cell celda1 = fila.getCell(6);
+                        ps.setString(4, DateTools.ExceltoMySQLfromCell(celda1));
+                        Cell celda2 = fila.getCell(7);
+                        ps.setString(5, DateTools.ExceltoMySQLfromCell(celda2));
+                        ps.setString(6, fila.getCell(8).getStringCellValue());
+                        ps.setString(7, fila.getCell(11).getStringCellValue());
+                        int celdaIMSS = (int) fila.getCell(12).getNumericCellValue();
+                        ps.setString(8, String.valueOf(celdaIMSS));
+                        ps.setString(9, fila.getCell(15).getStringCellValue());
+                        Cell celdaTel = fila.getCell(16);
+                        if (celdaTel.getCellTypeEnum() == CellType.NUMERIC) {
+                            long longTel = (long) celdaTel.getNumericCellValue();
+                            String tel = String.valueOf(longTel);
+                            ps.setString(10, tel);
+                        } else if (celdaTel.getCellTypeEnum() == CellType.STRING) {
+                            String tel = celdaTel.getStringCellValue();
+                            tel = tel.replaceAll("\\s+", "");
+                            ps.setString(10, tel);
+                        }
                         ps.execute();
                         registros++;
-//                        cargaDialog.setMensaje("Cargando fila " + a + " de " + numFilas);
-//                        cargaDialog.setProgreso(progreso);
                     }
                 }
             }
@@ -260,41 +287,47 @@ public class ConsultasTrabajador extends Conexion {
         }
     }
 
-    public boolean modificarExcel(String folio, Row fila) throws ParseException {
+    public boolean modificarExcel(int folio, Row fila) throws ParseException {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
-        String sql = "UPDATE `trabajador` SET\n"
-                + "`Nombre_Trabajador` = ?,`CURP_Trabajador` = ?,\n"
-                + "`RFC_Trabajador` = ?,`IMSS_Trabajador` = ?,`Fecha_Antiguedad` = ?,\n"
-                + "`SalarioDiario_Trabajador` = ?,`Email_Trabajador` = ?,`Teléfono_Trabajador` = ?\n"
+        String sql = "UPDATE `sistema_capacitacion`.`trabajador`\n"
+                + "SET\n"
+                + "`Nombre_Trabajador` = ?,\n"
+                + "`SalarioDiario_Trabajador` = ?,\n"
+                + "`Fecha_Antiguedad` = ?,\n"
+                + "`Fecha_Cumpleaños` = ?,\n"
+                + "`CURP_Trabajador` = ?,\n"
+                + "`RFC_Trabajador` = ?,\n"
+                + "`IMSS_Trabajador` = ?,\n"
+                + "`Email_Trabajador` = ?,\n"
+                + "`Teléfono_Trabajador` = ?\n"
                 + "WHERE `Folio_Trabajador` = ?";
 
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, fila.getCell(1).getStringCellValue());
-            ps.setString(2, fila.getCell(8).getStringCellValue());
-            ps.setString(3, fila.getCell(11).getStringCellValue());
-            ps.setInt(4, (int) fila.getCell(12).getNumericCellValue());
-            Cell celda1 = fila.getCell(5);
-            ps.setString(5, DateTools.ExceltoMySQLfromCell(celda1));
-            ps.setString(6, cmbDec(fila.getCell(3)));
-            ps.setString(7, fila.getCell(15).getStringCellValue());
-            Cell celda = fila.getCell(16);
-            if (celda != null) {
-                switch (celda.getCellTypeEnum()) {
-                    case NUMERIC:
-                        ps.setInt(8, (int) fila.getCell(16).getNumericCellValue());
-                        break;
-                    case STRING:
-                        ps.setString(8, fila.getCell(15).getStringCellValue());
-                        break;
-                    default:
-                        ps.setString(8, "");
-                        break;
-                }
+            ps.setString(2, cmbDec(fila.getCell(3)));
+            Cell celda1 = fila.getCell(6);
+            ps.setString(3, DateTools.ExceltoMySQLfromCell(celda1));
+            Cell celda2 = fila.getCell(7);
+            ps.setString(4, DateTools.ExceltoMySQLfromCell(celda2));
+            ps.setString(5, fila.getCell(8).getStringCellValue());
+            ps.setString(6, fila.getCell(11).getStringCellValue());
+            long celdaIMSS = (long) fila.getCell(12).getNumericCellValue();
+            ps.setString(7, String.valueOf(celdaIMSS));
+            ps.setString(8, fila.getCell(15).getStringCellValue());
+            Cell celdaTel = fila.getCell(16);
+            if (celdaTel.getCellTypeEnum() == CellType.NUMERIC) {
+                long longTel = (long) celdaTel.getNumericCellValue();
+                String tel = String.valueOf(longTel);
+                ps.setString(9, tel);
+            } else if (celdaTel.getCellTypeEnum() == CellType.STRING) {
+                String tel = celdaTel.getStringCellValue();
+                tel = tel.replaceAll("\\s+", "");
+                ps.setString(9, tel);
             }
-            ps.setInt(9, (int) fila.getCell(0).getNumericCellValue());
+            ps.setInt(10, (int) fila.getCell(0).getNumericCellValue());
             ps.execute();
             return true;
         } catch (SQLException e) {

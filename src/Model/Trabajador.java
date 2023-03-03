@@ -15,9 +15,38 @@ public class Trabajador {
     private String Nombre_Puesto; 
     private int Puesto_Trabajador;
     private Double SalarioDiario_Trabajador;
+    private String Fecha_Cumpleaños;
     private String Email_Trabajador;
     private String Tel_Trabajador;
+    private String Comentario;
+    private String Status_Trabajador;
 
+    public String getFecha_Cumpleaños() {
+        return Fecha_Cumpleaños;
+    }
+
+    public void setFecha_Cumpleaños(String Fecha_Cumpleaños) {
+        this.Fecha_Cumpleaños = Fecha_Cumpleaños;
+    }
+
+    public String getComentario() {
+        return Comentario;
+    }
+
+    public void setComentario(String Comentario) {
+        this.Comentario = Comentario;
+    }
+
+    public String getStatus_Trabajador() {
+        return Status_Trabajador;
+    }
+
+    public void setStatus_Trabajador(String Status_Trabajador) {
+        this.Status_Trabajador = Status_Trabajador;
+    }
+
+    
+    
     public String getFolio_Trabajador() {
         return Folio_Trabajador;
     }
