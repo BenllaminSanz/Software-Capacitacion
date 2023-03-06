@@ -58,8 +58,8 @@ public class ConsultasTrabajador extends Conexion {
             ps.setString(5, tbr.getIMSS_Trabajador());
             ps.setString(6, DateTools.StringtoMySQL(tbr.getFecha_Antiguedad()));
             ps.setInt(7, tbr.getÁrea_Trabajador());
-            ps.setInt(8, tbr.getTurno_Trabajador());
-            ps.setInt(9, tbr.getPuesto_Trabajador());
+            ps.setInt(8, tbr.getPuesto_Trabajador());
+            ps.setInt(9, tbr.getTurno_Trabajador());
             ps.setDouble(10, tbr.getSalarioDiario_Trabajador());
             ps.setString(11, DateTools.StringtoMySQL(tbr.getFecha_Cumpleaños()));
             ps.setString(12, tbr.getEmail_Trabajador());
@@ -69,7 +69,7 @@ public class ConsultasTrabajador extends Conexion {
             return true;
 
         } catch (SQLException e) {
-            System.err.println(e);
+            System.err.println("Error en Query registro: " + e);
             return false;
         } finally {
             try {
@@ -100,8 +100,7 @@ public class ConsultasTrabajador extends Conexion {
                 + "`Fecha_Cumpleaños` = ?,\n"
                 + "`Email_Trabajador` = ?,\n"
                 + "`Teléfono_Trabajador` = ?,\n"
-                + "`Comentario` = ?,\n"
-                + "`Status_Trabajador` = ?\n"
+                + "`Comentario` = ?\n"
                 + "WHERE `Folio_Trabajador` = ?;";
 
         try {
@@ -113,17 +112,18 @@ public class ConsultasTrabajador extends Conexion {
             ps.setString(5, tbr.getIMSS_Trabajador());
             ps.setString(6, DateTools.StringtoMySQL(tbr.getFecha_Antiguedad()));
             ps.setInt(7, tbr.getÁrea_Trabajador());
-            ps.setInt(8, tbr.getTurno_Trabajador());
-            ps.setInt(9, tbr.getPuesto_Trabajador());
+            ps.setInt(8, tbr.getPuesto_Trabajador());
+            ps.setInt(9, tbr.getTurno_Trabajador());
             ps.setDouble(10, tbr.getSalarioDiario_Trabajador());
             ps.setString(11, DateTools.StringtoMySQL(tbr.getFecha_Cumpleaños()));
             ps.setString(12, tbr.getEmail_Trabajador());
             ps.setString(13, tbr.getTel_Trabajador());
             ps.setString(14, tbr.getComentario());
+            ps.setString(15, folio);
             ps.execute();
             return true;
         } catch (SQLException e) {
-            System.err.println(e);
+            System.err.println("Error en Query modificar: " + e);
             return false;
         } finally {
             try {
@@ -149,7 +149,7 @@ public class ConsultasTrabajador extends Conexion {
             return true;
 
         } catch (SQLException e) {
-            System.err.println(e);
+            System.err.println("Error en Query eliminar: "+e);
             return false;
         } finally {
             try {
@@ -191,7 +191,7 @@ public class ConsultasTrabajador extends Conexion {
             }
             return false;
         } catch (SQLException e) {
-            System.err.println(e);
+            System.err.println("Error en Query buscar: "+e);
             return false;
         } finally {
             try {

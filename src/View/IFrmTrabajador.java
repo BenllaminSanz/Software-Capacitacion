@@ -24,7 +24,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         PopMenu_Baja = new javax.swing.JPopupMenu();
         ItemRestaurar = new javax.swing.JMenuItem();
         ItemEliminar_Baja = new javax.swing.JMenuItem();
-        ItemModificarBaja = new javax.swing.JMenuItem();
+        ItemModificar_Baja = new javax.swing.JMenuItem();
         jTabbedPane1 = new javax.swing.JTabbedPane();
         Panel_Trabajador = new javax.swing.JPanel();
         label_buscar = new javax.swing.JLabel();
@@ -70,8 +70,8 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         ItemEliminar_Baja.setText("Eliminar");
         PopMenu_Baja.add(ItemEliminar_Baja);
 
-        ItemModificarBaja.setText("jMenuItem1");
-        PopMenu_Baja.add(ItemModificarBaja);
+        ItemModificar_Baja.setText("Modificar");
+        PopMenu_Baja.add(ItemModificar_Baja);
 
         setClosable(true);
         setIconifiable(true);
@@ -289,7 +289,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem ItemEliminar;
     public javax.swing.JMenuItem ItemEliminar_Baja;
     public javax.swing.JMenuItem ItemModificar;
-    private javax.swing.JMenuItem ItemModificarBaja;
+    public javax.swing.JMenuItem ItemModificar_Baja;
     public javax.swing.JMenuItem ItemRestaurar;
     public javax.swing.JMenuItem Item_Lista_Nuevos_Tbr;
     public javax.swing.JMenuItem Item_NuevoTrabajador;

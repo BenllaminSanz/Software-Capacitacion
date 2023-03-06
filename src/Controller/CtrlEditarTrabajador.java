@@ -63,7 +63,6 @@ public class CtrlEditarTrabajador implements ActionListener {
                 mod.setRFC_Trabajador(frm.txt_RFC.getText());
                 mod.setIMSS_Trabajador(frm.txt_IMSS.getText());
 
-                //Convertir la entrada de tipo java.util.date a un String
                 String fecha = ((JTextField) frm.dt_Ingreso.getDateEditor().getUiComponent()).getText();
                 mod.setFecha_Antiguedad(fecha);
 
@@ -82,7 +81,9 @@ public class CtrlEditarTrabajador implements ActionListener {
                 mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
 
                 String fecha1 = ((JTextField) frm.dt_Cumpleaños.getDateEditor().getUiComponent()).getText();
-                mod.setFecha_Cumpleaños(fecha1);
+                if (!fecha1.isEmpty()) {
+                    mod.setFecha_Cumpleaños(fecha1);
+                }
 
                 mod.setEmail_Trabajador(frm.txt_Email.getText());
                 mod.setTel_Trabajador(frm.txt_tel.getText());
@@ -102,14 +103,9 @@ public class CtrlEditarTrabajador implements ActionListener {
                         JOptionPane.showMessageDialog(null, "Error al guardar");
                     }
                 }
-            } catch (NumberFormatException er) {
+            } catch (NumberFormatException | SQLException | ParseException ex) {
                 JOptionPane.showMessageDialog(null, "No deje espacios en blanco");
-                System.err.println(" Error en la entrada de Datos" + er);
-            } catch (SQLException ex) {
-                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null,
-                        "Erro al ingresar datos a la base de datos: " + ex);
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                System.err.println(" Error en la entrada de Datos: " + ex);
             }
         }
 
@@ -156,7 +152,7 @@ public class CtrlEditarTrabajador implements ActionListener {
                     JOptionPane.showMessageDialog(null, "Error al modificar");
                 }
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                System.err.println("Error al Actualizar: " + ex);
             }
         }
 

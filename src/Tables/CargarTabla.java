@@ -18,8 +18,6 @@ import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JTable;
@@ -304,7 +302,7 @@ public class CargarTabla {
         return lbu;
     }
 
-    public static List<Trabajador> buscarTablaTrabajador(String texto) {
+    public static List<Trabajador> buscarTablaTrabajador(String texto) throws ParseException {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
 
@@ -324,12 +322,8 @@ public class CargarTabla {
                 tbr.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
                 tbr.setCURP_Trabajador(rs.getString("Curp_Trabajador"));
                 tbr.setRFC_Trabajador(rs.getString("RFC_Trabajador"));
-                try {
-                    tbr.setFecha_Antiguedad(DateTools.MySQLtoString(
-                            rs.getDate("Fecha_Antiguedad")));
-                } catch (ParseException ex) {
-                    Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                tbr.setFecha_Antiguedad(DateTools.MySQLtoString(
+                        rs.getDate("Fecha_Antiguedad")));
                 tbr.setNombre_Area(rs.getString("Nombre_Area"));
                 tbr.setNombre_Turno(rs.getString("Nombre_Turno"));
                 tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
@@ -555,7 +549,7 @@ public class CargarTabla {
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_Trabajador);
     }
 
-    public static void disignTrabajadorB(IFrmTrabajador frm, String texto) {
+    public static void disignTrabajadorB(IFrmTrabajador frm, String texto) throws ParseException {
         //Modelo de la tabla personaliza de trabajador
         TableTrabajador Ttbr = new TableTrabajador(CargarTabla.buscarTablaTrabajador(texto));
         frm.jTable_Trabajadores.setModel(Ttbr);

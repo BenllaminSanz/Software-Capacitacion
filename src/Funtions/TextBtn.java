@@ -40,14 +40,17 @@ public class TextBtn {
                     frm.txt_area.setSelectedIndex(Integer.parseInt(idx2) - 1);
 
                     //Aun falta por asignar el puesto 
-                    
                     String idx3 = CbBoxFuctions.Capturar("turno", "idTurno",
                             "nombre_turno", mod.getNombre_Turno());
                     CbBoxFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
                     frm.txt_turno.setSelectedIndex(Integer.parseInt(idx3) - 1);
 
                     frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
-                    frm.dt_Cumpleaños.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
+                    
+                    if (mod.getFecha_Cumpleaños() != null) {
+                        frm.dt_Cumpleaños.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
+                    }
+                    
                     frm.txt_Email.setText(mod.getEmail_Trabajador());
                     frm.txt_tel.setText(mod.getTel_Trabajador());
                     frm.txtA_Com.setText(mod.getComentario());

@@ -52,10 +52,12 @@ public class IFrmEditarBaja extends javax.swing.JInternalFrame {
         jLabel12 = new javax.swing.JLabel();
         txt_Email = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
-        dt_Cumpleaños = new com.toedter.calendar.JDateChooser();
+        dt_Baja = new com.toedter.calendar.JDateChooser();
         jLabel14 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtA_Com = new javax.swing.JTextArea();
+        jLabel15 = new javax.swing.JLabel();
+        dt_Cumpleaños1 = new com.toedter.calendar.JDateChooser();
 
         setClosable(true);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -218,6 +220,8 @@ public class IFrmEditarBaja extends javax.swing.JInternalFrame {
         txtA_Com.setRows(5);
         jScrollPane1.setViewportView(txtA_Com);
 
+        jLabel15.setText("Fecha de Baja:");
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -234,8 +238,10 @@ public class IFrmEditarBaja extends javax.swing.JInternalFrame {
                                 .addComponent(jLabel12)
                                 .addComponent(txt_Email))
                             .addComponent(jLabel13)
-                            .addComponent(dt_Cumpleaños, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel14))
+                            .addComponent(dt_Baja, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel14)
+                            .addComponent(jLabel15)
+                            .addComponent(dt_Cumpleaños1, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 8, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -245,7 +251,7 @@ public class IFrmEditarBaja extends javax.swing.JInternalFrame {
                 .addContainerGap()
                 .addComponent(jLabel13)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(dt_Cumpleaños, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(dt_Cumpleaños1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel11)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -254,7 +260,11 @@ public class IFrmEditarBaja extends javax.swing.JInternalFrame {
                 .addComponent(jLabel12)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txt_Email, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(57, 57, 57)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel15)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(dt_Baja, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(7, 7, 7)
                 .addComponent(jLabel14)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
@@ -310,7 +320,8 @@ public class IFrmEditarBaja extends javax.swing.JInternalFrame {
     public javax.swing.JButton btn_cancelar;
     public javax.swing.JButton btn_guardar;
     public javax.swing.JButton btn_limpiar;
-    public com.toedter.calendar.JDateChooser dt_Cumpleaños;
+    public com.toedter.calendar.JDateChooser dt_Baja;
+    public com.toedter.calendar.JDateChooser dt_Cumpleaños1;
     public com.toedter.calendar.JDateChooser dt_Ingreso;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
@@ -318,6 +329,7 @@ public class IFrmEditarBaja extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

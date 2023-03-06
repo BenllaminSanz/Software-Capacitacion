@@ -19,13 +19,13 @@ public class DateTools {
 
     //Metodo para adaptar las fechas en el formato de Excel a MySQL
     public static String StringtoMySQL(String fecha) throws ParseException {
-        if (fecha == null) {
-            return null;
-        } else {
+        if (fecha != null && !fecha.isEmpty()) {
             SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy");
             SimpleDateFormat formatoSalida = new SimpleDateFormat("yyyy-MM-dd");
             Date fechaD = formatoEntrada.parse(fecha);
             return formatoSalida.format(fechaD);
+        } else {
+            return null;
         }
     }
 
@@ -39,22 +39,22 @@ public class DateTools {
 
     //Metodo para adaptar las fechas en el formato de Excel a MySQL
     public static Date StringtoDatePDF(String fecha) throws ParseException {
-        if (fecha == null) {
-            return null;
+        if (fecha != null && !fecha.isEmpty()) {
+        SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
+        return formatoSalida.parse(fecha);
         } else {
-            SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
-            return formatoSalida.parse(fecha);
+            return null;
         }
     }
 
     //Metodo para adaptar las fechas en el formato de MySQL a de uso en la empresa
     public static String MySQLtoString(Date fecha) throws ParseException {
-        if (fecha == null) {
+        if (fecha != null) {
+        SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
+        String fechaStr = formatoSalida.format(fecha);
+        return fechaStr;
+        } else{
             return null;
-        } else {
-            SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
-            String fechaStr = formatoSalida.format(fecha);
-            return fechaStr;
         }
     }
 
@@ -69,7 +69,7 @@ public class DateTools {
         SimpleDateFormat formatFecha = new SimpleDateFormat("dd-MM-yyyy");
         return formatFecha.format(fecha);
     }
-    
+
     public static Date FechaActualDocD() {
         Date fecha = new Date();
         return fecha;
