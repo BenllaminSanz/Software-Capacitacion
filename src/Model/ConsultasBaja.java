@@ -78,8 +78,8 @@ public class ConsultasBaja extends Conexion {
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, tbr.getFolio_Trabajador());
-            ps.setString(2, DateTools.StringtoMySQL(tbr.getFecha_Baja()));
-            ps.setString(3, tbr.getFecha_Baja());
+            ps.setString(2, tbr.getNombre_Trabajador());
+            ps.setString(3, DateTools.StringtoMySQL(tbr.getFecha_Baja()));
             ps.setString(4, tbr.getComentario());
             ps.setString(5, tbr.getCURP_Trabajador());
             ps.setString(6, tbr.getRFC_Trabajador());

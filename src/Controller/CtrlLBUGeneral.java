@@ -61,7 +61,7 @@ public class CtrlLBUGeneral implements ActionListener {
             if (area.equals("Todas las áreas...") && puesto.equals("Todos...") && turno.equals("Todos...")) {
                 try {
                     if (Generator_PDF.LBUGeneral()) {
-                        
+
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al generar documento");
                     }
@@ -120,11 +120,7 @@ public class CtrlLBUGeneral implements ActionListener {
         }
 
         if (e.getSource() == frm.itemRptLBU_PDF) {
-            if (Generator_PDF.LBUOperativo()) {
-                
-            } else {
-                JOptionPane.showMessageDialog(null, "Error al generar documento");
-            }
+            Generator_PDF.LBUOperativo();
         }
     }
 

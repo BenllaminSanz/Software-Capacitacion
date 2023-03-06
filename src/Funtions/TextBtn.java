@@ -39,7 +39,12 @@ public class TextBtn {
                     CbBoxFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
                     frm.txt_area.setSelectedIndex(Integer.parseInt(idx2) - 1);
 
-                    //Aun falta por asignar el puesto 
+                    String idx1 = CbBoxFuctions.Capturar("puesto", "idPuesto",
+                            "Nombre_Puesto", mod.getNombre_Puesto());
+                    
+                    CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
+                    frm.txt_puesto.setSelectedIndex(Integer.parseInt(idx1) - 1);
+                    
                     String idx3 = CbBoxFuctions.Capturar("turno", "idTurno",
                             "nombre_turno", mod.getNombre_Turno());
                     CbBoxFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);

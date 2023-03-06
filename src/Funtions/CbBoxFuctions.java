@@ -74,12 +74,10 @@ public class CbBoxFuctions {
         Connection con = conn.getConnection();
         combo.removeAllItems();
 
-        combo.addItem("Todos...");
-
         try {
             ps = con.prepareStatement(sql);
             rs = ps.executeQuery();
-
+            combo.addItem("Todos...");
             while (rs.next()) {
                 combo.addItem(rs.getString(colum));
             }

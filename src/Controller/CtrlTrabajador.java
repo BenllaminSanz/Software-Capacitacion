@@ -255,7 +255,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             }
         }
 
-        //Elimina un trabajador seleccionado en la tabla
+        //Modifica un trabajador seleccionado en la tabla
         if (e.getSource() == frm.ItemModificar_Baja) {
             try {
                 String folio = frm.jTable_Bajas.getValueAt(

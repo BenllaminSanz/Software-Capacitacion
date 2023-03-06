@@ -83,7 +83,7 @@ public class CtrlEditarBaja implements ActionListener {
                 mod.setEmail_Trabajador(frm.txt_Email.getText());
                 mod.setTeléfono_Trabajador(frm.txt_tel.getText());
                 mod.setComentario(frm.txtA_Com.getText());
-                
+
                 String fecha2 = ((JTextField) frm.dt_Baja.getDateEditor().getUiComponent()).getText();
                 mod.setFecha_Baja(fecha2);
 
@@ -95,7 +95,7 @@ public class CtrlEditarBaja implements ActionListener {
                     JOptionPane.showMessageDialog(null, "Error al modificar");
                 }
             } catch (SQLException | ParseException ex) {
-                System.err.println("Error en la ejecucion: "+ex);
+                System.err.println("Error en la ejecucion: " + ex);
             }
         }
 
@@ -122,8 +122,16 @@ public class CtrlEditarBaja implements ActionListener {
                 frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
 
                 CbBoxFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
+                frm.txt_area.setSelectedIndex(mod.getÁrea_Trabajador() - 1);
+
                 CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
-                CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.txt_turno);
+                String idx1 = CbBoxFuctions.CapturarAnidado(
+                        "puesto", "area", "area_idArea", "idArea", "Nombre_Puesto", 
+                        "idPuesto", String.valueOf(mod.getPuesto_Trabajador()));
+                frm.txt_puesto.setSelectedItem(idx1);
+
+                CbBoxFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
+                frm.txt_turno.setSelectedIndex(mod.getTurno_Trabajador() - 1);
 
                 frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
                 frm.dt_Cumpleaños1.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
