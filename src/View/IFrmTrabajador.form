@@ -155,16 +155,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Bajas"/>
           </Properties>
-          <SubComponents>
-            <MenuItem class="javax.swing.JMenuItem" name="jMenuItem1">
-              <Properties>
-                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-                  <Image iconType="3" name="/Images/IconList.png"/>
-                </Property>
-                <Property name="text" type="java.lang.String" value="Listar Bajas"/>
-              </Properties>
-            </MenuItem>
-          </SubComponents>
         </Menu>
       </SubComponents>
     </Menu>
