@@ -17,40 +17,23 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author jesanchez
- */
 public class CtrlLBUGeneral implements ActionListener {
 
     private final LBU mod;
     private final IFrmLBU frm;
 
-    /**
-     *
-     */
+    
     public static PreparedStatement ps = null;
 
-    /**
-     *
-     */
     public static ResultSet rs = null;
 
-//    Relacionamos el controlador con la vista
-    /**
-     *
-     * @param mod
-     * @param frm
-     */
     public CtrlLBUGeneral(LBU mod, IFrmLBU frm) {
         this.mod = mod;
         this.frm = frm;
         this.frm.jButton1.addActionListener(this);
         this.frm.btn_RefreshTabla.addActionListener(this);
-        frm.jButton1.addActionListener(this);
-        frm.btn_RefreshTabla.addActionListener(this);
-        frm.btn_Imprimir.addActionListener(this);
-        frm.itemRptLBU_PDF.addActionListener(this);
+        this.frm.btn_Imprimir.addActionListener(this);
+        this.frm.itemRptLBU_PDF.addActionListener(this);
     }
 
     public void iniciar() throws ParseException {
@@ -68,10 +51,6 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.repaint();
     }
 
-    /**
-     *
-     * @param e
-     */
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == frm.btn_Imprimir) {

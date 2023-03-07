@@ -57,6 +57,10 @@ public class SubMenuItem extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        PopMenu_Trabajador = new javax.swing.JPopupMenu();
+        ItemAgregar = new javax.swing.JMenuItem();
+        ItemModificar = new javax.swing.JMenuItem();
+        ItemEliminar = new javax.swing.JMenuItem();
         jPanel1 = new javax.swing.JPanel();
         lbName = new javax.swing.JLabel();
         lbPropuesto = new javax.swing.JLabel();
@@ -80,6 +84,18 @@ public class SubMenuItem extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+
+        ItemAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
+        ItemAgregar.setText("Agregar");
+        PopMenu_Trabajador.add(ItemAgregar);
+
+        ItemModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
+        ItemModificar.setText("Modificar");
+        PopMenu_Trabajador.add(ItemModificar);
+
+        ItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
+        ItemEliminar.setText("Eliminar");
+        PopMenu_Trabajador.add(ItemEliminar);
 
         addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
@@ -258,6 +274,10 @@ private void setLabel(JLabel label, String text) {
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JLabel Icon;
+    public javax.swing.JMenuItem ItemAgregar;
+    public javax.swing.JMenuItem ItemEliminar;
+    public javax.swing.JMenuItem ItemModificar;
+    public javax.swing.JPopupMenu PopMenu_Trabajador;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
