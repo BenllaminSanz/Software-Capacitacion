@@ -65,7 +65,7 @@ public class CtrlLBUGeneral implements ActionListener {
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al generar documento");
                     }
-                } catch (ParseException ex) {
+                } catch (ParseException | SQLException ex) {
                     Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
