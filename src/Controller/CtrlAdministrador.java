@@ -36,7 +36,7 @@ public class CtrlAdministrador implements ActionListener {
     public CtrlAdministrador(FrmAdministrador frm) {
         this.frm = frm;
         this.frm.btn_Trabajadores.addActionListener(this);
-        this.frm.btn_LBU.addActionListener(this);
+        this.frm.btn_Certificaciones.addActionListener(this);
         this.frm.jMenuItem1.addActionListener(this);
         this.frm.jMenuItem2.addActionListener(this);
     }
@@ -99,7 +99,7 @@ public class CtrlAdministrador implements ActionListener {
         }
 
         //Botón del LBU
-        if (e.getSource() == frm.btn_LBU || e.getSource() == frm.jMenuItem2) {
+        if (e.getSource() == frm.btn_Certificaciones || e.getSource() == frm.jMenuItem2) {
             String x = IFrmLBU.x;
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {

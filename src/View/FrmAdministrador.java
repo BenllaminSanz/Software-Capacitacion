@@ -18,6 +18,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
         Panel_Funciones_Administrador = new javax.swing.JPanel();
         jLabel_Logo = new javax.swing.JLabel();
         Panel_Botones = new javax.swing.JPanel();
+        btn_Certificaciones = new javax.swing.JButton();
         btn_Trabajadores = new javax.swing.JButton();
         btn_LBU = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
@@ -38,6 +39,13 @@ public class FrmAdministrador extends javax.swing.JFrame {
 
         Panel_Botones.setBackground(new java.awt.Color(255, 255, 255));
         Panel_Botones.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btn_Certificaciones.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_Certificaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/ganador (1).png"))); // NOI18N
+        btn_Certificaciones.setText("Capacitaciónes");
+        btn_Certificaciones.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
+        btn_Certificaciones.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        Panel_Botones.add(btn_Certificaciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 15, 150, 45));
 
         btn_Trabajadores.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_Trabajadores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconWorker.png"))); // NOI18N
@@ -71,7 +79,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(Panel_Funciones_Administrador, javax.swing.GroupLayout.DEFAULT_SIZE, 800, Short.MAX_VALUE)
+            .addComponent(Panel_Funciones_Administrador, javax.swing.GroupLayout.DEFAULT_SIZE, 961, Short.MAX_VALUE)
             .addComponent(Desktop_Administrador)
         );
         layout.setVerticalGroup(
@@ -89,6 +97,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
     public javax.swing.JDesktopPane Desktop_Administrador;
     public javax.swing.JPanel Panel_Botones;
     private javax.swing.JPanel Panel_Funciones_Administrador;
+    public javax.swing.JButton btn_Certificaciones;
     public javax.swing.JButton btn_LBU;
     public javax.swing.JButton btn_Trabajadores;
     public javax.swing.JLabel jLabel_Logo;
