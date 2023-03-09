@@ -8,6 +8,7 @@ import Model.LBU;
 import Model.Puesto;
 import Model.Supervisor;
 import Model.Trabajador;
+import Subviews.SubMenuItem;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
 import java.awt.Component;
@@ -688,22 +689,24 @@ public class CargarTabla {
         frm.jTable_LBU.setRowSorter(sorter);
     }
 
-    public static void disignLBUTrabajadorArea(JTable frm, int a, int b) {
+    public static void disignLBUTrabajadorArea(SubMenuItem frm, int a, int b) {
         //Modelo de la tabla personaliza de trabajador
         TableLBUTbr Tlbu = new TableLBUTbr(CargarTabla.cargarTablaLBUResumenTrabajador(a, b));
-        frm.setModel(Tlbu);
+        frm.jTable1.setModel(Tlbu);
 
-        JTableHeader header = frm.getTableHeader();
+        JTableHeader header = frm.jTable1.getTableHeader();
         ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
                 JLabel.CENTER);
 
-        TableColumnModel colum = frm.getColumnModel();
+        TableColumnModel colum = frm.jTable1.getColumnModel();
         colum.getColumn(0).setPreferredWidth(50);
         colum.getColumn(1).setPreferredWidth(50);
         colum.getColumn(2).setPreferredWidth(300);
 
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Tlbu);
-        frm.setRowSorter(sorter);
+        frm.jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        frm.jTable1.setRowSorter(sorter);
+        frm.jTable1.setComponentPopupMenu(frm.PopMenu_Trabajador);
     }
 
     public static void disignSupervisor(IFrmLBU frm) throws ParseException {

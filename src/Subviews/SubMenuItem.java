@@ -5,12 +5,19 @@
  */
 package Subviews;
 
+import Controller.CtrlEditarTrabajador;
+import Model.ConsultasTrabajador;
+import Model.Trabajador;
 import Tables.CargarTabla;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
+import java.text.ParseException;
 import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
@@ -44,7 +51,8 @@ public class SubMenuItem extends javax.swing.JPanel {
         setLabel(lbC, String.valueOf(C));
         setLabel(lbD, String.valueOf(D));
         setLabel(lbLV, String.valueOf(LV));
-        CargarTabla.disignLBUTrabajadorArea(jTable1, Sup, Pt);
+
+        CargarTabla.disignLBUTrabajadorArea(this, Sup, Pt);
         if (act != null) {
             this.act = act;
         }
@@ -216,8 +224,7 @@ public class SubMenuItem extends javax.swing.JPanel {
             hideMenu();
             this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 35));
         } else {
-            System.out.println(jTable1.getHeight());
-            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, jTable1.getHeight()+75));
+            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, jTable1.getHeight() + 75));
             showMenu();
         }
         if (act != null) {
@@ -256,7 +263,8 @@ public class SubMenuItem extends javax.swing.JPanel {
         } catch (InterruptedException e) {
         }
     }
-private void setLabel(JLabel label, String text) {
+
+    private void setLabel(JLabel label, String text) {
         label.setText(text);
         label.setHorizontalAlignment(SwingConstants.CENTER);
     }
@@ -272,6 +280,8 @@ private void setLabel(JLabel label, String text) {
             label.setForeground(new Color(0, 153, 0));
         }
     }
+
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JLabel Icon;
     public javax.swing.JMenuItem ItemAgregar;

@@ -21,10 +21,8 @@ public class CtrlLBUGeneral implements ActionListener {
 
     private final LBU mod;
     private final IFrmLBU frm;
-
     
     public static PreparedStatement ps = null;
-
     public static ResultSet rs = null;
 
     public CtrlLBUGeneral(LBU mod, IFrmLBU frm) {
@@ -47,7 +45,7 @@ public class CtrlLBUGeneral implements ActionListener {
         CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
         CargarTabla.disignLBU(frm, mod);
         CargarTabla.disignSupervisor(frm);
-        execute();
+        CargarLBU();
         frm.repaint();
     }
 
@@ -178,7 +176,7 @@ public class CtrlLBUGeneral implements ActionListener {
         }
     }
 
-    private void execute() {
+    private void CargarLBU() {
         CargarDatosTask task = new CargarDatosTask(frm, mod);
         task.addPropertyChangeListener((evt) -> {
             if ("progress".equals(evt.getPropertyName())) {
