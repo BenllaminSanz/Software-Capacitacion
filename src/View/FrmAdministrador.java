@@ -23,8 +23,10 @@ public class FrmAdministrador extends javax.swing.JFrame {
         btn_LBU = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenuItem2 = new javax.swing.JMenuItem();
+        itm_Trabajdores = new javax.swing.JMenuItem();
+        itm_LBU = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
+        itm_CmbTurnos = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setIconImage(getIconImage());
@@ -41,7 +43,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
         Panel_Botones.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btn_Certificaciones.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btn_Certificaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/ganador (1).png"))); // NOI18N
+        btn_Certificaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCertifycate.png"))); // NOI18N
         btn_Certificaciones.setText("Capacitaciónes");
         btn_Certificaciones.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_Certificaciones.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -65,13 +67,23 @@ public class FrmAdministrador extends javax.swing.JFrame {
 
         jMenu1.setText("Navegar");
 
-        jMenuItem1.setText("Trabajadores");
-        jMenu1.add(jMenuItem1);
+        itm_Trabajdores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconWorkerx16.png"))); // NOI18N
+        itm_Trabajdores.setText("Trabajadores");
+        jMenu1.add(itm_Trabajdores);
 
-        jMenuItem2.setText("LBU Operativo");
-        jMenu1.add(jMenuItem2);
+        itm_LBU.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCottonx16.png"))); // NOI18N
+        itm_LBU.setText("LBU Operativo");
+        jMenu1.add(itm_LBU);
 
         jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Funciones");
+
+        itm_CmbTurnos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconChangex16.png"))); // NOI18N
+        itm_CmbTurnos.setText("Cambiar Turnos");
+        jMenu2.add(itm_CmbTurnos);
+
+        jMenuBar1.add(jMenu2);
 
         setJMenuBar(jMenuBar1);
 
@@ -100,10 +112,12 @@ public class FrmAdministrador extends javax.swing.JFrame {
     public javax.swing.JButton btn_Certificaciones;
     public javax.swing.JButton btn_LBU;
     public javax.swing.JButton btn_Trabajadores;
+    public javax.swing.JMenuItem itm_CmbTurnos;
+    public javax.swing.JMenuItem itm_LBU;
+    public javax.swing.JMenuItem itm_Trabajdores;
     public javax.swing.JLabel jLabel_Logo;
     private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
-    public javax.swing.JMenuItem jMenuItem1;
-    public javax.swing.JMenuItem jMenuItem2;
     // End of variables declaration//GEN-END:variables
 }

@@ -6,8 +6,10 @@ programa funcine correctamente, esta ventana será la que use el administrador
 del sistema*/
 package Controller;
 
+import Funtions.DateTools;
 import Funtions.ViewTools;
 import Model.Bajas;
+import Model.Conexion;
 import Model.ConsultasBaja;
 import Model.ConsultasTrabajador;
 import Model.LBU;
@@ -20,11 +22,16 @@ import static java.awt.Frame.MAXIMIZED_BOTH;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.text.ParseException;
+import java.time.LocalDateTime;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
 
@@ -36,15 +43,19 @@ public class CtrlAdministrador implements ActionListener {
     public CtrlAdministrador(FrmAdministrador frm) {
         this.frm = frm;
         this.frm.btn_Trabajadores.addActionListener(this);
+        this.frm.btn_LBU.addActionListener(this);
         this.frm.btn_Certificaciones.addActionListener(this);
-        this.frm.jMenuItem1.addActionListener(this);
-        this.frm.jMenuItem2.addActionListener(this);
+        this.frm.itm_Trabajdores.addActionListener(this);
+        this.frm.itm_LBU.addActionListener(this);
+        this.frm.itm_CmbTurnos.addActionListener(this);
     }
 
     public void iniciar() {
         setLookAndFeel();
         setLogo();
         setWindowProperties();
+
+        cambioTurnoFecha();
     }
 
     private void setLookAndFeel() {
@@ -72,7 +83,7 @@ public class CtrlAdministrador implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         //Botón para iniciar la pantalla Trabajador
-        if (e.getSource() == frm.btn_Trabajadores ||e.getSource() == frm.jMenuItem1) {
+        if (e.getSource() == frm.btn_Trabajadores || e.getSource() == frm.itm_Trabajdores) {
             String x = IFrmTrabajador.x;
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
@@ -99,7 +110,7 @@ public class CtrlAdministrador implements ActionListener {
         }
 
         //Botón del LBU
-        if (e.getSource() == frm.btn_Certificaciones || e.getSource() == frm.jMenuItem2) {
+        if (e.getSource() == frm.btn_LBU || e.getSource() == frm.itm_LBU) {
             String x = IFrmLBU.x;
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
@@ -112,13 +123,113 @@ public class CtrlAdministrador implements ActionListener {
                     ctrl.iniciar();
                     frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
-                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, 
-                            null, "Error al cargar la pantalla LBU Operativo"+ex);
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
+                            null, "Error al cargar la pantalla LBU Operativo" + ex);
                     frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 }
 
                 //LLamado de la vista Trabajador
                 ViewTools.Centrar(frm, frmL);
+            }
+        }
+
+        if (e.getSource() == frm.itm_CmbTurnos) {
+            try {
+                cambioTurnoManual();
+            } catch (SQLException ex) {
+                Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+    }
+
+    private void cambioTurnoFecha() {
+        LocalDateTime fechaActual = LocalDateTime.now();
+        int mesActual = fechaActual.getMonthValue();
+        int diaActual = fechaActual.getDayOfMonth();
+
+        if (diaActual == 6 && (mesActual % 3) == 0) {
+            String message = "Hoy es día " + diaActual + " de " + DateTools.obtenerNombreMes(mesActual)
+                    + ". ¿Desea autorizar el cambio de turno?";
+            int opcion = JOptionPane.showConfirmDialog(frm, message,
+                    "Cambio de turno", JOptionPane.YES_NO_OPTION);
+
+            if (opcion == JOptionPane.YES_OPTION) {
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                Conexion con = new Conexion();
+                Connection conn = con.getConnection();
+                CallableStatement cs = null;
+                String sql = "{CALL sistema_capacitacion.cambiar_turnos_fecha()}";
+
+                try {
+                    cs = conn.prepareCall(sql);
+                    cs.execute();
+                    JOptionPane.showConfirmDialog(frm, "Cambio Exitoso de Turno",
+                            "Cambio de turno", JOptionPane.CLOSED_OPTION);
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+
+                } catch (SQLException e) {
+                    JOptionPane.showConfirmDialog(frm,
+                            "Cambio Exitoso de Fallido. Contacte con el programador.",
+                            "Cambio de turno", JOptionPane.CLOSED_OPTION);
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    System.err.println(e);
+                } finally {
+                    try {
+                        if (cs != null) {
+                            cs.close();
+                        }
+                        if (conn != null) {
+                            conn.close();
+                        }
+                    } catch (SQLException e) {
+                        System.err.println(e);
+                    }
+                }
+            }
+        }
+    }
+
+    private void cambioTurnoManual() throws SQLException {
+        LocalDateTime fechaActual = LocalDateTime.now();
+        int mesActual = fechaActual.getMonthValue();
+        int diaActual = fechaActual.getDayOfMonth();
+
+        String message = "Hoy es día " + diaActual + " de " + DateTools.obtenerNombreMes(mesActual)
+                + ". ¿Desea autorizar el cambio de turno manualmente?";
+        int opcion = JOptionPane.showConfirmDialog(frm, message,
+                "Cambio de turno", JOptionPane.YES_NO_OPTION);
+
+        if (opcion == JOptionPane.YES_OPTION) {
+            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            Conexion con = new Conexion();
+            Connection conn = con.getConnection();
+            CallableStatement cs = null;
+            String sql = "{CALL sistema_capacitacion.cambiar_turnos()}";
+
+            try {
+                cs = conn.prepareCall(sql);
+                cs.execute();
+                JOptionPane.showConfirmDialog(frm, "Cambio Exitoso de Turno",
+                        "Cambio de turno", JOptionPane.CLOSED_OPTION);
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+
+            } catch (SQLException e) {
+                JOptionPane.showConfirmDialog(frm,
+                        "Cambio Exitoso de Fallido. Contacte con el programador.",
+                        "Cambio de turno", JOptionPane.CLOSED_OPTION);
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                System.err.println(e);
+            } finally {
+                try {
+                    if (cs != null) {
+                        cs.close();
+                    }
+                    if (conn != null) {
+                        conn.close();
+                    }
+                } catch (SQLException e) {
+                    System.err.println(e);
+                }
             }
         }
     }

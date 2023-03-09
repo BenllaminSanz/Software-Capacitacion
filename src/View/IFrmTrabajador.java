@@ -28,14 +28,14 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         jTabbedPane1 = new javax.swing.JTabbedPane();
         Panel_Trabajador = new javax.swing.JPanel();
         label_buscar = new javax.swing.JLabel();
-        txt_buscar = new javax.swing.JTextField();
+        txt_buscar_Tbr = new javax.swing.JTextField();
         btn_AgregarTrabajador = new javax.swing.JButton();
         btn_RefreshTabla = new javax.swing.JButton();
         ScrollPane = new javax.swing.JScrollPane();
         jTable_Trabajadores = new javax.swing.JTable();
         Panel_Bajas = new javax.swing.JPanel();
         label_buscar2 = new javax.swing.JLabel();
-        txt_buscar2 = new javax.swing.JTextField();
+        txt_buscar_bajas = new javax.swing.JTextField();
         btn_RefreshTabla2 = new javax.swing.JButton();
         ScrollPane1 = new javax.swing.JScrollPane();
         jTable_Bajas = new javax.swing.JTable();
@@ -49,6 +49,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         Item_TrabajadoresExcel = new javax.swing.JMenuItem();
         Item_Lista_Nuevos_Tbr = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
+        Item_Lista_Bajas_Tbr = new javax.swing.JMenuItem();
 
         ItemAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         ItemAgregar.setText("Agregar");
@@ -101,7 +102,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         label_buscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         label_buscar.setText("Buscar Trabajador:");
 
-        txt_buscar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txt_buscar_Tbr.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         btn_AgregarTrabajador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconNewWorker.png"))); // NOI18N
 
@@ -125,7 +126,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
                 .addGap(10, 10, 10)
                 .addComponent(label_buscar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txt_buscar, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_buscar_Tbr, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(10, 10, 10)
                 .addComponent(btn_AgregarTrabajador, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 412, Short.MAX_VALUE)
@@ -147,7 +148,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
                             .addComponent(btn_AgregarTrabajador, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(Panel_TrabajadorLayout.createSequentialGroup()
                         .addGap(10, 10, 10)
-                        .addComponent(txt_buscar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(txt_buscar_Tbr, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(ScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 475, Short.MAX_VALUE))
         );
@@ -159,7 +160,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         label_buscar2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         label_buscar2.setText("Buscar Trabajador:");
 
-        txt_buscar2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txt_buscar_bajas.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         btn_RefreshTabla2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconRefresh.png"))); // NOI18N
 
@@ -181,7 +182,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
                 .addGap(10, 10, 10)
                 .addComponent(label_buscar2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txt_buscar2, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_buscar_bajas, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 457, Short.MAX_VALUE)
                 .addComponent(btn_RefreshTabla2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -199,7 +200,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
                         .addComponent(btn_RefreshTabla2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(Panel_BajasLayout.createSequentialGroup()
                         .addGap(10, 10, 10)
-                        .addComponent(txt_buscar2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(txt_buscar_bajas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(ScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 475, Short.MAX_VALUE))
         );
@@ -256,6 +257,11 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
 
         jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
         jMenu1.setText("Bajas");
+
+        Item_Lista_Bajas_Tbr.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconList.png"))); // NOI18N
+        Item_Lista_Bajas_Tbr.setText("Listar Bajas");
+        jMenu1.add(Item_Lista_Bajas_Tbr);
+
         Bar_Trabajador.add(jMenu1);
 
         setJMenuBar(Bar_Trabajador);
@@ -292,6 +298,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem ItemModificar;
     public javax.swing.JMenuItem ItemModificar_Baja;
     public javax.swing.JMenuItem ItemRestaurar;
+    public javax.swing.JMenuItem Item_Lista_Bajas_Tbr;
     public javax.swing.JMenuItem Item_Lista_Nuevos_Tbr;
     public javax.swing.JMenuItem Item_NuevoTrabajador;
     public javax.swing.JMenuItem Item_TrabajadoresExcel;
@@ -313,8 +320,8 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JTable jTable_Trabajadores;
     private javax.swing.JLabel label_buscar;
     private javax.swing.JLabel label_buscar2;
-    public javax.swing.JTextField txt_buscar;
-    public javax.swing.JTextField txt_buscar2;
+    public javax.swing.JTextField txt_buscar_Tbr;
+    public javax.swing.JTextField txt_buscar_bajas;
     private javax.swing.JLabel txt_panel1;
     public javax.swing.JLabel txt_total;
     // End of variables declaration//GEN-END:variables

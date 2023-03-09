@@ -15,7 +15,7 @@ import Model.Trabajador;
 import Subviews.IFrmEditarBaja;
 import View.FrmAdministrador;
 import Subviews.IFrmEditarTrabajador;
-import Subviews.IFrmVentanaFechaListaTrabajador;
+import Subviews.IFrmVentanaFecha;
 import Tables.CargarTabla;
 import View.IFrmTrabajador;
 import java.awt.Cursor;
@@ -67,10 +67,12 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
         this.frm.ItemModificar.addActionListener(this);
         this.frm.ItemEliminar.addActionListener(this);
         this.frm.Item_Lista_Nuevos_Tbr.addActionListener(this);
+        this.frm.Item_Lista_Bajas_Tbr.addActionListener(this);
         this.frm.ItemEliminar_Baja.addActionListener(this);
         this.frm.ItemRestaurar.addActionListener(this);
         this.frm.ItemModificar_Baja.addActionListener(this);
-        this.frm.txt_buscar.addKeyListener(this);
+        this.frm.txt_buscar_Tbr.addKeyListener(this);
+        this.frm.txt_buscar_bajas.addKeyListener(this);
     }
 
     //Funcion de inicio
@@ -83,7 +85,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
     }
 
     private void setPlaceholderText() {
-        TextPrompt placeholder1 = new TextPrompt("Folio/Nombre", frm.txt_buscar);
+        TextPrompt placeholder1 = new TextPrompt("Folio/Nombre", frm.txt_buscar_Tbr);
     }
 
     private void setWindowProperties() {
@@ -273,8 +275,20 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
         }
 
         if (e.getSource() == frm.Item_Lista_Nuevos_Tbr) {
-            IFrmVentanaFechaListaTrabajador frmT = new IFrmVentanaFechaListaTrabajador();
-            CtrlListaNuevosTrabajadores ctrl = new CtrlListaNuevosTrabajadores(mod, frmT);
+            String title = "Listar Nuevos Trabajadores";
+            String desc = "Selecciona la Fecha de Ingreso de los nuevos trabajadores";
+            IFrmVentanaFecha frmT = new IFrmVentanaFecha();
+            CtrlListaTrabajadores ctrl = new CtrlListaTrabajadores(mod, frmT, title, desc);
+            ctrl.iniciar();
+
+            ViewTools.Centrar(frmA, frmT);
+        }
+
+        if (e.getSource() == frm.Item_Lista_Bajas_Tbr) {
+            String title = "Listar Bajas de Trabajadores";
+            String desc = "Selecciona la Fecha de Baja de los trabajadores";
+            IFrmVentanaFecha frmT = new IFrmVentanaFecha();
+            CtrlListaTrabajadores ctrl = new CtrlListaTrabajadores(mod, frmT, title, desc);
             ctrl.iniciar();
 
             ViewTools.Centrar(frmA, frmT);
@@ -299,8 +313,8 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
 
     @Override
     public void keyReleased(KeyEvent e) {
-        if (e.getSource() == frm.txt_buscar) {
-            String texto = frm.txt_buscar.getText();
+        if (e.getSource() == frm.txt_buscar_Tbr) {
+            String texto = frm.txt_buscar_Tbr.getText();
             if (texto.equals("")) {
                 try {
                     CargarTabla.disignTrabajador(frm);
@@ -316,8 +330,8 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             }
         }
 
-        if (e.getSource() == frm.txt_buscar2) {
-            String texto = frm.txt_buscar2.getText();
+        if (e.getSource() == frm.txt_buscar_bajas) {
+            String texto = frm.txt_buscar_bajas.getText();
             if (texto.equals("")) {
                 try {
                     CargarTabla.disignBajas(frm);
@@ -335,7 +349,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
     }
 
     public void limpiar() {
-        frm.txt_buscar.setText(null);
+        frm.txt_buscar_Tbr.setText(null);
     }
 
     public void actualizar() throws ParseException {

@@ -155,6 +155,19 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Bajas"/>
           </Properties>
+          <SubComponents>
+            <MenuItem class="javax.swing.JMenuItem" name="Item_Lista_Bajas_Tbr">
+              <Properties>
+                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/Images/IconList.png"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Listar Bajas"/>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_VariableModifier" type="java.lang.Integer" value="1"/>
+              </AuxValues>
+            </MenuItem>
+          </SubComponents>
         </Menu>
       </SubComponents>
     </Menu>
@@ -227,7 +240,7 @@
                       <EmptySpace min="10" pref="10" max="-2" attributes="0"/>
                       <Component id="label_buscar" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="txt_buscar" min="-2" pref="286" max="-2" attributes="0"/>
+                      <Component id="txt_buscar_Tbr" min="-2" pref="286" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
                       <Component id="btn_AgregarTrabajador" min="-2" pref="35" max="-2" attributes="0"/>
                       <EmptySpace pref="412" max="32767" attributes="0"/>
@@ -254,7 +267,7 @@
                           </Group>
                           <Group type="102" attributes="0">
                               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                              <Component id="txt_buscar" min="-2" max="-2" attributes="0"/>
+                              <Component id="txt_buscar_Tbr" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -272,7 +285,7 @@
                 <Property name="text" type="java.lang.String" value="Buscar Trabajador:"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JTextField" name="txt_buscar">
+            <Component class="javax.swing.JTextField" name="txt_buscar_Tbr">
               <Properties>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="org.netbeans.modules.form.compat2.border.SoftBevelBorderInfo">
@@ -351,7 +364,7 @@
                       <EmptySpace min="10" pref="10" max="-2" attributes="0"/>
                       <Component id="label_buscar2" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="txt_buscar2" min="-2" pref="286" max="-2" attributes="0"/>
+                      <Component id="txt_buscar_bajas" min="-2" pref="286" max="-2" attributes="0"/>
                       <EmptySpace pref="457" max="32767" attributes="0"/>
                       <Component id="btn_RefreshTabla2" min="-2" pref="35" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
@@ -373,7 +386,7 @@
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                              <Component id="txt_buscar2" min="-2" max="-2" attributes="0"/>
+                              <Component id="txt_buscar_bajas" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
@@ -391,7 +404,7 @@
                 <Property name="text" type="java.lang.String" value="Buscar Trabajador:"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JTextField" name="txt_buscar2">
+            <Component class="javax.swing.JTextField" name="txt_buscar_bajas">
               <Properties>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="org.netbeans.modules.form.compat2.border.SoftBevelBorderInfo">

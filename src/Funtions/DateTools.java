@@ -40,8 +40,8 @@ public class DateTools {
     //Metodo para adaptar las fechas en el formato de Excel a MySQL
     public static Date StringtoDatePDF(String fecha) throws ParseException {
         if (fecha != null && !fecha.isEmpty()) {
-        SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
-        return formatoSalida.parse(fecha);
+            SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
+            return formatoSalida.parse(fecha);
         } else {
             return null;
         }
@@ -50,10 +50,10 @@ public class DateTools {
     //Metodo para adaptar las fechas en el formato de MySQL a de uso en la empresa
     public static String MySQLtoString(Date fecha) throws ParseException {
         if (fecha != null) {
-        SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
-        String fechaStr = formatoSalida.format(fecha);
-        return fechaStr;
-        } else{
+            SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
+            String fechaStr = formatoSalida.format(fecha);
+            return fechaStr;
+        } else {
             return null;
         }
     }
@@ -93,5 +93,36 @@ public class DateTools {
         SimpleDateFormat formatFecha = new SimpleDateFormat("dd/MM/yyyy");
         String fechaD = formatFecha.format(cal.getTime());
         return fechaD;
+    }
+
+    public static String obtenerNombreMes(int mes) {
+        switch (mes) {
+            case 1:
+                return "enero";
+            case 2:
+                return "febrero";
+            case 3:
+                return "marzo";
+            case 4:
+                return "abril";
+            case 5:
+                return "mayo";
+            case 6:
+                return "junio";
+            case 7:
+                return "julio";
+            case 8:
+                return "agosto";
+            case 9:
+                return "septiembre";
+            case 10:
+                return "octubre";
+            case 11:
+                return "noviembre";
+            case 12:
+                return "diciembre";
+            default:
+                return "";
+        }
     }
 }
