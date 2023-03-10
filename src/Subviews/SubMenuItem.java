@@ -5,19 +5,12 @@
  */
 package Subviews;
 
-import Controller.CtrlEditarTrabajador;
-import Model.ConsultasTrabajador;
-import Model.Trabajador;
-import Tables.CargarTabla;
+import Tables.DesingTabla;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionListener;
-import java.sql.SQLException;
-import java.text.ParseException;
 import java.util.ArrayList;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 
@@ -52,7 +45,7 @@ public class SubMenuItem extends javax.swing.JPanel {
         setLabel(lbD, String.valueOf(D));
         setLabel(lbLV, String.valueOf(LV));
 
-        CargarTabla.disignLBUTrabajadorArea(this, Sup, Pt);
+        DesingTabla.disignLBUTrabajadorArea(this, Sup, Pt);
         if (act != null) {
             this.act = act;
         }

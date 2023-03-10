@@ -11,8 +11,10 @@ import Funtions.ViewTools;
 import Model.Bajas;
 import Model.Conexion;
 import Model.ConsultasBaja;
+import Model.ConsultasSupervisor;
 import Model.ConsultasTrabajador;
 import Model.LBU;
+import Model.Supervisor;
 import Model.Trabajador;
 import View.FrmAdministrador;
 import View.IFrmLBU;
@@ -92,13 +94,15 @@ public class CtrlAdministrador implements ActionListener {
                 ConsultasTrabajador modC = new ConsultasTrabajador();
                 Bajas mod2 = new Bajas();
                 ConsultasBaja modC2 = new ConsultasBaja();
+                Supervisor mod3 = new Supervisor();
+                ConsultasSupervisor modC3 = new ConsultasSupervisor();
                 IFrmTrabajador frmT = new IFrmTrabajador();
                 //Llamada al Controlador de trabajador
-                CtrlTrabajador ctrl = new CtrlTrabajador(modT, modC, mod2, modC2, frmT, frm);
+                CtrlTrabajador ctrl = new CtrlTrabajador(modT, modC, mod2, modC2, mod3, modC3, frmT, frm);
                 try {
                     ctrl.iniciar();
                     frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                } catch (ParseException ex) {
+                } catch (ParseException | SQLException ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
                             null, "Error al cargar ventana trabajador" + ex);
                     frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));

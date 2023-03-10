@@ -6,21 +6,26 @@ de datos de los trabajadores, asi como facilitar herramientas para adminitar de
 manera eficiente estos datos*/
 package Controller;
 
+import Funtions.CbBoxFuctions;
 import Funtions.ViewTools;
 import Funtions.TextPrompt;
 import Model.Bajas;
 import Model.ConsultasBaja;
+import Model.ConsultasSupervisor;
 import Model.ConsultasTrabajador;
+import Model.Supervisor;
 import Model.Trabajador;
 import Subviews.IFrmEditarBaja;
 import View.FrmAdministrador;
 import Subviews.IFrmEditarTrabajador;
 import Subviews.IFrmVentanaFecha;
-import Tables.CargarTabla;
+import Tables.DesingTabla;
 import View.IFrmTrabajador;
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.io.File;
@@ -34,12 +39,14 @@ import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 
-public class CtrlTrabajador implements ActionListener, KeyListener {
+public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener {
 
     private final Trabajador mod;
     private final ConsultasTrabajador modC;
     private final Bajas mod2;
     private final ConsultasBaja modC2;
+    private final Supervisor mod3;
+    private final ConsultasSupervisor modC3;
     private final IFrmTrabajador frm;
 
     private final FrmAdministrador frmA;
@@ -51,11 +58,14 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
 
     //Relacionamos el controlador con la vista
     public CtrlTrabajador(Trabajador mod, ConsultasTrabajador modC,
-            Bajas mod2, ConsultasBaja modC2, IFrmTrabajador frm, FrmAdministrador frmA) {
+            Bajas mod2, ConsultasBaja modC2, Supervisor mod3, ConsultasSupervisor modC3,
+            IFrmTrabajador frm, FrmAdministrador frmA) {
         this.mod = mod;
         this.modC = modC;
         this.mod2 = mod2;
         this.modC2 = modC2;
+        this.mod3 = mod3;
+        this.modC3 = modC3;
         this.frm = frm;
         this.frmA = frmA;
         this.frm.btn_AgregarTrabajador.addActionListener(this);
@@ -73,12 +83,18 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
         this.frm.ItemModificar_Baja.addActionListener(this);
         this.frm.txt_buscar_Tbr.addKeyListener(this);
         this.frm.txt_buscar_bajas.addKeyListener(this);
+        this.frm.cb_Area.addItemListener(this);
+        this.frm.ItemAgregarS.addActionListener(this);
+        this.frm.ItemModificarS.addActionListener(this);
+        this.frm.ItemEliminarS.addActionListener(this);
     }
 
     //Funcion de inicio
-    public void iniciar() throws ParseException {
-        CargarTabla.disignTrabajador(frm);
-        CargarTabla.disignBajas(frm);
+    public void iniciar() throws ParseException, SQLException {
+        DesingTabla.disignTrabajador(frm);
+        DesingTabla.disignBajas(frm);
+        DesingTabla.disignSupervisorEdit(frm);
+        CbBoxFuctions.Llenar("area", "Nombre_Area", frm.cb_Area);
         setPlaceholderText();
         setWindowProperties();
         frm.txt_total.setText(String.valueOf(frm.jTable_Trabajadores.getRowCount()));
@@ -304,26 +320,18 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
     }
 
     @Override
-    public void keyTyped(KeyEvent e) {
-    }
-
-    @Override
-    public void keyPressed(KeyEvent e) {
-    }
-
-    @Override
     public void keyReleased(KeyEvent e) {
         if (e.getSource() == frm.txt_buscar_Tbr) {
             String texto = frm.txt_buscar_Tbr.getText();
             if (texto.equals("")) {
                 try {
-                    CargarTabla.disignTrabajador(frm);
+                    DesingTabla.disignTrabajador(frm);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
                 try {
-                    CargarTabla.disignTrabajadorB(frm, texto);
+                    DesingTabla.disignTrabajadorB(frm, texto);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
@@ -334,14 +342,45 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             String texto = frm.txt_buscar_bajas.getText();
             if (texto.equals("")) {
                 try {
-                    CargarTabla.disignBajas(frm);
+                    DesingTabla.disignBajas(frm);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
                 try {
-                    CargarTabla.disignBajasB(frm, texto);
+                    DesingTabla.disignBajasB(frm, texto);
                 } catch (ParseException ex) {
+                    Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
+        }
+
+//        //Elimina un trabajador seleccionado en la tabla
+//        if (e.getSource() == frm.ItemAgregarS) {
+//            try {
+//                String folio = frm.jTable_Supervisores.getValueAt(
+//                        frm.jTable_Supervisores.getSelectedRow(), 0).toString();
+//                
+//                mod3.setId_supervisor(
+//                        CbBoxFuctions.Capturar("supervisor", "idSupervisor", "Nombre_Supervisor", folio));
+//                
+//                if (modC3.buscar(mod3)) {
+//                    frm.txt_NombreSupervisor.setText(mod3.getNombre_supervisor());
+//                    frm.cb_Area.setSelectedItem(mod3.getNombre_area());
+//                }
+//            } catch (SQLException ex) {
+//                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+//            }
+//        }
+    }
+
+    @Override
+    public void itemStateChanged(ItemEvent e) {
+        if (e.getStateChange() == ItemEvent.SELECTED) {
+            if (frm.cb_Area.getSelectedIndex() >= 0) {
+                try {
+                    DesingTabla.disignPuestoSupervisorEdit(frm);
+                } catch (ParseException | SQLException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
@@ -353,12 +392,20 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
     }
 
     public void actualizar() throws ParseException {
-        CargarTabla.disignTrabajador(frm);
+        DesingTabla.disignTrabajador(frm);
         frm.txt_total.setText(String.valueOf(frm.jTable_Trabajadores.getRowCount()));
         limpiar();
     }
 
     public void actualizar_bajas() throws ParseException {
-        CargarTabla.disignBajas(frm);
+        DesingTabla.disignBajas(frm);
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
     }
 }

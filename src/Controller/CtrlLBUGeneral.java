@@ -4,7 +4,7 @@ import Documents.Generator_PDF;
 import Funtions.CargarDatosTask;
 import Funtions.CbBoxFuctions;
 import Model.LBU;
-import Tables.CargarTabla;
+import Tables.DesingTabla;
 import View.IFrmLBU;
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
@@ -43,8 +43,8 @@ public class CtrlLBUGeneral implements ActionListener {
         CbBoxFuctions.Llenar("area", "Nombre_Area", frm.cb_area);
         CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
         CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
-        CargarTabla.disignLBU(frm, mod);
-        CargarTabla.disignSupervisor(frm);
+        DesingTabla.disignLBU(frm, mod);
+        DesingTabla.disignSupervisor(frm);
         CargarLBU();
         frm.repaint();
     }
@@ -130,14 +130,14 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Area(Integer.parseInt(CbBoxFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
-                    CargarTabla.disignLBUB(frm, mod, 1);
+                    DesingTabla.disignLBUB(frm, mod, 1);
                 } else if (puesto.equals("Todos...")) {
                     mod.setId_Area(Integer.parseInt(CbBoxFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
                     mod.setId_Turno(Integer.parseInt(CbBoxFuctions.Capturar(
                             "turno", "idturno", "nombre_turno", turno)));
-                    CargarTabla.disignLBUB(frm, mod, 2);
+                    DesingTabla.disignLBUB(frm, mod, 2);
                 } else if (turno.equals("Todos...")) {
                     mod.setId_Area(Integer.parseInt(CbBoxFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
@@ -145,7 +145,7 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Puesto(Integer.parseInt(CbBoxFuctions.Capturar(
                             "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
-                    CargarTabla.disignLBUB(frm, mod, 3);
+                    DesingTabla.disignLBUB(frm, mod, 3);
                 } else {
                     mod.setId_Area(Integer.parseInt(CbBoxFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
@@ -156,7 +156,7 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Puesto(Integer.parseInt(CbBoxFuctions.Capturar(
                             "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
-                    CargarTabla.disignLBUB(frm, mod, 4);
+                    DesingTabla.disignLBUB(frm, mod, 4);
                 }
             } catch (SQLException ex) {
                 Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
@@ -194,6 +194,6 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.cb_area.setSelectedIndex(0);
         frm.cb_puesto.setSelectedIndex(0);
         frm.cb_turno.setSelectedIndex(0);
-        CargarTabla.disignLBU(frm, mod);
+        DesingTabla.disignLBU(frm, mod);
     }
 }
