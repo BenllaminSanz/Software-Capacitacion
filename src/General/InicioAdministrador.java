@@ -8,11 +8,11 @@ public class InicioAdministrador {
 
     public static void main(String[] args) {
         //Llamamos la vista del Administrador
-        FrmAdministrador frm = new FrmAdministrador();
+        FrmAdministrador frm_Administrador = new FrmAdministrador();
         //Llamamos el controlador del Login
         //Mostramos ventana
-        CtrlAdministrador ctrl = new CtrlAdministrador(frm);
-        ctrl.iniciar();
-        frm.setVisible(true);
+        CtrlAdministrador ctrl_Administrador = new CtrlAdministrador(frm_Administrador);
+        ctrl_Administrador.iniciar();
+        frm_Administrador.setVisible(true);
     }
 }

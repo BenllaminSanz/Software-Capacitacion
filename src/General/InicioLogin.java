@@ -10,14 +10,14 @@ import View.FrmLogin;
 public class InicioLogin {
     public static void main(String[] args) {
         //Llamamos la vista del Login
-        Usuario mod = new Usuario();
-        ConsultasLogin modC = new ConsultasLogin();
-        FrmLogin frm = new FrmLogin();
+        Usuario modelo_Usuario = new Usuario();
+        ConsultasLogin controlador_Usuario = new ConsultasLogin();
+        FrmLogin frame_Usuario = new FrmLogin();
 
         //Llamaos el controlador del Login
         //Mostramos ventana
-        CtrlLogin ctrl = new CtrlLogin(mod, modC, frm) {};
-        ctrl.iniciar();
-        frm.setVisible(true);
+        CtrlLogin _ctrl_Login = new CtrlLogin(modelo_Usuario, controlador_Usuario, frame_Usuario) {};
+        _ctrl_Login.iniciar();
+        frame_Usuario.setVisible(true);
     }
 }

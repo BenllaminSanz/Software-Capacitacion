@@ -39,17 +39,17 @@ import javax.swing.UnsupportedLookAndFeelException;
 
 public class CtrlAdministrador implements ActionListener {
 
-    private final FrmAdministrador frm;
+    private final FrmAdministrador frame;
 
     //Relación Controlador-Vista
-    public CtrlAdministrador(FrmAdministrador frm) {
-        this.frm = frm;
-        this.frm.btn_Trabajadores.addActionListener(this);
-        this.frm.btn_LBU.addActionListener(this);
-        this.frm.btn_Certificaciones.addActionListener(this);
-        this.frm.itm_Trabajdores.addActionListener(this);
-        this.frm.itm_LBU.addActionListener(this);
-        this.frm.itm_CmbTurnos.addActionListener(this);
+    public CtrlAdministrador(FrmAdministrador frame) {
+        this.frame = frame;
+        this.frame.btn_Trabajadores.addActionListener(this);
+        this.frame.btn_LBU.addActionListener(this);
+        this.frame.btn_Certificaciones.addActionListener(this);
+        this.frame.itm_Trabajdores.addActionListener(this);
+        this.frame.itm_LBU.addActionListener(this);
+        this.frame.itm_CmbTurnos.addActionListener(this);
     }
 
     public void iniciar() {
@@ -71,23 +71,23 @@ public class CtrlAdministrador implements ActionListener {
     private void setLogo() {
         ImageIcon logo = new ImageIcon(ClassLoader.getSystemResource("Images/LogoParkdale.png"));
         Icon icon = new ImageIcon(logo.getImage().getScaledInstance(
-                frm.jLabel_Logo.getWidth(), frm.jLabel_Logo.getHeight(), Image.SCALE_SMOOTH));
-        frm.jLabel_Logo.setIcon(icon);
+                frame.jLabel_Logo.getWidth(), frame.jLabel_Logo.getHeight(), Image.SCALE_SMOOTH));
+        frame.jLabel_Logo.setIcon(icon);
     }
 
     private void setWindowProperties() {
-        frm.setTitle("Vista Administrador");
-        frm.setSize(1000, 750);
-        frm.setExtendedState(MAXIMIZED_BOTH);
-        frm.setLocationRelativeTo(null);
+        frame.setTitle("Vista Administrador");
+        frame.setSize(1000, 750);
+        frame.setExtendedState(MAXIMIZED_BOTH);
+        frame.setLocationRelativeTo(null);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
         //Botón para iniciar la pantalla Trabajador
-        if (e.getSource() == frm.btn_Trabajadores || e.getSource() == frm.itm_Trabajdores) {
+        if (e.getSource() == frame.btn_Trabajadores || e.getSource() == frame.itm_Trabajdores) {
             String x = IFrmTrabajador.x;
-            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
                 //Llamamos las clases necesarias para trabajador
                 Trabajador modT = new Trabajador();
@@ -98,25 +98,25 @@ public class CtrlAdministrador implements ActionListener {
                 ConsultasSupervisor modC3 = new ConsultasSupervisor();
                 IFrmTrabajador frmT = new IFrmTrabajador();
                 //Llamada al Controlador de trabajador
-                CtrlTrabajador ctrl = new CtrlTrabajador(modT, modC, mod2, modC2, mod3, modC3, frmT, frm);
+                CtrlTrabajador ctrl = new CtrlTrabajador(modT, modC, mod2, modC2, mod3, modC3, frmT, frame);
                 try {
                     ctrl.iniciar();
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException | SQLException ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
                             null, "Error al cargar ventana trabajador" + ex);
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 }
 
                 //LLamado de la vista Trabajador
-                ViewTools.Centrar(frm, frmT);
+                ViewTools.Centrar(frame, frmT);
             }
         }
 
         //Botón del LBU
-        if (e.getSource() == frm.btn_LBU || e.getSource() == frm.itm_LBU) {
+        if (e.getSource() == frame.btn_LBU || e.getSource() == frame.itm_LBU) {
             String x = IFrmLBU.x;
-            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
                 //Llamamos las clases necesarias para trabajador
                 LBU modL = new LBU();
@@ -125,19 +125,19 @@ public class CtrlAdministrador implements ActionListener {
                 CtrlLBUGeneral ctrl = new CtrlLBUGeneral(modL, frmL);
                 try {
                     ctrl.iniciar();
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
                             null, "Error al cargar la pantalla LBU Operativo" + ex);
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 }
 
                 //LLamado de la vista Trabajador
-                ViewTools.Centrar(frm, frmL);
+                ViewTools.Centrar(frame, frmL);
             }
         }
 
-        if (e.getSource() == frm.itm_CmbTurnos) {
+        if (e.getSource() == frame.itm_CmbTurnos) {
             try {
                 cambioTurnoManual();
             } catch (SQLException ex) {
@@ -154,11 +154,11 @@ public class CtrlAdministrador implements ActionListener {
         if (diaActual == 6 && (mesActual % 3) == 0) {
             String message = "Hoy es día " + diaActual + " de " + DateTools.obtenerNombreMes(mesActual)
                     + ". ¿Desea autorizar el cambio de turno?";
-            int opcion = JOptionPane.showConfirmDialog(frm, message,
+            int opcion = JOptionPane.showConfirmDialog(frame, message,
                     "Cambio de turno", JOptionPane.YES_NO_OPTION);
 
             if (opcion == JOptionPane.YES_OPTION) {
-                frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                 Conexion con = new Conexion();
                 Connection conn = con.getConnection();
                 CallableStatement cs = null;
@@ -167,15 +167,15 @@ public class CtrlAdministrador implements ActionListener {
                 try {
                     cs = conn.prepareCall(sql);
                     cs.execute();
-                    JOptionPane.showConfirmDialog(frm, "Cambio Exitoso de Turno",
+                    JOptionPane.showConfirmDialog(frame, "Cambio Exitoso de Turno",
                             "Cambio de turno", JOptionPane.CLOSED_OPTION);
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
 
                 } catch (SQLException e) {
-                    JOptionPane.showConfirmDialog(frm,
+                    JOptionPane.showConfirmDialog(frame,
                             "Cambio Exitoso de Fallido. Contacte con el programador.",
                             "Cambio de turno", JOptionPane.CLOSED_OPTION);
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     System.err.println(e);
                 } finally {
                     try {
@@ -200,11 +200,11 @@ public class CtrlAdministrador implements ActionListener {
 
         String message = "Hoy es día " + diaActual + " de " + DateTools.obtenerNombreMes(mesActual)
                 + ". ¿Desea autorizar el cambio de turno manualmente?";
-        int opcion = JOptionPane.showConfirmDialog(frm, message,
+        int opcion = JOptionPane.showConfirmDialog(frame, message,
                 "Cambio de turno", JOptionPane.YES_NO_OPTION);
 
         if (opcion == JOptionPane.YES_OPTION) {
-            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Conexion con = new Conexion();
             Connection conn = con.getConnection();
             CallableStatement cs = null;
@@ -213,15 +213,15 @@ public class CtrlAdministrador implements ActionListener {
             try {
                 cs = conn.prepareCall(sql);
                 cs.execute();
-                JOptionPane.showConfirmDialog(frm, "Cambio Exitoso de Turno",
+                JOptionPane.showConfirmDialog(frame, "Cambio Exitoso de Turno",
                         "Cambio de turno", JOptionPane.CLOSED_OPTION);
-                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
 
             } catch (SQLException e) {
-                JOptionPane.showConfirmDialog(frm,
+                JOptionPane.showConfirmDialog(frame,
                         "Cambio Exitoso de Fallido. Contacte con el programador.",
                         "Cambio de turno", JOptionPane.CLOSED_OPTION);
-                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 System.err.println(e);
             } finally {
                 try {
