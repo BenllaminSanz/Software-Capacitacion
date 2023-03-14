@@ -3,6 +3,7 @@ package Documents;
 import Funtions.DateTools;
 import Model.Conexion;
 import Model.LBU;
+import Model.Supervisor;
 import Model.Trabajador;
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Document;
