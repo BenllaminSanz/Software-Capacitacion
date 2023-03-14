@@ -17,10 +17,21 @@ public class Bajas {
     private int Turno_Trabajador;
     private String Nombre_Puesto;
     private int Puesto_Trabajador;
+    private String Nombre_Supervisor;
     private Double SalarioDiario_Trabajador;
     private String Email_Trabajador;
     private String Teléfono_Trabajador;
     private String Fecha_Cumpleaños;
+
+    public String getNombre_Supervisor() {
+        return Nombre_Supervisor;
+    }
+
+    public void setNombre_Supervisor(String Nombre_Supervisor) {
+        this.Nombre_Supervisor = Nombre_Supervisor;
+    }
+    
+    
 
     public String getFecha_Cumpleaños() {
         return Fecha_Cumpleaños;

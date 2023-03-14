@@ -3,12 +3,16 @@ package Controller;
 import Documents.Generator_PDF;
 import Funtions.CargarDatosTask;
 import Funtions.CbBoxFuctions;
+import Model.Conexion;
 import Model.LBU;
 import Tables.DesingTabla;
 import View.IFrmLBU;
+import java.awt.Color;
 import java.awt.Cursor;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -21,7 +25,7 @@ public class CtrlLBUGeneral implements ActionListener {
 
     private final LBU mod;
     private final IFrmLBU frm;
-    
+
     public static PreparedStatement ps = null;
     public static ResultSet rs = null;
 
@@ -35,18 +39,35 @@ public class CtrlLBUGeneral implements ActionListener {
     }
 
     public void iniciar() throws ParseException {
+        setWindowProperties();
+        setWindowUIDesing();
+        DesingTabla.disignLBU(frm, mod);
+        DesingTabla.disignSupervisor(frm);
+        CargarLBU();
+        CargarLBU_Total();
+    }
+
+    private void setWindowProperties() {
         frm.setResizable(false);
         frm.setTitle("LBU Operativo");
+    }
+
+    private void setWindowUIDesing() {
         frm.cb_area.addItem("Todas las áreas...");
         frm.cb_puesto.addItem("Todos...");
         frm.cb_turno.addItem("Todos...");
         CbBoxFuctions.Llenar("area", "Nombre_Area", frm.cb_area);
         CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
         CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
-        DesingTabla.disignLBU(frm, mod);
-        DesingTabla.disignSupervisor(frm);
-        CargarLBU();
-        frm.repaint();
+        frm.lbName.setHorizontalAlignment(0);
+        frm.lbPropuesto.setHorizontalAlignment(0);
+        frm.lbDiferencia.setHorizontalAlignment(0);
+        frm.lbPlantilla.setHorizontalAlignment(0);
+        frm.lbA.setHorizontalAlignment(0);
+        frm.lbB.setHorizontalAlignment(0);
+        frm.lbC.setHorizontalAlignment(0);
+        frm.lbD.setHorizontalAlignment(0);
+        frm.lbLV.setHorizontalAlignment(0);
     }
 
     @Override
@@ -63,10 +84,12 @@ public class CtrlLBUGeneral implements ActionListener {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al generar documento");
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } catch (ParseException | SQLException ex) {
-                    Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
+                    System.out.println("Error al generar documento en: " + ex);
                 }
+
             } else if (puesto.equals("Todos...") && turno.equals("Todos...")) {
                 try {
                     mod.setNombre_Area(area);
@@ -75,9 +98,10 @@ public class CtrlLBUGeneral implements ActionListener {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al generar documento");
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } catch (SQLException ex) {
-                    Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
+                    System.out.println("Error al generar documento en: " + ex);
                 }
             } else if (turno.equals("Todos...")) {
                 mod.setNombre_Area(area);
@@ -87,9 +111,10 @@ public class CtrlLBUGeneral implements ActionListener {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al generar documento");
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } catch (SQLException ex) {
-                    Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
+                    System.out.println("Error al generar documento en: " + ex);
                 }
 
             } else if (puesto.equals("Todos...")) {
@@ -100,9 +125,10 @@ public class CtrlLBUGeneral implements ActionListener {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al generar documento");
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } catch (SQLException ex) {
-                    Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
+                    System.out.println("Error al generar documento en: " + ex);
                 }
             } else {
                 mod.setNombre_Area(area);
@@ -113,9 +139,10 @@ public class CtrlLBUGeneral implements ActionListener {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al generar documento");
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } catch (SQLException ex) {
-                    Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
+                    System.out.println("Error al generar documento en: " + ex);
                 }
             }
         }
@@ -196,4 +223,47 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.cb_turno.setSelectedIndex(0);
         DesingTabla.disignLBU(frm, mod);
     }
+
+    public void CargarLBU_Total() {
+        Conexion con = new Conexion();
+        Connection conn = con.getConnection();
+
+        String sql = "SELECT * FROM view_lbu_total";
+
+        try {
+            ps = conn.prepareStatement(sql);
+
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                frm.lbPropuesto.setText(String.valueOf(rs.getInt("Total_P")));
+                if (rs.getInt("Total_D") == 0) {
+                    frm.lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
+                    frm.lbDiferencia.setFont(new Font(null, Font.BOLD, 12));
+                } else if (rs.getInt("Total_D") < 0) {
+                    frm.lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
+                    frm.lbDiferencia.setForeground(Color.red);
+                } else {
+                    frm.lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
+                    frm.lbDiferencia.setForeground(new Color(0, 153, 0));
+                }
+                frm.lbPlantilla.setText(String.valueOf(rs.getInt("Total_Pl")));
+                frm.lbA.setText(String.valueOf(rs.getInt("A")));
+                frm.lbB.setText(String.valueOf(rs.getInt("B")));
+                frm.lbC.setText(String.valueOf(rs.getInt("C")));
+                frm.lbD.setText(String.valueOf(rs.getInt("D")));
+                frm.lbLV.setText(String.valueOf(rs.getInt("LV")));
+            }
+        } catch (SQLException e) {
+            System.err.println(e);
+        } finally {
+            try {
+                conn.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+
+    }
+
 }

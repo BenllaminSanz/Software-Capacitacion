@@ -1,13 +1,7 @@
 package View;
 
 import Funtions.CbBoxFuctions;
-import Model.Conexion;
-import java.awt.Color;
-import java.awt.Font;
 import java.awt.event.ItemEvent;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -22,16 +16,6 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         initComponents();
         x = "x";
         this.setFrameIcon(icon);
-        consultaTotalLBU();
-        lbName.setHorizontalAlignment(0);
-        lbPropuesto.setHorizontalAlignment(0);
-        lbDiferencia.setHorizontalAlignment(0);
-        lbPlantilla.setHorizontalAlignment(0);
-        lbA.setHorizontalAlignment(0);
-        lbB.setHorizontalAlignment(0);
-        lbC.setHorizontalAlignment(0);
-        lbD.setHorizontalAlignment(0);
-        lbLV.setHorizontalAlignment(0);
     }
 
     @SuppressWarnings("unchecked")
@@ -63,7 +47,9 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         jButton1 = new javax.swing.JButton();
         btn_RefreshTabla = new javax.swing.JButton();
         btn_Imprimir = new javax.swing.JButton();
-        jSeparator1 = new javax.swing.JSeparator();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
@@ -226,23 +212,29 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
                 cb_areaItemStateChanged(evt);
             }
         });
-        TbLBU.add(cb_area, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 10, 200, -1));
+        TbLBU.add(cb_area, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 25, 200, -1));
 
-        TbLBU.add(cb_puesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, 200, -1));
+        TbLBU.add(cb_puesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 25, 200, -1));
 
-        TbLBU.add(cb_turno, new org.netbeans.lib.awtextra.AbsoluteConstraints(415, 10, 110, -1));
+        TbLBU.add(cb_turno, new org.netbeans.lib.awtextra.AbsoluteConstraints(415, 25, 110, -1));
 
         jButton1.setText("Consultar");
-        TbLBU.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 10, 100, -1));
+        TbLBU.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 25, 100, -1));
 
         btn_RefreshTabla.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconRefresh.png"))); // NOI18N
-        TbLBU.add(btn_RefreshTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 0, 30, 30));
+        TbLBU.add(btn_RefreshTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 20, 30, 30));
 
         btn_Imprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPrint.png"))); // NOI18N
-        TbLBU.add(btn_Imprimir, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 0, 30, 30));
+        TbLBU.add(btn_Imprimir, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 20, 30, 30));
 
-        jSeparator1.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        TbLBU.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 0, 10, 30));
+        jLabel10.setText("Turno:");
+        TbLBU.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 10, -1, -1));
+
+        jLabel11.setText("Área:");
+        TbLBU.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
+
+        jLabel12.setText("Puesto:");
+        TbLBU.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, -1, -1));
 
         javax.swing.GroupLayout View_LBULayout = new javax.swing.GroupLayout(View_LBU);
         View_LBU.setLayout(View_LBULayout);
@@ -257,9 +249,9 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         View_LBULayout.setVerticalGroup(
             View_LBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(View_LBULayout.createSequentialGroup()
-                .addComponent(TbLBU, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(TbLBU, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane3))
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 414, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         View_Entregable.addTab("LBU Operativo", View_LBU);
@@ -299,7 +291,7 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         Panel_Resumen_LBU.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lbName.setText("Totales");
-        Panel_Resumen_LBU.add(lbName, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 230, -1));
+        Panel_Resumen_LBU.add(lbName, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 210, -1));
 
         lbPropuesto.setText("Num...");
         Panel_Resumen_LBU.add(lbPropuesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 10, 70, -1));
@@ -401,49 +393,6 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         }
     }//GEN-LAST:event_cb_areaItemStateChanged
 
-    private void consultaTotalLBU() {
-        PreparedStatement ps = null;
-        ResultSet rs = null;
-        Conexion conn = new Conexion();
-        Connection con = conn.getConnection();
-
-        String sql = "SELECT * FROM view_lbu_total";
-
-        try {
-            ps = con.prepareStatement(sql);
-            rs = ps.executeQuery();
-
-            if (rs.next()) {
-                lbPropuesto.setText(String.valueOf(rs.getInt("Total_P")));
-                if (rs.getInt("Total_D") == 0) {
-                    lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
-                    lbDiferencia.setFont(new Font(null, Font.BOLD, 12));
-                } else if (rs.getInt("Total_D") < 0) {
-                    lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
-                    lbDiferencia.setForeground(Color.red);
-                } else {
-                    lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
-                    lbDiferencia.setForeground(new Color(0, 153, 0));
-                }
-                lbPlantilla.setText(String.valueOf(rs.getInt("Total_Pl")));
-                lbA.setText(String.valueOf(rs.getInt("A")));
-                lbB.setText(String.valueOf(rs.getInt("B")));
-                lbC.setText(String.valueOf(rs.getInt("C")));
-                lbD.setText(String.valueOf(rs.getInt("D")));
-                lbLV.setText(String.valueOf(rs.getInt("LV")));
-            }
-        } catch (SQLException e) {
-            System.err.println(e);
-        } finally {
-            try {
-                con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
-            }
-        }
-
-    }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuBar Bar_LBU;
     private javax.swing.JPanel Panel_Resumen_LBU;
@@ -461,6 +410,9 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem itemRptLBU_PDF;
     public javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -476,7 +428,6 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
@@ -493,7 +444,7 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     public javax.swing.JLabel lbD;
     public javax.swing.JLabel lbDiferencia;
     public javax.swing.JLabel lbLV;
-    private javax.swing.JLabel lbName;
+    public javax.swing.JLabel lbName;
     public javax.swing.JLabel lbPlantilla;
     public javax.swing.JLabel lbPropuesto;
     // End of variables declaration//GEN-END:variables

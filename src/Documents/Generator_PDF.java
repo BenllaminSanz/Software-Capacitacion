@@ -28,7 +28,7 @@ import javax.swing.JOptionPane;
 
 public class Generator_PDF extends Conexion {
 
-    private static int cont;
+    private static int cont = 0;
     private static final Conexion conn = new Conexion();
 
     public static boolean Nuevos_Trabajadores(Trabajador mod) throws ParseException {
@@ -39,8 +39,8 @@ public class Generator_PDF extends Conexion {
 
         try {
             PdfWriter.getInstance(doc,
-                    new FileOutputStream("//sum-yec-san/Publico/Capacitacion/Benjamin/ListaPersonalNuevo" + fecha2 + ".pdf"));
-            doc.setPageSize(PageSize.A4.rotate());
+                    new FileOutputStream("//sum-yec-san/Publico/Capacitacion/ListaPersonalNuevo" + fecha2 + ".pdf"));
+            doc.setPageSize(PageSize.LETTER.rotate());
             doc.setMargins(50, 50, 50, 50);
             doc.open();
 
@@ -112,8 +112,8 @@ public class Generator_PDF extends Conexion {
         Connection con = conn.getConnection();
 
         try {
-            PdfWriter.getInstance(doc, new FileOutputStream("//sum-yec-san/Publico/Capacitacion/Benjamin/LBU_Operativo" + FechaS + ".pdf"));
-            doc.setPageSize(PageSize.A4.rotate());
+            PdfWriter.getInstance(doc, new FileOutputStream("//sum-yec-san/Publico/Capacitacion/LBU_Operativo" + FechaS + ".pdf"));
+            doc.setPageSize(PageSize.LETTER.rotate());
             doc.setMargins(20, 20, 20, 20);
             doc.open();
 
@@ -127,16 +127,6 @@ public class Generator_PDF extends Conexion {
                 doc.add(new Paragraph("LBU Operativo"));
                 doc.add(new Paragraph("Área: " + rs.getString("Nombre_Area")));
                 doc.add(new Paragraph("Fecha: " + FechaS));
-                doc.add(new Paragraph("\n"));
-
-                PdfPTable tablaT = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
-                tablaT.setWidthPercentage(100);
-
-                tablaT.addCell(new Phrase("A", font));
-                tablaT.addCell(new Phrase("B", font));
-                tablaT.addCell(new Phrase("C", font));
-                tablaT.addCell(new Phrase("D", font));
-                tablaT.addCell(new Phrase("LV", font));
 
                 PreparedStatement ps1 = con.prepareStatement("SELECT * FROM view_lbu_puesto where Area = '" + rs.getString("Nombre_Area") + "'");
                 ResultSet rs1 = ps1.executeQuery();
@@ -149,6 +139,7 @@ public class Generator_PDF extends Conexion {
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font));
+                        tablaA.addCell(new Phrase("A", font));
                     }
 
                     PdfPTable tablaB = tablaTrabajador(font, "B");
@@ -156,6 +147,7 @@ public class Generator_PDF extends Conexion {
                     while (rsB.next()) {
                         tablaB.addCell(new Phrase(rsB.getString("Folio_Trabajador"), font));
                         tablaB.addCell(new Phrase(rsB.getString("Nombre_Trabajador"), font));
+                        tablaB.addCell(new Phrase("B", font));
                     }
 
                     PdfPTable tablaC = tablaTrabajador(font, "C");
@@ -163,6 +155,7 @@ public class Generator_PDF extends Conexion {
                     while (rsC.next()) {
                         tablaC.addCell(new Phrase(rsC.getString("Folio_Trabajador"), font));
                         tablaC.addCell(new Phrase(rsC.getString("Nombre_Trabajador"), font));
+                        tablaC.addCell(new Phrase("C", font));
                     }
 
                     PdfPTable tablaD = tablaTrabajador(font, "D");
@@ -170,6 +163,7 @@ public class Generator_PDF extends Conexion {
                     while (rsD.next()) {
                         tablaD.addCell(new Phrase(rsD.getString("Folio_Trabajador"), font));
                         tablaD.addCell(new Phrase(rsD.getString("Nombre_Trabajador"), font));
+                        tablaD.addCell(new Phrase("D", font));
                     }
 
                     PdfPTable tablaLV = tablaTrabajador(font, "LV");
@@ -177,26 +171,21 @@ public class Generator_PDF extends Conexion {
                     while (rsLV.next()) {
                         tablaLV.addCell(new Phrase(rsLV.getString("Folio_Trabajador"), font));
                         tablaLV.addCell(new Phrase(rsLV.getString("Nombre_Trabajador"), font));
+                        tablaLV.addCell(new Phrase("LV", font));
                     }
 
                     doc.add(tablaPuesto);
-                    if (tablaA.getRows().size() > 2) {
-                        doc.add(tablaA);
-                    }
-                    if (tablaB.getRows().size() > 2) {
-                        doc.add(tablaB);
-                    }
-                    if (tablaC.getRows().size() > 2) {
-                        doc.add(tablaC);
-                    }
-                    if (tablaD.getRows().size() > 2) {
-                        doc.add(tablaD);
-                    }
-                    if (tablaLV.getRows().size() > 2) {
-                        doc.add(tablaLV);
-                    }
+                    PdfPTable tablaE = encabezadoTrabajador();
+                    doc.add(tablaE);
+                    PdfPTable tablaCompleta = new PdfPTable(2);
+                    tablaCompleta.setWidthPercentage(100);
+                    doc.add(tablaCompleta);
+                    doc.add(tablaA);
+                    doc.add(tablaB);
+                    doc.add(tablaC);
+                    doc.add(tablaD);
+                    doc.add(tablaLV);
                 }
-                doc.newPage();
             }
             doc.close();
             JOptionPane.showMessageDialog(null, "Archivo Creado");
@@ -216,8 +205,8 @@ public class Generator_PDF extends Conexion {
 
         try {
             PdfWriter.getInstance(doc, new FileOutputStream(
-                    "//sum-yec-san/Publico/Capacitacion/Benjamin/LBU_Operativo_" + mod.getNombre_Area() + "_" + FechaS + ".pdf"));
-            doc.setPageSize(PageSize.A4.rotate());
+                    "//sum-yec-san/Publico/Capacitacion/LBU_Operativo_" + mod.getNombre_Area() + "_" + FechaS + ".pdf"));
+            doc.setPageSize(PageSize.LETTER.rotate());
             doc.setMargins(20, 20, 20, 20);
             doc.open();
 
@@ -321,9 +310,9 @@ public class Generator_PDF extends Conexion {
 
         try {
             PdfWriter.getInstance(doc, new FileOutputStream(
-                    "//sum-yec-san/Publico/Capacitacion/Benjamin/LBU_Operativo_"
+                    "//sum-yec-san/Publico/Capacitacion/LBU_Operativo_"
                     + mod.getNombre_Area() + "_" + mod.getNombre_Puesto() + "_" + FechaS + ".pdf"));
-            doc.setPageSize(PageSize.A4.rotate());
+            doc.setPageSize(PageSize.LETTER.rotate());
             doc.setMargins(20, 20, 20, 20);
             doc.open();
 
@@ -429,9 +418,9 @@ public class Generator_PDF extends Conexion {
 
         try {
             PdfWriter.getInstance(doc, new FileOutputStream(
-                    "//sum-yec-san/Publico/Capacitacion/Benjamin/LBU_Operativo_"
+                    "//sum-yec-san/Publico/Capacitacion/LBU_Operativo_"
                     + mod.getNombre_Area() + "_" + mod.getNombre_Turno() + "_" + FechaS + ".pdf"));
-            doc.setPageSize(PageSize.A4.rotate());
+            doc.setPageSize(PageSize.LETTER.rotate());
             doc.setMargins(20, 20, 20, 20);
             doc.open();
 
@@ -537,10 +526,10 @@ public class Generator_PDF extends Conexion {
 
         try {
             PdfWriter.getInstance(doc, new FileOutputStream(
-                    "//sum-yec-san/Publico/Capacitacion/Benjamin/LBU_Operativo_"
-                    + mod.getNombre_Area() + "_" + mod.getNombre_Puesto()+ "_" 
-                            + mod.getNombre_Turno()+ "_" + FechaS + ".pdf"));
-            doc.setPageSize(PageSize.A4.rotate());
+                    "//sum-yec-san/Publico/Capacitacion/LBU_Operativo_"
+                    + mod.getNombre_Area() + "_" + mod.getNombre_Puesto() + "_"
+                    + mod.getNombre_Turno() + "_" + FechaS + ".pdf"));
+            doc.setPageSize(PageSize.LETTER.rotate());
             doc.setMargins(20, 20, 20, 20);
             doc.open();
 
@@ -580,6 +569,7 @@ public class Generator_PDF extends Conexion {
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font));
+                        tablaA.addCell(new Phrase("A", font));
                     }
 
                     PdfPTable tablaB = tablaTrabajador(font, "B");
@@ -587,6 +577,7 @@ public class Generator_PDF extends Conexion {
                     while (rsB.next()) {
                         tablaB.addCell(new Phrase(rsB.getString("Folio_Trabajador"), font));
                         tablaB.addCell(new Phrase(rsB.getString("Nombre_Trabajador"), font));
+                        tablaB.addCell(new Phrase("B", font));
                     }
 
                     PdfPTable tablaC = tablaTrabajador(font, "C");
@@ -594,6 +585,7 @@ public class Generator_PDF extends Conexion {
                     while (rsC.next()) {
                         tablaC.addCell(new Phrase(rsC.getString("Folio_Trabajador"), font));
                         tablaC.addCell(new Phrase(rsC.getString("Nombre_Trabajador"), font));
+                        tablaC.addCell(new Phrase("C", font));
                     }
 
                     PdfPTable tablaD = tablaTrabajador(font, "D");
@@ -601,6 +593,7 @@ public class Generator_PDF extends Conexion {
                     while (rsD.next()) {
                         tablaD.addCell(new Phrase(rsD.getString("Folio_Trabajador"), font));
                         tablaD.addCell(new Phrase(rsD.getString("Nombre_Trabajador"), font));
+                        tablaD.addCell(new Phrase("D", font));
                     }
 
                     PdfPTable tablaLV = tablaTrabajador(font, "LV");
@@ -608,6 +601,7 @@ public class Generator_PDF extends Conexion {
                     while (rsLV.next()) {
                         tablaLV.addCell(new Phrase(rsLV.getString("Folio_Trabajador"), font));
                         tablaLV.addCell(new Phrase(rsLV.getString("Nombre_Trabajador"), font));
+                        tablaLV.addCell(new Phrase("LV", font));
                     }
 
                     doc.add(tablaPuesto);
@@ -638,22 +632,29 @@ public class Generator_PDF extends Conexion {
         }
     }
 
+    public static PdfPTable encabezadoTrabajador() {
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
+        tabla.setWidthPercentage(50);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(9);
+        tabla.addCell(createHeaderCell("Folio", font1, BaseColor.LIGHT_GRAY, 1));
+        tabla.addCell(createHeaderCell("Nombre", font1, BaseColor.LIGHT_GRAY, 1));
+        tabla.addCell(createHeaderCell("Turno", font1, BaseColor.LIGHT_GRAY, 1));
+        return tabla;
+    }
+
     public static PdfPTable tablaTrabajador(Font font, String turno) {
-        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F});
-        tabla.setWidthPercentage(100);
-        PdfPCell celda = new PdfPCell(new Phrase("Turno " + turno, font));
-        celda.setHorizontalAlignment(Element.ALIGN_CENTER);
-        celda.setColspan(2);
-        tabla.addCell(celda);
-        tabla.addCell(new Phrase("Folio", font));
-        tabla.addCell(new Phrase("Nombre", font));
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
+        tabla.setWidthPercentage(50);
         return tabla;
     }
 
     public static PreparedStatement datosTrabajador(String turno, String puesto, Connection con) throws SQLException {
         String query = "SELECT Folio_Trabajador, Nombre_Trabajador "
                 + "FROM view_Trabajador "
-                + "WHERE nombre_turno = ? AND Nombre_Puesto = ? AND Folio_Trabajador IS NOT NULL AND Nombre_Trabajador IS NOT NULL";
+                + "WHERE nombre_turno = ? AND Nombre_Puesto = ? "
+                + "AND Folio_Trabajador IS NOT NULL AND Nombre_Trabajador IS NOT NULL";
         PreparedStatement ps = con.prepareStatement(query);
         ps.setString(1, turno);
         ps.setString(2, puesto);
@@ -663,54 +664,39 @@ public class Generator_PDF extends Conexion {
     public static PdfPTable tablaPuesto(Font font, ResultSet rs1) throws SQLException {
         PdfPTable tablaPuesto = new PdfPTable(new float[]{2F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
         tablaPuesto.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
         Font font1 = new Font();
         font1.setStyle(Font.BOLD);
-        font1.setSize(9);
-        PdfPCell cell = new PdfPCell(new Phrase("Puesto", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        cell = new PdfPCell(new Phrase("Propuesto", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        cell = new PdfPCell(new Phrase("Diferencia", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        cell = new PdfPCell(new Phrase("Plantilla", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        cell = new PdfPCell(new Phrase("A", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        cell = new PdfPCell(new Phrase("B", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        cell = new PdfPCell(new Phrase("C", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        cell = new PdfPCell(new Phrase("D", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        cell = new PdfPCell(new Phrase("LV", font1));
-        cell.setBackgroundColor(BaseColor.LIGHT_GRAY);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        tablaPuesto.addCell(cell);
-        tablaPuesto.addCell(new Phrase(rs1.getString("Nombre_Puesto"), font));
-        tablaPuesto.addCell(new Phrase(rs1.getString("Propuesto"), font));
-        tablaPuesto.addCell(new Phrase(rs1.getString("Diferencia"), font));
-        tablaPuesto.addCell(new Phrase(rs1.getString("Plantilla"), font));
-        tablaPuesto.addCell(new Phrase(rs1.getString("A"), font));
-        tablaPuesto.addCell(new Phrase(rs1.getString("B"), font));
-        tablaPuesto.addCell(new Phrase(rs1.getString("C"), font));
-        tablaPuesto.addCell(new Phrase(rs1.getString("D"), font));
-        tablaPuesto.addCell(new Phrase(rs1.getString("LV"), font));
+        font1.setSize(10);
+
+        // Agregar celda de encabezado
+        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto"), font1, color, 2);
+        tablaPuesto.addCell(headerCell);
+        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("A", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("B", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("C", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("D", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("LV", font1, color, 1));
+
+        // Agregar celdas de datos
+        String[] columnas = {"Propuesto", "Diferencia", "Plantilla", "A", "B", "C", "D", "LV"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+        }
+
         return tablaPuesto;
     }
+
+    private static PdfPCell createHeaderCell(String text, Font font, BaseColor color, int rowspan) {
+        PdfPCell cell = new PdfPCell(new Phrase(text, font));
+        cell.setBackgroundColor(color);
+        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
+        cell.setRowspan(rowspan);
+        cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
+        return cell;
+    }
+
 }

@@ -9,7 +9,7 @@ public class TableBajas extends AbstractTableModel {
 
     private List<Bajas> bajas = new ArrayList<>();
     private final String[] columnas = {"Nomina", "Nombre", "Fecha Baja", "Comentario",
-        "Ingreso", "Área", "Puesto", "Turno", "Salario"};
+        "Ingreso", "Área", "Puesto", "Supervisor", "Turno", "Salario"};
 
     public TableBajas(List<Bajas> tbr) {
         this.bajas = tbr;
@@ -48,8 +48,10 @@ public class TableBajas extends AbstractTableModel {
             case 6:
                 return bajas.get(rowIndex).getNombre_Puesto();
             case 7:
-                return bajas.get(rowIndex).getNombre_Turno();
+                return bajas.get(rowIndex).getNombre_Supervisor();
             case 8:
+                return bajas.get(rowIndex).getNombre_Turno();
+            case 9:
                 return bajas.get(rowIndex).getSalarioDiario_Trabajador();
         }
         return null;
@@ -78,8 +80,10 @@ public class TableBajas extends AbstractTableModel {
             case 6:
                 return b.getNombre_Puesto();
             case 7:
-                return b.getNombre_Turno();
+                return b.getNombre_Supervisor();
             case 8:
+                return b.getNombre_Turno();
+            case 9:
                 return b.getSalarioDiario_Trabajador().toString();
             default:
                 return "";

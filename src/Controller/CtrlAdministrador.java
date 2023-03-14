@@ -8,15 +8,20 @@ package Controller;
 
 import Funtions.DateTools;
 import Funtions.ViewTools;
+import Model.Area;
 import Model.Bajas;
 import Model.Conexion;
+import Model.ConsultasArea;
 import Model.ConsultasBaja;
+import Model.ConsultasPuesto;
 import Model.ConsultasSupervisor;
 import Model.ConsultasTrabajador;
 import Model.LBU;
+import Model.Puesto;
 import Model.Supervisor;
 import Model.Trabajador;
 import View.FrmAdministrador;
+import View.IFrmAreasPuestos;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
 import java.awt.Cursor;
@@ -47,9 +52,11 @@ public class CtrlAdministrador implements ActionListener {
         this.frame.btn_Trabajadores.addActionListener(this);
         this.frame.btn_LBU.addActionListener(this);
         this.frame.btn_Certificaciones.addActionListener(this);
+        this.frame.btn_AreasPuestos.addActionListener(this);
         this.frame.itm_Trabajdores.addActionListener(this);
         this.frame.itm_LBU.addActionListener(this);
         this.frame.itm_CmbTurnos.addActionListener(this);
+        this.frame.itm_AreasPuestos.addActionListener(this);
     }
 
     public void iniciar() {
@@ -84,6 +91,30 @@ public class CtrlAdministrador implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        //Botón para iniciar la pantalla Trabajador
+        if (e.getSource() == frame.btn_AreasPuestos || e.getSource() == frame.itm_AreasPuestos) {
+            String x = IFrmTrabajador.x;
+            frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            if (x == null) {
+                //Llamamos las clases necesarias para trabajador
+                Area modT = new Area();
+                ConsultasArea modC = new ConsultasArea();
+                Puesto mod2 = new Puesto();
+                ConsultasPuesto modC2 = new ConsultasPuesto();
+                IFrmAreasPuestos frmT = new IFrmAreasPuestos();
+                //Llamada al Controlador de trabajador
+                CtrlAreasPuestos ctrl = new CtrlAreasPuestos(modT, modC, mod2, modC2, frmT, frame);
+                try {
+                    ctrl.iniciar();
+                } catch (ParseException ex) {
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+                }
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                //LLamado de la vista Trabajador
+                ViewTools.Centrar(frame, frmT);
+            }
+        }
+        
         //Botón para iniciar la pantalla Trabajador
         if (e.getSource() == frame.btn_Trabajadores || e.getSource() == frame.itm_Trabajdores) {
             String x = IFrmTrabajador.x;

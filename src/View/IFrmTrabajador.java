@@ -26,7 +26,6 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         ItemEliminar_Baja = new javax.swing.JMenuItem();
         ItemModificar_Baja = new javax.swing.JMenuItem();
         PopMenu_Supervisor = new javax.swing.JPopupMenu();
-        ItemAgregarS = new javax.swing.JMenuItem();
         ItemModificarS = new javax.swing.JMenuItem();
         ItemEliminarS = new javax.swing.JMenuItem();
         jTabbedPane1 = new javax.swing.JTabbedPane();
@@ -63,9 +62,8 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable_PuestoSupervisores = new javax.swing.JTable();
         jPanel4 = new javax.swing.JPanel();
-        btn_guardar = new javax.swing.JButton();
+        btn_guardar_sup = new javax.swing.JButton();
         btn_limpiar = new javax.swing.JButton();
-        btn_cancelar = new javax.swing.JButton();
         Panel_Atajos = new javax.swing.JPanel();
         txt_panel1 = new javax.swing.JLabel();
         txt_total = new javax.swing.JLabel();
@@ -74,6 +72,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         Item_NuevoTrabajador = new javax.swing.JMenuItem();
         Menu_NuevosTrabajadores = new javax.swing.JMenu();
         Item_TrabajadoresExcel = new javax.swing.JMenuItem();
+        Item_TrabajadoresExcel_NO = new javax.swing.JMenuItem();
         Item_Lista_Nuevos_Tbr = new javax.swing.JMenuItem();
         Menu_Bajas = new javax.swing.JMenu();
         Item_Lista_Bajas_Tbr = new javax.swing.JMenuItem();
@@ -87,7 +86,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         PopMenu_Trabajador.add(ItemModificar);
 
         ItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
-        ItemEliminar.setText("Eliminar");
+        ItemEliminar.setText("Dar de Baja");
         PopMenu_Trabajador.add(ItemEliminar);
 
         ItemRestaurar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
@@ -101,10 +100,6 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         ItemModificar_Baja.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
         ItemModificar_Baja.setText("Modificar");
         PopMenu_Baja.add(ItemModificar_Baja);
-
-        ItemAgregarS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
-        ItemAgregarS.setText("Agregar");
-        PopMenu_Supervisor.add(ItemAgregarS);
 
         ItemModificarS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
         ItemModificarS.setText("Modificar");
@@ -381,14 +376,11 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder("Operaciónes"));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btn_guardar.setText("Guardar");
-        jPanel4.add(btn_guardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 30, 250, 22));
+        btn_guardar_sup.setText("Guardar");
+        jPanel4.add(btn_guardar_sup, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 30, 250, 22));
 
         btn_limpiar.setText("Limpiar");
-        jPanel4.add(btn_limpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 60, 82, -1));
-
-        btn_cancelar.setText("Cancelar");
-        jPanel4.add(btn_cancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 60, 82, -1));
+        jPanel4.add(btn_limpiar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 60, 250, -1));
 
         javax.swing.GroupLayout Panel_SupervisoresLayout = new javax.swing.GroupLayout(Panel_Supervisores);
         Panel_Supervisores.setLayout(Panel_SupervisoresLayout);
@@ -455,8 +447,12 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         Menu_NuevosTrabajadores.setText("Trabajadores");
 
         Item_TrabajadoresExcel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconExcel.png"))); // NOI18N
-        Item_TrabajadoresExcel.setText("Via Excel");
+        Item_TrabajadoresExcel.setText("Via Excel (Actualizar)");
         Menu_NuevosTrabajadores.add(Item_TrabajadoresExcel);
+
+        Item_TrabajadoresExcel_NO.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconExcel.png"))); // NOI18N
+        Item_TrabajadoresExcel_NO.setText("Via Excel (No actualizar)");
+        Menu_NuevosTrabajadores.add(Item_TrabajadoresExcel_NO);
 
         Menu_NuevoTrabajador.add(Menu_NuevosTrabajadores);
 
@@ -508,7 +504,6 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuBar Bar_Trabajador;
     public javax.swing.JMenuItem ItemAgregar;
-    public javax.swing.JMenuItem ItemAgregarS;
     public javax.swing.JMenuItem ItemEliminar;
     public javax.swing.JMenuItem ItemEliminarS;
     public javax.swing.JMenuItem ItemEliminar_Baja;
@@ -520,6 +515,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem Item_Lista_Nuevos_Tbr;
     public javax.swing.JMenuItem Item_NuevoTrabajador;
     public javax.swing.JMenuItem Item_TrabajadoresExcel;
+    public javax.swing.JMenuItem Item_TrabajadoresExcel_NO;
     private javax.swing.JMenu Menu_Bajas;
     public javax.swing.JMenu Menu_NuevoTrabajador;
     private javax.swing.JMenu Menu_NuevosTrabajadores;
@@ -532,18 +528,17 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JPopupMenu PopMenu_Trabajador;
     public javax.swing.JScrollPane ScrollPane;
     public javax.swing.JScrollPane ScrollPane1;
-    private javax.swing.JRadioButton btn_A;
+    public javax.swing.JRadioButton btn_A;
     public javax.swing.JButton btn_AgregarTrabajador;
-    private javax.swing.JRadioButton btn_B;
-    private javax.swing.JRadioButton btn_C;
-    private javax.swing.JRadioButton btn_D;
-    private javax.swing.JRadioButton btn_LS;
-    private javax.swing.JRadioButton btn_LV;
+    public javax.swing.JRadioButton btn_B;
+    public javax.swing.JRadioButton btn_C;
+    public javax.swing.JRadioButton btn_D;
+    public javax.swing.JRadioButton btn_LS;
+    public javax.swing.JRadioButton btn_LV;
     public javax.swing.JButton btn_RefreshTabla;
     public javax.swing.JButton btn_RefreshTabla2;
-    private javax.swing.JButton btn_cancelar;
-    private javax.swing.JButton btn_guardar;
-    private javax.swing.JButton btn_limpiar;
+    public javax.swing.JButton btn_guardar_sup;
+    public javax.swing.JButton btn_limpiar;
     public javax.swing.JComboBox<String> cb_Area;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;

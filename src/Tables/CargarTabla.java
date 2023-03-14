@@ -2,6 +2,7 @@
 package Tables;
 
 import Funtions.DateTools;
+import Model.Area;
 import Model.Bajas;
 import Model.Conexion;
 import Model.LBU;
@@ -77,6 +78,7 @@ public class CargarTabla {
                 tbr.setNombre_Area(rs.getString("Nombre_Area"));
                 tbr.setNombre_Turno(rs.getString("Nombre_Turno"));
                 tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Supervisor(rs.getString("Supervisor"));
                 tbr.setSalarioDiario_Trabajador(Double.valueOf(
                         rs.getString("SalarioDiario_Trabajador")));
                 bajas.add(tbr);
@@ -299,6 +301,34 @@ public class CargarTabla {
         return lbu;
     }
 
+    public static List<Puesto> cargarTablaPuestoArea(int idArea) throws SQLException {
+        List<Puesto> lbu = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM sistema_capacitacion.puesto WHERE area_idArea = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, idArea);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                Puesto tbr = new Puesto();
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
+                lbu.add(tbr);
+            }
+        } catch (SQLException e) {
+            System.err.println("2: " + e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return lbu;
+    }
+
     public static List<Puesto> cargarTablaPuesto(LBU modr) {
         List<Puesto> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -337,6 +367,33 @@ public class CargarTabla {
             }
         }
         return lbu;
+    }
+
+    public static List<Area> cargarArea() {
+        List<Area> area = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM area";
+
+        try {
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Area a = new Area();
+                a.setNombre_Area(rs.getString("Nombre_Area"));
+                area.add(a);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al cargar la tabla Área: " + e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return area;
     }
 
     public static List<Trabajador> buscarTablaTrabajador(String texto) throws ParseException {

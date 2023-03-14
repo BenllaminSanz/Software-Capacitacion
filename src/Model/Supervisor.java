@@ -2,21 +2,23 @@ package Model;
 
 public class Supervisor {
 
-    private String id_supervisor;
+    private int id_supervisor;
     private String nombre_supervisor;
     private int propuesto_trabajadores;
-    private String area_idarea;
+    private int area_idarea;
     private String nombre_area;
-    private String turno_idturno;
+    private int turno_idturno;
     private String nombre_turno;
 
-    public String getId_supervisor() {
+    public int getId_supervisor() {
         return id_supervisor;
     }
 
-    public void setId_supervisor(String id_supervisor) {
+    public void setId_supervisor(int id_supervisor) {
         this.id_supervisor = id_supervisor;
     }
+    
+    
 
     public String getNombre_supervisor() {
         return nombre_supervisor;
@@ -34,11 +36,11 @@ public class Supervisor {
         this.propuesto_trabajadores = propuesto_trabajadores;
     }
 
-    public String getArea_idarea() {
+    public int getArea_idarea() {
         return area_idarea;
     }
 
-    public void setArea_idarea(String area_idarea) {
+    public void setArea_idarea(int area_idarea) {
         this.area_idarea = area_idarea;
     }
 
@@ -50,11 +52,11 @@ public class Supervisor {
         this.nombre_area = nombre_area;
     }
 
-    public String getTurno_idturno() {
+    public int getTurno_idturno() {
         return turno_idturno;
     }
 
-    public void setTurno_idturno(String turno_idturno) {
+    public void setTurno_idturno(int turno_idturno) {
         this.turno_idturno = turno_idturno;
     }
 
@@ -65,5 +67,7 @@ public class Supervisor {
     public void setNombre_turno(String nombre_turno) {
         this.nombre_turno = nombre_turno;
     }
+    
+    
 
 }

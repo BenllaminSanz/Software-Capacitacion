@@ -286,6 +286,89 @@ public class ConsultasTrabajador extends Conexion {
             }
         }
     }
+    
+    public boolean cargarExcelNO(String file, int option) throws IOException, SQLException, ParseException, InvalidFormatException {
+        PreparedStatement ps;
+        Connection con = getConnection();
+        ResultSet rs = null;
+
+        String sql = "INSERT INTO `trabajador`\n"
+                + "(`Folio_Trabajador`,\n"
+                + "`Nombre_Trabajador`,\n"
+                + "`SalarioDiario_Trabajador`,\n"
+                + "`Fecha_Antiguedad`,\n"
+                + "`Fecha_Cumpleaños`,\n"
+                + "`CURP_Trabajador`,\n"
+                + "`RFC_Trabajador`,\n"
+                + "`IMSS_Trabajador`,\n"
+                + "`Email_Trabajador`,\n"
+                + "`Teléfono_Trabajador`) \n"
+                + "VALUES (?,?,?,?,?,?,?,?,?,?)";
+
+        String consulta = "SELECT `trabajador`.`Folio_Trabajador`"
+                + "FROM `trabajador` "
+                + "WHERE `trabajador`.`Folio_Trabajador` = ?;";
+
+        try {
+            Sheet hoja = getWorkbook(file);
+            int numFilas = hoja.getLastRowNum();
+
+            for (int a = 3; a <= numFilas; a++) {
+                Row fila = hoja.getRow(a);
+                int folio = (int) fila.getCell(0).getNumericCellValue();
+                System.out.println(folio);
+
+                if (folio == 0) {
+                    break;
+                } else {
+                    ps = con.prepareStatement(consulta);
+                    ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
+                    rs = ps.executeQuery();
+
+                    if (rs.next()) {
+                        
+                    } else {
+                        ps = con.prepareStatement(sql);
+                        ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
+                        ps.setString(2, fila.getCell(1).getStringCellValue());
+                        ps.setString(3, cmbDec(fila.getCell(3)));
+                        Cell celda1 = fila.getCell(6);
+                        ps.setString(4, DateTools.ExceltoMySQLfromCell(celda1));
+                        Cell celda2 = fila.getCell(7);
+                        ps.setString(5, DateTools.ExceltoMySQLfromCell(celda2));
+                        ps.setString(6, fila.getCell(8).getStringCellValue());
+                        ps.setString(7, fila.getCell(11).getStringCellValue());
+                        int celdaIMSS = (int) fila.getCell(12).getNumericCellValue();
+                        ps.setString(8, String.valueOf(celdaIMSS));
+                        ps.setString(9, fila.getCell(15).getStringCellValue());
+                        Cell celdaTel = fila.getCell(16);
+                        if (celdaTel.getCellTypeEnum() == CellType.NUMERIC) {
+                            long longTel = (long) celdaTel.getNumericCellValue();
+                            String tel = String.valueOf(longTel);
+                            ps.setString(10, tel);
+                        } else if (celdaTel.getCellTypeEnum() == CellType.STRING) {
+                            String tel = celdaTel.getStringCellValue();
+                            tel = tel.replaceAll("\\s+", "");
+                            ps.setString(10, tel);
+                        }
+                        System.out.println(ps);
+                        ps.execute();
+                        registros++;
+                    }
+                }
+            }
+            return true;
+        } catch (FileNotFoundException ex) {
+            System.err.println(ex);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
 
     public boolean modificarExcel(int folio, Row fila) throws ParseException {
         PreparedStatement ps = null;

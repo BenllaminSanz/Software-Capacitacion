@@ -145,7 +145,7 @@ public class CtrlEditarTrabajador implements ActionListener {
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia
                 if (modC.modificar(mod, folio)) {
                     JOptionPane.showMessageDialog(null, "Registro Modificado");
-                    limpiar();
+                    frm.dispose();
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al modificar");
                 }

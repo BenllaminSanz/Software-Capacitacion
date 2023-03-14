@@ -3,6 +3,7 @@ package Tables;
 import Funtions.CbBoxFuctions;
 import Model.LBU;
 import Subviews.SubMenuItem;
+import View.IFrmAreasPuestos;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
 import java.awt.Component;
@@ -20,6 +21,7 @@ import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableRowSorter;
 
 public class DesingTabla {
+
     public static void disignTrabajador(IFrmTrabajador frm) throws ParseException {
         //Modelo de la tabla personaliza de trabajador
         TableTrabajador Ttbr = new TableTrabajador(CargarTabla.cargarTablaTrabajador());
@@ -96,8 +98,9 @@ public class DesingTabla {
         colum.getColumn(4).setPreferredWidth(100);
         colum.getColumn(5).setPreferredWidth(200);
         colum.getColumn(6).setPreferredWidth(200);
-        colum.getColumn(7).setPreferredWidth(60);
+        colum.getColumn(7).setPreferredWidth(100);
         colum.getColumn(8).setPreferredWidth(60);
+        colum.getColumn(9).setPreferredWidth(60);
 
         ToolTipManager.sharedInstance().registerComponent(frm.jTable_Bajas);
 
@@ -130,8 +133,9 @@ public class DesingTabla {
         colum.getColumn(4).setPreferredWidth(100);
         colum.getColumn(5).setPreferredWidth(200);
         colum.getColumn(6).setPreferredWidth(200);
-        colum.getColumn(7).setPreferredWidth(60);
+        colum.getColumn(7).setPreferredWidth(100);
         colum.getColumn(8).setPreferredWidth(60);
+        colum.getColumn(9).setPreferredWidth(60);
 
         ToolTipManager.sharedInstance().registerComponent(frm.jTable_Bajas);
 
@@ -251,11 +255,11 @@ public class DesingTabla {
         frm.jTable_Supervisores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         frm.jTable_Supervisores.setComponentPopupMenu(frm.PopMenu_Supervisor);
     }
-    
+
     public static void disignPuestoSupervisorEdit(IFrmTrabajador frm) throws ParseException, SQLException {
         String area = frm.cb_Area.getSelectedItem().toString();
         int id = (Integer.parseInt(CbBoxFuctions.Capturar(
-                        "area", "idArea", "Nombre_Area", area)));
+                "area", "idArea", "Nombre_Area", area)));
         TablePuestoSupervisor Ttbr = new TablePuestoSupervisor(CargarTabla.cargarTablaPuestoSupervisorEdit(id));
         //Definimos el modelo a jTable1 en la vista
         frm.jTable_PuestoSupervisores.setModel(Ttbr);
@@ -278,6 +282,39 @@ public class DesingTabla {
         frm.jTable_PuestoSupervisores.setRowSorter(sorter);
     }
 
+    public static void disignAreas(IFrmAreasPuestos frm) throws ParseException {
+        TableAreas Ttbr = new TableAreas(CargarTabla.cargarArea());
+        frm.jTable_Areas.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Areas.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_Areas.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(300);
+
+        frm.jTable_Areas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    }
+    
+    public static void disignPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {
+        TablePuestoArea Ttbr = new TablePuestoArea(CargarTabla.cargarTablaPuestoArea(idArea));
+        frm.jTable_Puestos.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Puestos.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_Puestos.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(300);
+        colum.getColumn(1).setPreferredWidth(300);
+
+        frm.jTable_Puestos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    }
+
     public static DefaultTableCellRenderer createTooltipRenderer() {
         return new DefaultTableCellRenderer() {
             @Override
@@ -292,5 +329,5 @@ public class DesingTabla {
             }
         };
     }
-    
+
 }
