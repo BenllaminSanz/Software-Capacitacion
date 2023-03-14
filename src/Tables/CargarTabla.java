@@ -334,7 +334,7 @@ public class CargarTabla {
         Connection con = conn.getConnection();
 
         String sql1 = "SET @p1:=?";
-        String sql = "SELECT * FROM view_lbu_area";
+        String sql = "SELECT * FROM view_lbu_area_supervisor";
 
         try {
             ps = con.prepareStatement(sql1);
