@@ -4,6 +4,9 @@ package Model;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 
 public class Conexion {
 
@@ -15,14 +18,19 @@ public class Conexion {
     static String user = "sc.admin";
     static String password = "root";
 
-    public Connection getConnection() {
-        //Intento de conexion a la base de datos
+    public Connection getConnection(){
         try {
+            //Intento de conexion a la base de datos
             Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(url, user, password);
-        } catch (ClassNotFoundException | SQLException e) {
-            System.err.println("Error en el conector "+e);
+            return conn;
+        } catch (SQLException | ClassNotFoundException ex) {
+            JOptionPane.showMessageDialog(null, 
+                    "Error al conectar con la base de Datos \n Consulte con el programador", 
+                    "Conexion Fallida", JOptionPane.ERROR_MESSAGE);
+            Logger.getLogger(Conexion.class.getName()).log(Level.SEVERE, 
+                    "Error en la Conexion a la base de datos: ", ex);
         }
-        return conn;
+        return null;
     }
 }

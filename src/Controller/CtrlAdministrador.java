@@ -2,26 +2,17 @@
 //Recibe la estructura grafica de Frame Administrador
 /*Esta vista en la pantalla principal del sistema donde se requiere tener todas
 las funciones del programa sin mas restricciones que las necesarias para que el 
-programa funcine correctamente, esta ventana será la que use el administrador 
+programa funcione correctamente, esta ventana será la que use el administrador 
 del sistema*/
 package Controller;
 
+import ContextController.ContextoAreasPuestos;
+import ContextController.ContextoLBU;
+import ContextController.ContextoTrabajador;
 import Funtions.DateTools;
 import Funtions.ViewTools;
-import Model.Area;
-import Model.Bajas;
 import Model.Conexion;
-import Model.ConsultasArea;
-import Model.ConsultasBaja;
-import Model.ConsultasPuesto;
-import Model.ConsultasSupervisor;
-import Model.ConsultasTrabajador;
-import Model.LBU;
-import Model.Puesto;
-import Model.Supervisor;
-import Model.Trabajador;
 import View.FrmAdministrador;
-import View.IFrmAreasPuestos;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
 import java.awt.Cursor;
@@ -29,11 +20,13 @@ import static java.awt.Frame.MAXIMIZED_BOTH;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.CallableStatement;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.Icon;
@@ -60,123 +53,89 @@ public class CtrlAdministrador implements ActionListener {
     }
 
     public void iniciar() {
+        //Metodos de UI
         setLookAndFeel();
         setLogo();
         setWindowProperties();
 
+        //Funciones de arranque
         cambioTurnoFecha();
-    }
-
-    private void setLookAndFeel() {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException | ClassNotFoundException ex) {
-            Logger.getLogger(CtrlLogin.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }
-
-    private void setLogo() {
-        ImageIcon logo = new ImageIcon(ClassLoader.getSystemResource("Images/LogoParkdale.png"));
-        Icon icon = new ImageIcon(logo.getImage().getScaledInstance(
-                frame.jLabel_Logo.getWidth(), frame.jLabel_Logo.getHeight(), Image.SCALE_SMOOTH));
-        frame.jLabel_Logo.setIcon(icon);
-    }
-
-    private void setWindowProperties() {
-        frame.setTitle("Vista Administrador");
-        frame.setSize(1000, 750);
-        frame.setExtendedState(MAXIMIZED_BOTH);
-        frame.setLocationRelativeTo(null);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        //Botón para iniciar la pantalla Trabajador
-        if (e.getSource() == frame.btn_AreasPuestos || e.getSource() == frame.itm_AreasPuestos) {
+        //Accion para los botones que abren la ventana Areas y Puestos
+        List<Object> validSourcesAreas = Arrays.asList(frame.btn_AreasPuestos, frame.itm_AreasPuestos);
+        if (validSourcesAreas.contains(e.getSource())) {
             String x = IFrmTrabajador.x;
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
-                //Llamamos las clases necesarias para trabajador
-                Area modT = new Area();
-                ConsultasArea modC = new ConsultasArea();
-                Puesto mod2 = new Puesto();
-                ConsultasPuesto modC2 = new ConsultasPuesto();
-                IFrmAreasPuestos frmT = new IFrmAreasPuestos();
-                //Llamada al Controlador de trabajador
-                CtrlAreasPuestos ctrl = new CtrlAreasPuestos(modT, modC, mod2, modC2, frmT, frame);
                 try {
+                    ContextoAreasPuestos contextoAreasPuestos = new ContextoAreasPuestos(frame);
+                    CtrlAreasPuestos ctrl = new CtrlAreasPuestos(contextoAreasPuestos);
                     ctrl.iniciar();
+                    ViewTools.Centrar(frame, contextoAreasPuestos.frmT);
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
-                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
+                            "Error al llamar al controlador AreasPuestos: ", ex);
                 }
-                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                //LLamado de la vista Trabajador
-                ViewTools.Centrar(frame, frmT);
             }
         }
-        
-        //Botón para iniciar la pantalla Trabajador
-        if (e.getSource() == frame.btn_Trabajadores || e.getSource() == frame.itm_Trabajdores) {
+
+        //Accion para los botones que abren la ventana Trabajador
+        List<Object> validSourcesTrabajador = Arrays.asList(frame.btn_Trabajadores, frame.itm_Trabajdores);
+        if (validSourcesTrabajador.contains(e.getSource())) {
             String x = IFrmTrabajador.x;
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
-                //Llamamos las clases necesarias para trabajador
-                Trabajador modT = new Trabajador();
-                ConsultasTrabajador modC = new ConsultasTrabajador();
-                Bajas mod2 = new Bajas();
-                ConsultasBaja modC2 = new ConsultasBaja();
-                Supervisor mod3 = new Supervisor();
-                ConsultasSupervisor modC3 = new ConsultasSupervisor();
-                IFrmTrabajador frmT = new IFrmTrabajador();
-                //Llamada al Controlador de trabajador
-                CtrlTrabajador ctrl = new CtrlTrabajador(modT, modC, mod2, modC2, mod3, modC3, frmT, frame);
                 try {
+                    //Llamamos las clases necesarias para trabajador
+                    ContextoTrabajador contextoTrabajador = new ContextoTrabajador(frame);
+                    //Llamada al Controlador de trabajador
+                    CtrlTrabajador ctrl = new CtrlTrabajador(contextoTrabajador);
                     ctrl.iniciar();
+                    ViewTools.Centrar(frame, contextoTrabajador.frmT);
                     frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                } catch (ParseException | SQLException ex) {
+                } catch (ParseException ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
-                            null, "Error al cargar ventana trabajador" + ex);
-                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                            "Error al llamar al controlador Trabajador: ", ex);
                 }
-
-                //LLamado de la vista Trabajador
-                ViewTools.Centrar(frame, frmT);
             }
         }
 
-        //Botón del LBU
-        if (e.getSource() == frame.btn_LBU || e.getSource() == frame.itm_LBU) {
+        //Accion para los botones que abren la ventana LBU
+        List<Object> validSourcesLBU = Arrays.asList(frame.btn_LBU, frame.itm_LBU);
+        if (validSourcesLBU.contains(e.getSource())) {
             String x = IFrmLBU.x;
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
-                //Llamamos las clases necesarias para trabajador
-                LBU modL = new LBU();
-                IFrmLBU frmL = new IFrmLBU();
-                //Llamada al Controlador de trabajador
-                CtrlLBUGeneral ctrl = new CtrlLBUGeneral(modL, frmL);
                 try {
+                    ContextoLBU contextoLBU = new ContextoLBU(frame);
+                    CtrlLBUGeneral ctrl = new CtrlLBUGeneral(contextoLBU);
                     ctrl.iniciar();
+                    ViewTools.Centrar(frame, contextoLBU.frmL);
                     frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
-                            null, "Error al cargar la pantalla LBU Operativo" + ex);
-                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                            "Error al llamar al controlador LBU: ", ex);
                 }
-
-                //LLamado de la vista Trabajador
-                ViewTools.Centrar(frame, frmL);
             }
         }
 
+        //Botón para inicar el cambio de turno
         if (e.getSource() == frame.itm_CmbTurnos) {
             try {
                 cambioTurnoManual();
             } catch (SQLException ex) {
-                Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, 
+                        "Error en al llamar al metodo cambioTurnoManual: ", ex);
             }
+
         }
     }
 
+    //Metodo para el cambio de turno de los trabajadores por fecha
     private void cambioTurnoFecha() {
         LocalDateTime fechaActual = LocalDateTime.now();
         int mesActual = fechaActual.getMonthValue();
@@ -189,41 +148,12 @@ public class CtrlAdministrador implements ActionListener {
                     "Cambio de turno", JOptionPane.YES_NO_OPTION);
 
             if (opcion == JOptionPane.YES_OPTION) {
-                frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                Conexion con = new Conexion();
-                Connection conn = con.getConnection();
-                CallableStatement cs = null;
-                String sql = "{CALL sistema_capacitacion.cambiar_turnos_fecha()}";
-
-                try {
-                    cs = conn.prepareCall(sql);
-                    cs.execute();
-                    JOptionPane.showConfirmDialog(frame, "Cambio Exitoso de Turno",
-                            "Cambio de turno", JOptionPane.CLOSED_OPTION);
-                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-
-                } catch (SQLException e) {
-                    JOptionPane.showConfirmDialog(frame,
-                            "Cambio Exitoso de Fallido. Contacte con el programador.",
-                            "Cambio de turno", JOptionPane.CLOSED_OPTION);
-                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    System.err.println(e);
-                } finally {
-                    try {
-                        if (cs != null) {
-                            cs.close();
-                        }
-                        if (conn != null) {
-                            conn.close();
-                        }
-                    } catch (SQLException e) {
-                        System.err.println(e);
-                    }
-                }
+                cambiarTurnos();
             }
         }
     }
 
+    //Metodo par ael cambio de turno de forma manual
     private void cambioTurnoManual() throws SQLException {
         LocalDateTime fechaActual = LocalDateTime.now();
         int mesActual = fechaActual.getMonthValue();
@@ -235,37 +165,54 @@ public class CtrlAdministrador implements ActionListener {
                 "Cambio de turno", JOptionPane.YES_NO_OPTION);
 
         if (opcion == JOptionPane.YES_OPTION) {
-            frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            Conexion con = new Conexion();
-            Connection conn = con.getConnection();
-            CallableStatement cs = null;
-            String sql = "{CALL sistema_capacitacion.cambiar_turnos()}";
-
-            try {
-                cs = conn.prepareCall(sql);
-                cs.execute();
-                JOptionPane.showConfirmDialog(frame, "Cambio Exitoso de Turno",
-                        "Cambio de turno", JOptionPane.CLOSED_OPTION);
-                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-
-            } catch (SQLException e) {
-                JOptionPane.showConfirmDialog(frame,
-                        "Cambio Exitoso de Fallido. Contacte con el programador.",
-                        "Cambio de turno", JOptionPane.CLOSED_OPTION);
-                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                System.err.println(e);
-            } finally {
-                try {
-                    if (cs != null) {
-                        cs.close();
-                    }
-                    if (conn != null) {
-                        conn.close();
-                    }
-                } catch (SQLException e) {
-                    System.err.println(e);
-                }
-            }
+            cambiarTurnos();
         }
+
+    }
+
+    //Metodo paraa cambiar los turnos de los trabajadores en la base de datos
+    private void cambiarTurnos() {
+        try (Connection conn = new Conexion().getConnection(); PreparedStatement stmt = conn.prepareStatement(
+                "{CALL sistema_capacitacion.cambiar_turnos()}")) {
+            stmt.execute();
+            JOptionPane.showMessageDialog(frame, "Cambio exitoso de turno", "Información",
+                    JOptionPane.INFORMATION_MESSAGE);
+            Logger.getLogger(getClass().getName()).log(Level.INFO, "Cambio Exitoso de Turno");
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(frame, "Cambio fallido de turno. Contacte con el programador.",
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            Logger.getLogger(getClass().getName()).log(Level.SEVERE, 
+                    "Cambio Fallido de Turno. Contacte con el programador.", e);
+        }
+    }
+
+    //Metodo para definir el diseño de los componentes segun el equipo
+    private void setLookAndFeel() {
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+
+        } catch (InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException | ClassNotFoundException ex) {
+            Logger.getLogger(CtrlLogin.class.getName()).log(Level.SEVERE, 
+                    "Error al asignar el LookAndFeel: ", ex);
+        }
+    }
+
+    //Metodo para proporcionarle el logo a la vista
+    private void setLogo() {
+        ImageIcon logo = new ImageIcon(ClassLoader.getSystemResource("Images/LogoParkdale.png"));
+        Icon icon = new ImageIcon(logo.getImage().getScaledInstance(
+                frame.jLabel_Logo.getWidth(), frame.jLabel_Logo.getHeight(), Image.SCALE_SMOOTH));
+        frame.jLabel_Logo.setIcon(icon);
+        
+        ImageIcon icono = new ImageIcon(ClassLoader.getSystemResource("Images/IconParkdale.png"));
+        frame.setIconImage(icono.getImage());
+    }
+
+    //Metodo para definir las propiedades generales de la vista
+    private void setWindowProperties() {
+        frame.setTitle("Vista Administrador");
+        frame.setSize(1000, 750);
+        frame.setExtendedState(MAXIMIZED_BOTH);
+        frame.setLocationRelativeTo(null);
     }
 }

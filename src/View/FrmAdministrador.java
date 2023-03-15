@@ -1,13 +1,9 @@
 package View;
 
-import javax.swing.ImageIcon;
-
 public class FrmAdministrador extends javax.swing.JFrame {
 
     public FrmAdministrador() {
         initComponents();
-        ImageIcon icono = new ImageIcon(ClassLoader.getSystemResource("Images/IconParkdale.png"));
-        setIconImage(icono.getImage());
     }
 
     @SuppressWarnings("unchecked")

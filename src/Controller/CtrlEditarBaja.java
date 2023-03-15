@@ -5,6 +5,7 @@ del trabajador, todas sus caractersiticas y relaciones con la empresa con
 respecto a la estructura marcada en la base de datos*/
 package Controller;
 
+import ContextController.ContextoEditarBaja;
 import Funtions.CbBoxFuctions;
 import Funtions.DateTools;
 import Model.Bajas;
@@ -25,12 +26,11 @@ public class CtrlEditarBaja implements ActionListener {
     private String folio = null;
 
     //Relacionamos el controlador con la vista
-    public CtrlEditarBaja(
-            Bajas mod, ConsultasBaja modC, IFrmEditarBaja frm, String folio) {
-        this.mod = mod;
-        this.modC = modC;
-        this.frm = frm;
-        this.folio = folio;
+    public CtrlEditarBaja(ContextoEditarBaja contexto) {
+        this.mod = contexto.mod;
+        this.modC = contexto.modC;
+        this.frm = contexto.frm;
+        this.folio = contexto.folio;
         this.frm.btn_guardar.addActionListener(this);
         this.frm.btn_limpiar.addActionListener(this);
         this.frm.btn_cancelar.addActionListener(this);
@@ -43,6 +43,7 @@ public class CtrlEditarBaja implements ActionListener {
         frm.setSize(720, 600);
 
         frm.btn_guardar.setText("Actualizar");
+        System.out.println(mod.getFolio_Trabajador());
         llenar(mod);
     }
 

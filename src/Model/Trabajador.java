@@ -2,17 +2,19 @@
 package Model;
 
 public class Trabajador {
-    private String Folio_Trabajador; 
-    private String Nombre_Trabajador; 
-    private String CURP_Trabajador; 
-    private String RFC_Trabajador; 
-    private String IMSS_Trabajador; 
-    private String Fecha_Antiguedad; 
-    private String Nombre_Area; 
+
+    private String Folio_Trabajador;
+    private String Nombre_Trabajador;
+    private String CURP_Trabajador;
+    private String RFC_Trabajador;
+    private String IMSS_Trabajador;
+    private String Fecha_Antiguedad;
+    private String Nombre_Supervisor;
+    private String Nombre_Area;
     private int Área_Trabajador;
-    private String Nombre_Turno; 
+    private String Nombre_Turno;
     private int Turno_Trabajador;
-    private String Nombre_Puesto; 
+    private String Nombre_Puesto;
     private int Puesto_Trabajador;
     private Double SalarioDiario_Trabajador;
     private String Fecha_Cumpleaños;
@@ -21,32 +23,6 @@ public class Trabajador {
     private String Comentario;
     private String Status_Trabajador;
 
-    public String getFecha_Cumpleaños() {
-        return Fecha_Cumpleaños;
-    }
-
-    public void setFecha_Cumpleaños(String Fecha_Cumpleaños) {
-        this.Fecha_Cumpleaños = Fecha_Cumpleaños;
-    }
-
-    public String getComentario() {
-        return Comentario;
-    }
-
-    public void setComentario(String Comentario) {
-        this.Comentario = Comentario;
-    }
-
-    public String getStatus_Trabajador() {
-        return Status_Trabajador;
-    }
-
-    public void setStatus_Trabajador(String Status_Trabajador) {
-        this.Status_Trabajador = Status_Trabajador;
-    }
-
-    
-    
     public String getFolio_Trabajador() {
         return Folio_Trabajador;
     }
@@ -93,6 +69,14 @@ public class Trabajador {
 
     public void setFecha_Antiguedad(String Fecha_Antiguedad) {
         this.Fecha_Antiguedad = Fecha_Antiguedad;
+    }
+
+    public String getNombre_Supervisor() {
+        return Nombre_Supervisor;
+    }
+
+    public void setNombre_Supervisor(String Nombre_Supervisor) {
+        this.Nombre_Supervisor = Nombre_Supervisor;
     }
 
     public String getNombre_Area() {
@@ -151,6 +135,14 @@ public class Trabajador {
         this.SalarioDiario_Trabajador = SalarioDiario_Trabajador;
     }
 
+    public String getFecha_Cumpleaños() {
+        return Fecha_Cumpleaños;
+    }
+
+    public void setFecha_Cumpleaños(String Fecha_Cumpleaños) {
+        this.Fecha_Cumpleaños = Fecha_Cumpleaños;
+    }
+
     public String getEmail_Trabajador() {
         return Email_Trabajador;
     }
@@ -165,5 +157,21 @@ public class Trabajador {
 
     public void setTel_Trabajador(String Tel_Trabajador) {
         this.Tel_Trabajador = Tel_Trabajador;
+    }
+
+    public String getComentario() {
+        return Comentario;
+    }
+
+    public void setComentario(String Comentario) {
+        this.Comentario = Comentario;
+    }
+
+    public String getStatus_Trabajador() {
+        return Status_Trabajador;
+    }
+
+    public void setStatus_Trabajador(String Status_Trabajador) {
+        this.Status_Trabajador = Status_Trabajador;
     }
 }

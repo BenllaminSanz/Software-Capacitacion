@@ -28,7 +28,7 @@ public class CargarTabla {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        String sql = "Select * from view_trabajador";
+        String sql = "SELECT * FROM sistema_capacitacion.view_trabajador ORDER BY Folio_Trabajador";
 
         try {
 
@@ -42,6 +42,7 @@ public class CargarTabla {
                 tbr.setCURP_Trabajador(rs.getString("Curp_Trabajador"));
                 tbr.setRFC_Trabajador(rs.getString("RFC_Trabajador"));
                 tbr.setFecha_Antiguedad(DateTools.MySQLtoString(rs.getDate("Fecha_Antiguedad")));
+                tbr.setNombre_Supervisor(rs.getString("Supervisor"));
                 tbr.setNombre_Area(rs.getString("Nombre_Area"));
                 tbr.setNombre_Turno(rs.getString("Nombre_Turno"));
                 tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
@@ -418,6 +419,7 @@ public class CargarTabla {
                 tbr.setRFC_Trabajador(rs.getString("RFC_Trabajador"));
                 tbr.setFecha_Antiguedad(DateTools.MySQLtoString(
                         rs.getDate("Fecha_Antiguedad")));
+                tbr.setNombre_Supervisor(rs.getString("Supervisor"));
                 tbr.setNombre_Area(rs.getString("Nombre_Area"));
                 tbr.setNombre_Turno(rs.getString("Nombre_Turno"));
                 tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));

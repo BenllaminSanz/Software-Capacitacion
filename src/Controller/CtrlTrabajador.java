@@ -6,6 +6,9 @@ de datos de los trabajadores, asi como facilitar herramientas para adminitar de
 manera eficiente estos datos*/
 package Controller;
 
+import ContextController.ContextoEditarBaja;
+import ContextController.ContextoEditarTrabajador;
+import ContextController.ContextoTrabajador;
 import Funtions.CbBoxFuctions;
 import Funtions.ViewTools;
 import Funtions.TextPrompt;
@@ -16,9 +19,7 @@ import Model.ConsultasTrabajador;
 import Model.Supervisor;
 import Model.Trabajador;
 import Model.Turno;
-import Subviews.IFrmEditarBaja;
 import View.FrmAdministrador;
-import Subviews.IFrmEditarTrabajador;
 import Subviews.IFrmVentanaFecha;
 import Tables.DesingTabla;
 import View.IFrmTrabajador;
@@ -34,6 +35,7 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -51,26 +53,23 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
     private final Supervisor modelo_Supervisor;
     private final ConsultasSupervisor consultas_Supervisor;
     private final IFrmTrabajador frame_Trabajador;
-
     private final FrmAdministrador frmA;
+
     private final JFileChooser jf = new JFileChooser();
     private File archivo;
-
     private final FileNameExtensionFilter filter = new FileNameExtensionFilter(
             "Archivo Excel", "xlsx", "xls");
 
     //Relacionamos el controlador con la vista
-    public CtrlTrabajador(Trabajador mod, ConsultasTrabajador modC,
-            Bajas mod2, ConsultasBaja modC2, Supervisor mod3, ConsultasSupervisor modC3,
-            IFrmTrabajador frm, FrmAdministrador frmA) {
-        this.modelo_Trabajador = mod;
-        this.consultas_Trabajador = modC;
-        this.modelo_Bajas = mod2;
-        this.consultas_Bajas = modC2;
-        this.modelo_Supervisor = mod3;
-        this.consultas_Supervisor = modC3;
-        this.frame_Trabajador = frm;
-        this.frmA = frmA;
+    public CtrlTrabajador(ContextoTrabajador contexto) {
+        this.modelo_Trabajador = contexto.modT;
+        this.consultas_Trabajador = contexto.modC;
+        this.modelo_Bajas = contexto.mod2;
+        this.consultas_Bajas = contexto.modC2;
+        this.modelo_Supervisor = contexto.mod3;
+        this.consultas_Supervisor = contexto.modC3;
+        this.frame_Trabajador = contexto.frmT;
+        this.frmA = contexto.frame;
         this.frame_Trabajador.btn_AgregarTrabajador.addActionListener(this);
         this.frame_Trabajador.btn_RefreshTabla.addActionListener(this);
         this.frame_Trabajador.btn_RefreshTabla2.addActionListener(this);
@@ -95,114 +94,65 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
     }
 
     //Funcion de inicio
-    public void iniciar() throws ParseException, SQLException {
-        DesingTabla.disignTrabajador(frame_Trabajador);
-        DesingTabla.disignBajas(frame_Trabajador);
-        DesingTabla.disignSupervisorEdit(frame_Trabajador);
-        CbBoxFuctions.Llenar("area", "Nombre_Area", frame_Trabajador.cb_Area);
-        setPlaceholderText();
+    public void iniciar() throws ParseException {
+        //Llamado a los metodos de diseño de los paneles
+        DesingTrabajador();
+        DesingBajas();
+        DesingSupervisor();
+        DesingAtajos();
+
+        //Funciones de arranque
         setWindowProperties();
-        frame_Trabajador.txt_total.setText(String.valueOf(frame_Trabajador.jTable_Trabajadores.getRowCount()));
-    }
 
-    private void setPlaceholderText() {
-        TextPrompt placeholder1 = new TextPrompt("Folio/Nombre", frame_Trabajador.txt_buscar_Tbr);
-    }
-
-    private void setWindowProperties() {
-        frame_Trabajador.setResizable(false);
-        frame_Trabajador.setTitle("Trabajadores en Nomina");
-        frame_Trabajador.setSize(925, 630);
-        frame_Trabajador.txt_total.setText(String.valueOf(frame_Trabajador.jTable_Trabajadores.getRowCount()));
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        //Botones "Agregar Trabajador"
-        if (e.getSource() == frame_Trabajador.btn_AgregarTrabajador || e.getSource() == frame_Trabajador.ItemAgregar
-                || e.getSource() == frame_Trabajador.Item_NuevoTrabajador) {
-
+        //Accion para los botones que abren la ventana Areas y Puestos
+        List<Object> validSourcesAgregarTrabajador = Arrays.asList(frame_Trabajador.btn_AgregarTrabajador, frame_Trabajador.ItemAgregar, frame_Trabajador.Item_NuevoTrabajador);
+        if (validSourcesAgregarTrabajador.contains(e.getSource())) {
             try {
-                IFrmEditarTrabajador frmT = new IFrmEditarTrabajador();
-                //Llamada al Controlador de trabajador
                 String txtBoton = "Guardar";
-                CtrlEditarTrabajador ctrl = new CtrlEditarTrabajador(
-                        modelo_Trabajador, consultas_Trabajador, frmT, txtBoton, null);
+                ContextoEditarTrabajador contexto = new ContextoEditarTrabajador(txtBoton, null);
+                CtrlEditarTrabajador ctrl = new CtrlEditarTrabajador(contexto);
                 ctrl.iniciar();
-
-                ViewTools.Centrar(frmA, frmT);
+                ViewTools.Centrar(frmA, contexto.frm);
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
+                        "Error al llamar el metodo EditarTrabajador: ", ex);
             }
         }
 
-//      Refrescar la lista de trabajadores
-        if (e.getSource() == frame_Trabajador.btn_RefreshTabla) {
-            try {
-                actualizar();
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        }
-
-//        Cargar Trabajadores desde archivo Excel
-        if (e.getSource() == frame_Trabajador.Item_TrabajadoresExcel) {
+        //Accion para Cargar Trabajadores desde archivo Excel
+        List<Object> validSourcesAgregarTrabajadorExcel = Arrays.asList(frame_Trabajador.Item_TrabajadoresExcel, frame_Trabajador.Item_TrabajadoresExcel_NO);
+        if (validSourcesAgregarTrabajadorExcel.contains(e.getSource())) {
             jf.setFileFilter(filter);
             int select = jf.showOpenDialog(frame_Trabajador);
 
             if (select == JFileChooser.APPROVE_OPTION) {
-                int option = JOptionPane.showConfirmDialog(null,
-                        "Recuerde guardar y cerrar el Excel de consulta... \n"
-                        + "¿Desea actualizar los trabajadores ya existes en la base de datos? \n"
-                        + "(Esto modificara los trabajadores con la información de archivo Excel seleccionado)",
-                        "Actualizar", JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
-
-                archivo = jf.getSelectedFile();
-                String ruta = archivo.getAbsolutePath();
                 try {
+                    int option = JOptionPane.showConfirmDialog(null,
+                            "Recuerde guardar y cerrar el Excel de consulta: \n"
+                            + "¿Desea actualizar los trabajadores ya existentes en la base de datos? \n"
+                            + "(Esto modificara los trabajadores con la información de archivo Excel seleccionado)",
+                            "Actualizar", JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
+
+                    archivo = jf.getSelectedFile();
+                    String ruta = archivo.getAbsolutePath();
+
                     frame_Trabajador.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                     if (consultas_Trabajador.cargarExcel(ruta, option)) {
                         frame_Trabajador.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                         int registros = consultas_Trabajador.registros;
                         JOptionPane.showMessageDialog(null,
-                                "Carga de exitosa, " + registros + " registros nuevos.");
-                        actualizar();
-                    } else {
-                        frame_Trabajador.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    }
-
-                } catch (IOException | SQLException | ParseException | InvalidFormatException ex) {
-                    System.err.println(ex);
-                }
-            }
-        }
-        
-        if (e.getSource() == frame_Trabajador.Item_TrabajadoresExcel_NO) {
-            jf.setFileFilter(filter);
-            int select = jf.showOpenDialog(frame_Trabajador);
-
-            if (select == JFileChooser.APPROVE_OPTION) {
-                int option = JOptionPane.showConfirmDialog(null,
-                        "Recuerde guardar y cerrar el Excel de consulta... \n"
-                        + "¿Desea actualizar los trabajadores ya existes en la base de datos? \n"
-                        + "(Esto modificara los trabajadores con la información de archivo Excel seleccionado)",
-                        "Actualizar", JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
-
-                archivo = jf.getSelectedFile();
-                String ruta = archivo.getAbsolutePath();
-                try {
-                    frame_Trabajador.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                    if (consultas_Trabajador.cargarExcelNO(ruta, option)) {
-                        frame_Trabajador.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                        int registros = consultas_Trabajador.registros;
-                        JOptionPane.showMessageDialog(null,
-                                "Carga de exitosa, " + registros + " registros nuevos.");
+                                "Carga de exitosa, " + registros + " trabajadores nuevos.");
                         actualizar();
                     } else {
                         frame_Trabajador.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } catch (IOException | SQLException | ParseException | InvalidFormatException ex) {
-                    System.err.println(ex);
+                    Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
+                            "Error en el metodo cargarExcel: ", ex);
                 }
             }
         }
@@ -212,54 +162,46 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
             try {
                 String folio = frame_Trabajador.jTable_Trabajadores.getValueAt(
                         frame_Trabajador.jTable_Trabajadores.getSelectedRow(), 0).toString();
-
-                IFrmEditarTrabajador frmT = new IFrmEditarTrabajador();
-                //Llamada al Controlador de trabajador
                 String txtBoton = "Actualizar";
-                CtrlEditarTrabajador ctrl = new CtrlEditarTrabajador(
-                        modelo_Trabajador, consultas_Trabajador, frmT, txtBoton, folio);
+                ContextoEditarTrabajador contexto = new ContextoEditarTrabajador(txtBoton, folio);
+                CtrlEditarTrabajador ctrl = new CtrlEditarTrabajador(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, frmT);
+                ViewTools.Centrar(frmA, contexto.frm);
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
+                        "Error al llamar el metodo EditarTrabajador: ", ex);
             }
         }
 
-        //Elimina un trabajador seleccionado en la tabla
+        //Elimina un trabajador seleccionado en la tabla Trabajador
         if (e.getSource() == frame_Trabajador.ItemEliminar) {
             String folio = frame_Trabajador.jTable_Trabajadores.getValueAt(
                     frame_Trabajador.jTable_Trabajadores.getSelectedRow(), 0).toString();
-
             modelo_Trabajador.setFolio_Trabajador(folio);
 
-            int i = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este Trabajador?");
-
-            if (i == 0) {
+            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este Trabajador?");
+            if (option == JOptionPane.OK_OPTION) {
                 if (consultas_Trabajador.eliminar(modelo_Trabajador)) {
-                    JOptionPane.showMessageDialog(null, "Baja de trabajador realizada");
                     try {
+                        JOptionPane.showMessageDialog(null, "Baja de trabajador realizada");
                         actualizar();
                         actualizar_bajas();
                     } catch (ParseException ex) {
-                        Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                        Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
+                                "Error al llamar al metodo Eliminar Trabajador", ex);
                     }
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al eliminar");
                 }
-            } else if (i == 1) {
             }
         }
 
-        //Elimina un trabajador seleccionado en la tabla
+        //Restaura un trabajador seleccionado en la tabla Bajas
         if (e.getSource() == frame_Trabajador.ItemRestaurar) {
             String folio = frame_Trabajador.jTable_Bajas.getValueAt(
                     frame_Trabajador.jTable_Bajas.getSelectedRow(), 0).toString();
-
             modelo_Bajas.setFolio_Trabajador(folio);
 
-            int i = JOptionPane.showConfirmDialog(null, "¿Seguro de restaurar este Trabajador");
-
-            if (i == 0) {
+            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de restaurar este Trabajador");
+            if (option == JOptionPane.OK_OPTION) {
                 try {
                     if (consultas_Bajas.buscar(modelo_Bajas)) {
                         modelo_Trabajador.setFolio_Trabajador(modelo_Bajas.getFolio_Trabajador());
@@ -280,9 +222,9 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
                         if (consultas_Trabajador.registrar(modelo_Trabajador) && consultas_Bajas.eliminar(modelo_Bajas)) {
                             JOptionPane.showMessageDialog(null, "Trabajador: "
                                     + modelo_Bajas.getFolio_Trabajador() + " restaurado");
+                            actualizar();
+                            actualizar_bajas();
                         }
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Error al restaurar");
                     }
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
@@ -294,63 +236,69 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
         if (e.getSource() == frame_Trabajador.ItemEliminar_Baja) {
             String folio = frame_Trabajador.jTable_Bajas.getValueAt(
                     frame_Trabajador.jTable_Bajas.getSelectedRow(), 0).toString();
-
             modelo_Bajas.setFolio_Trabajador(folio);
 
-            int i = JOptionPane.showConfirmDialog(null,
-                    "¿Seguro de Eliminar este Trabajador permanentemente?");
-
-            if (i == 0) {
+            int option = JOptionPane.showConfirmDialog(null,
+                    "¿Seguro de eliminar este trabajador permanentemente?");
+            if (option == JOptionPane.OK_OPTION) {
                 if (consultas_Bajas.eliminar(modelo_Bajas)) {
-                    JOptionPane.showMessageDialog(null, "Registro Eliminado Permanentemente");
                     try {
+                        JOptionPane.showMessageDialog(null, "Trabajador eliminado permanentemente");
+                        actualizar();
                         actualizar_bajas();
                     } catch (ParseException ex) {
-                        Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                        Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, 
+                                "Error en el metodo Eliminar Baja", ex);
                     }
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al eliminar");
                 }
             }
         }
 
-        //Modifica un trabajador seleccionado en la tabla
+        //Modifica una baja seleccionado en la tabla Baja
         if (e.getSource() == frame_Trabajador.ItemModificar_Baja) {
             try {
                 String folio = frame_Trabajador.jTable_Bajas.getValueAt(
                         frame_Trabajador.jTable_Bajas.getSelectedRow(), 0).toString();
-                modelo_Bajas.setFolio_Trabajador(folio);
-                IFrmEditarBaja frmT = new IFrmEditarBaja();
-                //Llamada al Controlador de trabajador
-                CtrlEditarBaja ctrl = new CtrlEditarBaja(modelo_Bajas, consultas_Bajas, frmT, folio);
+                ContextoEditarBaja contexto = new ContextoEditarBaja(folio);
+                CtrlEditarBaja ctrl = new CtrlEditarBaja(contexto);
                 ctrl.iniciar();
-
-                ViewTools.Centrar(frmA, frmT);
+                ViewTools.Centrar(frmA, contexto.frm);
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, 
+                        "Error al llamar EditarBaja: ", ex);
             }
         }
 
+        //Accion para abrir la ventana que genera la lista de trabajadores nuevos
         if (e.getSource() == frame_Trabajador.Item_Lista_Nuevos_Tbr) {
             String title = "Listar Nuevos Trabajadores";
             String desc = "Selecciona la Fecha de Ingreso de los nuevos trabajadores";
             IFrmVentanaFecha frmT = new IFrmVentanaFecha();
             CtrlListaTrabajadores ctrl = new CtrlListaTrabajadores(modelo_Trabajador, frmT, title, desc);
             ctrl.iniciar();
-
             ViewTools.Centrar(frmA, frmT);
         }
 
+        //Accion para abrir la ventana que genera la lista de bajas
         if (e.getSource() == frame_Trabajador.Item_Lista_Bajas_Tbr) {
             String title = "Listar Bajas de Trabajadores";
             String desc = "Selecciona la Fecha de Baja de los trabajadores";
             IFrmVentanaFecha frmT = new IFrmVentanaFecha();
             CtrlListaTrabajadores ctrl = new CtrlListaTrabajadores(modelo_Trabajador, frmT, title, desc);
             ctrl.iniciar();
-
             ViewTools.Centrar(frmA, frmT);
         }
+        
+        //Boton que llama al metodo actualizar tabla trabajador
+        if (e.getSource() == frame_Trabajador.btn_RefreshTabla) {
+            try {
+                actualizar();
+            } catch (ParseException ex) {
+                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
 
+        //Boton que llama al metodo actualizar tabla bajas
         if (e.getSource() == frame_Trabajador.btn_RefreshTabla2) {
             try {
                 actualizar_bajas();
@@ -559,11 +507,39 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
         DesingTabla.disignBajas(frame_Trabajador);
     }
 
-    @Override
-    public void keyTyped(KeyEvent e) {
+    public void DesingTrabajador() throws ParseException {
+        DesingTabla.disignTrabajador(frame_Trabajador);
+        setPlaceholderText();
+    }
+
+    public void DesingBajas() throws ParseException {
+        DesingTabla.disignBajas(frame_Trabajador);
+    }
+
+    public void DesingSupervisor() throws ParseException {
+        DesingTabla.disignSupervisorEdit(frame_Trabajador);
+        CbBoxFuctions.Llenar("area", "Nombre_Area", frame_Trabajador.cb_Area);
+    }
+
+    public void DesingAtajos() throws ParseException {
+        frame_Trabajador.txt_total.setText(String.valueOf(frame_Trabajador.jTable_Trabajadores.getRowCount()));
+    }
+
+    private void setPlaceholderText() {
+        TextPrompt placeholder1 = new TextPrompt("Folio/Nombre", frame_Trabajador.txt_buscar_Tbr);
+    }
+
+    private void setWindowProperties() {
+        frame_Trabajador.setResizable(false);
+        frame_Trabajador.setTitle("Trabajadores en Nomina");
+        frame_Trabajador.setSize(925, 630);
+        frame_Trabajador.txt_total.setText(String.valueOf(frame_Trabajador.jTable_Trabajadores.getRowCount()));
     }
 
     @Override
-    public void keyPressed(KeyEvent e) {
-    }
+    public void keyTyped(KeyEvent e) {}
+  
+    @Override
+    public void keyPressed(KeyEvent e) {}
+    
 }

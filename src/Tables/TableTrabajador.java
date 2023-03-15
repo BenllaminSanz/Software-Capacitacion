@@ -10,8 +10,8 @@ public class TableTrabajador extends AbstractTableModel {
 
     private List<Trabajador> trabajador = new ArrayList<>();
     private final String[] columnas = {"Nomina", "Nombre", "CURP", "RFC",
-        "Ingreso", "Área", "Turno", "Puesto", "Salario"};
-    
+        "Ingreso", "Supevisor", "Área", "Turno", "Puesto", "Salario"};
+
     public TableTrabajador(List<Trabajador> tbr) {
         this.trabajador = tbr;
     }
@@ -45,12 +45,14 @@ public class TableTrabajador extends AbstractTableModel {
             case 4:
                 return trabajador.get(rowIndex).getFecha_Antiguedad();
             case 5:
-                return trabajador.get(rowIndex).getNombre_Area();
+                return trabajador.get(rowIndex).getNombre_Supervisor();
             case 6:
-                return trabajador.get(rowIndex).getNombre_Turno();
+                return trabajador.get(rowIndex).getNombre_Area();
             case 7:
-                return trabajador.get(rowIndex).getNombre_Puesto();
+                return trabajador.get(rowIndex).getNombre_Turno();
             case 8:
+                return trabajador.get(rowIndex).getNombre_Puesto();
+            case 9:
                 return trabajador.get(rowIndex).getSalarioDiario_Trabajador();
         }
         return null;

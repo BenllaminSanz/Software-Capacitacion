@@ -5,6 +5,7 @@ del trabajador, todas sus caractersiticas y relaciones con la empresa con
 respecto a la estructura marcada en la base de datos*/
 package Controller;
 
+import ContextController.ContextoEditarTrabajador;
 import Funtions.TextBtn;
 import Funtions.CbBoxFuctions;
 import Model.ConsultasTrabajador;
@@ -26,13 +27,12 @@ public class CtrlEditarTrabajador implements ActionListener {
     private String folio = null;
 
     //Relacionamos el controlador con la vista
-    public CtrlEditarTrabajador(
-            Trabajador mod, ConsultasTrabajador modC, IFrmEditarTrabajador frm, String texto, String folio) {
-        this.mod = mod;
-        this.modC = modC;
-        this.frm = frm;
-        this.texto = texto;
-        this.folio = folio;
+    public CtrlEditarTrabajador(ContextoEditarTrabajador contexto) {
+        this.mod = contexto.mod;
+        this.modC = contexto.modC;
+        this.frm = contexto.frm;
+        this.texto = contexto.texto;
+        this.folio = contexto.folio;
         this.frm.btn_guardar.addActionListener(this);
         this.frm.btn_limpiar.addActionListener(this);
         this.frm.btn_cancelar.addActionListener(this);
@@ -43,7 +43,6 @@ public class CtrlEditarTrabajador implements ActionListener {
         //Caracteristicas de la ventana
         frm.setTitle("Trabajador");
         frm.setSize(720, 600);
-
         //Metodo para asignar texto al boton
         TextBtn.TxtBtnTrabajador(texto, folio, frm, mod, modC);
     }

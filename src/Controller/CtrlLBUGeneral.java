@@ -1,5 +1,6 @@
 package Controller;
 
+import ContextController.ContextoLBU;
 import Documents.Generator_PDF;
 import Funtions.CargarDatosTask;
 import Funtions.CbBoxFuctions;
@@ -30,9 +31,9 @@ public class CtrlLBUGeneral implements ActionListener {
     public static PreparedStatement ps = null;
     public static ResultSet rs = null;
 
-    public CtrlLBUGeneral(LBU mod, IFrmLBU frm) {
-        this.mod = mod;
-        this.frm = frm;
+    public CtrlLBUGeneral(ContextoLBU contexto) {
+        this.mod = contexto.modL;
+        this.frm = contexto.frmL;
         this.frm.jButton1.addActionListener(this);
         this.frm.btn_RefreshTabla.addActionListener(this);
         this.frm.btn_Imprimir.addActionListener(this);

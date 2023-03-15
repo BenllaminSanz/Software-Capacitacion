@@ -33,14 +33,21 @@ public class DesingTabla {
 
         TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
         colum.getColumn(0).setPreferredWidth(60);
-        colum.getColumn(1).setPreferredWidth(300);
-        colum.getColumn(2).setPreferredWidth(200);
+        colum.getColumn(1).setCellRenderer(createTooltipRenderer());
+        colum.getColumn(1).setPreferredWidth(200);
+        colum.getColumn(2).setCellRenderer(createTooltipRenderer());
+        colum.getColumn(2).setPreferredWidth(170);
+        colum.getColumn(3).setCellRenderer(createTooltipRenderer());
         colum.getColumn(3).setPreferredWidth(170);
         colum.getColumn(4).setPreferredWidth(100);
+        colum.getColumn(5).setCellRenderer(createTooltipRenderer());
         colum.getColumn(5).setPreferredWidth(200);
-        colum.getColumn(6).setPreferredWidth(90);
-        colum.getColumn(7).setPreferredWidth(300);
-        colum.getColumn(8).setPreferredWidth(60);
+        colum.getColumn(6).setCellRenderer(createTooltipRenderer());
+        colum.getColumn(6).setPreferredWidth(100);
+        colum.getColumn(7).setPreferredWidth(70);
+        colum.getColumn(8).setCellRenderer(createTooltipRenderer());
+        colum.getColumn(8).setPreferredWidth(200);
+        colum.getColumn(9).setPreferredWidth(60);
 
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
         frm.jTable_Trabajadores.setRowSorter(sorter);
@@ -60,14 +67,21 @@ public class DesingTabla {
 
         TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
         colum.getColumn(0).setPreferredWidth(60);
-        colum.getColumn(1).setPreferredWidth(300);
-        colum.getColumn(2).setPreferredWidth(200);
+        colum.getColumn(1).setCellRenderer(createTooltipRenderer());
+        colum.getColumn(1).setPreferredWidth(200);
+        colum.getColumn(2).setCellRenderer(createTooltipRenderer());
+        colum.getColumn(2).setPreferredWidth(170);
+        colum.getColumn(3).setCellRenderer(createTooltipRenderer());
         colum.getColumn(3).setPreferredWidth(170);
         colum.getColumn(4).setPreferredWidth(100);
+        colum.getColumn(5).setCellRenderer(createTooltipRenderer());
         colum.getColumn(5).setPreferredWidth(200);
-        colum.getColumn(6).setPreferredWidth(90);
-        colum.getColumn(7).setPreferredWidth(300);
-        colum.getColumn(8).setPreferredWidth(60);
+        colum.getColumn(6).setCellRenderer(createTooltipRenderer());
+        colum.getColumn(6).setPreferredWidth(100);
+        colum.getColumn(7).setPreferredWidth(70);
+        colum.getColumn(8).setCellRenderer(createTooltipRenderer());
+        colum.getColumn(8).setPreferredWidth(200);
+        colum.getColumn(9).setPreferredWidth(60);
 
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
         frm.jTable_Trabajadores.setRowSorter(sorter);
@@ -297,7 +311,7 @@ public class DesingTabla {
 
         frm.jTable_Areas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
-    
+
     public static void disignPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {
         TablePuestoArea Ttbr = new TablePuestoArea(CargarTabla.cargarTablaPuestoArea(idArea));
         frm.jTable_Puestos.setModel(Ttbr);

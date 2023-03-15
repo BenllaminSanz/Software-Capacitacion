@@ -1,5 +1,6 @@
 package Controller;
 
+import ContextController.ContextoAreasPuestos;
 import Funtions.CbBoxFuctions;
 import Model.Area;
 import Model.ConsultasArea;
@@ -25,15 +26,13 @@ public class CtrlAreasPuestos implements ListSelectionListener {
     private final IFrmAreasPuestos frame_AreaPuestos;
     private final FrmAdministrador frmA;
     
-    public CtrlAreasPuestos(Area mod, ConsultasArea modC,
-            Puesto mod2, ConsultasPuesto modC2,
-            IFrmAreasPuestos frm, FrmAdministrador frmA) {
-        this.modelo_Area = mod;
-        this.consultas_Area = modC;
-        this.modelo_Bajas = mod2;
-        this.consultas_Bajas = modC2;
-        this.frame_AreaPuestos = frm;
-        this.frmA = frmA;
+    public CtrlAreasPuestos(ContextoAreasPuestos contexto) {
+        this.modelo_Area = contexto.mod;
+        this.consultas_Area = contexto.modC;
+        this.modelo_Bajas = contexto.mod2;
+        this.consultas_Bajas = contexto.modC2;
+        this.frame_AreaPuestos = contexto.frmT;
+        this.frmA = contexto.frame;
         this.frame_AreaPuestos.jTable_Areas.getSelectionModel().addListSelectionListener(this);
     }
     
