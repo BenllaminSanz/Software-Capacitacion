@@ -193,8 +193,8 @@ public class CargarTabla {
         List<LBU> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        String sql1 = "SET @p2:=?";
-        String sql2 = "SET @p3:=?";
+        String sql1 = "SET @supervisor_id:=?";
+        String sql2 = "SET @supervisor_puesto:=?";
         String sql = "SELECT * FROM view_lbu_trabajador";
 
         try {
@@ -334,7 +334,7 @@ public class CargarTabla {
         List<Puesto> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        String sql1 = "SET @p1:=?";
+        String sql1 = "SET @supervisor_id_area:=?";
         String sql = "SELECT * FROM view_lbu_area_supervisor";
 
         try {

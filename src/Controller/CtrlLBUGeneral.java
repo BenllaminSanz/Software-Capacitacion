@@ -11,7 +11,6 @@ import View.IFrmLBU;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
-import java.awt.HeadlessException;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.Connection;
@@ -80,58 +79,53 @@ public class CtrlLBUGeneral implements ActionListener {
             String turno = frm.cb_turno.getSelectedItem().toString();
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
-            try {
-                if (area.equals("Todas las áreas...") && puesto.equals("Todos...") && turno.equals("Todos...")) {
-                    if (Generator_PDF.LBUGeneral()) {
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Error al generar documento");
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    }
-                } else if (puesto.equals("Todos...") && turno.equals("Todos...")) {
-                    mod.setNombre_Area(area);
-                    if (Generator_PDF.LBUOperativoArea(mod)) {
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Error al generar documento");
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    }
-                } else if (turno.equals("Todos...")) {
-                    mod.setNombre_Area(area);
-                    mod.setNombre_Puesto(puesto);
-                    if (Generator_PDF.LBUOperativoPuesto(mod)) {
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Error al generar documento");
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    }
-                } else if (puesto.equals("Todos...")) {
-                    mod.setNombre_Area(area);
-                    mod.setNombre_Turno(turno);
-                    if (Generator_PDF.LBUOperativoTurno(mod)) {
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Error al generar documento");
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    }
+            if (area.equals("Todas las áreas...") && puesto.equals("Todos...") && turno.equals("Todos...")) {
+                if (Generator_PDF.LBUGeneral()) {
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } else {
-                    mod.setNombre_Area(area);
-                    mod.setNombre_Puesto(puesto);
-                    mod.setNombre_Turno(turno);
-                    if (Generator_PDF.LBUOperativoSelecto(mod)) {
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Error al generar documento");
-                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                    }
+                    JOptionPane.showMessageDialog(null, "Error al generar documento");
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 }
-            } catch (HeadlessException | SQLException | ParseException ex) {
-                System.out.println("Error al generar documento en: " + ex);
+            } else if (puesto.equals("Todos...") && turno.equals("Todos...")) {
+                mod.setNombre_Area(area);
+                if (Generator_PDF.LBUOperativoArea(mod)) {
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al generar documento");
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                }
+            } else if (turno.equals("Todos...")) {
+                mod.setNombre_Area(area);
+                mod.setNombre_Puesto(puesto);
+                if (Generator_PDF.LBUOperativoPuesto(mod)) {
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al generar documento");
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                }
+            } else if (puesto.equals("Todos...")) {
+                mod.setNombre_Area(area);
+                mod.setNombre_Turno(turno);
+                if (Generator_PDF.LBUOperativoTurno(mod)) {
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al generar documento");
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                }
+            } else {
+                mod.setNombre_Area(area);
+                mod.setNombre_Puesto(puesto);
+                mod.setNombre_Turno(turno);
+                if (Generator_PDF.LBUOperativoSelecto(mod)) {
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al generar documento");
+                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                }
             }
         }
 
-        if (e.getSource()
-                == frm.jButton1) {
+        if (e.getSource() == frm.jButton1) {
             String area = frm.cb_area.getSelectedItem().toString();
             String puesto = frm.cb_puesto.getSelectedItem().toString();
             String turno = frm.cb_turno.getSelectedItem().toString();
@@ -181,11 +175,7 @@ public class CtrlLBUGeneral implements ActionListener {
 
         if (e.getSource()
                 == frm.itemRptLBU_PDF) {
-            try {
-                Generator_PDF.LBUGeneral();
-            } catch (ParseException | SQLException ex) {
-                Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            Generator_PDF.LBUGeneral();
         }
     }
 

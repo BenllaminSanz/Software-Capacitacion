@@ -1,9 +1,9 @@
 package Documents;
 
+import Funtions.CbBoxFuctions;
 import Funtions.DateTools;
 import Model.Conexion;
 import Model.LBU;
-import Model.Supervisor;
 import Model.Trabajador;
 import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.Document;
@@ -27,6 +27,8 @@ import java.sql.SQLException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
 public class Generator_PDF extends Conexion {
@@ -107,7 +109,7 @@ public class Generator_PDF extends Conexion {
         }
     }
 
-    public static boolean LBUGeneral() throws ParseException, SQLException {
+    public static boolean LBUGeneral() {
         Document doc = new Document();
         Date fecha = new Date();
         SimpleDateFormat formatFecha = new SimpleDateFormat("dd-MM-yyyy");
@@ -194,10 +196,13 @@ public class Generator_PDF extends Conexion {
         } catch (DocumentException | FileNotFoundException e) {
             System.err.println(e);
             return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
         }
+        return false;
     }
 
-    public static boolean LBUOperativoArea(LBU mod) throws SQLException {
+    public static boolean LBUOperativoArea(LBU mod) {
         Document doc = new Document();
         Date fecha = new Date();
         SimpleDateFormat formatFecha = new SimpleDateFormat("dd-MM-yyyy");
@@ -288,10 +293,13 @@ public class Generator_PDF extends Conexion {
         } catch (DocumentException | FileNotFoundException e) {
             System.err.println(e);
             return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
         }
+        return false;
     }
 
-    public static boolean LBUOperativoPuesto(LBU mod) throws SQLException {
+    public static boolean LBUOperativoPuesto(LBU mod) {
         Document doc = new Document();
         Date fecha = new Date();
         SimpleDateFormat formatFecha = new SimpleDateFormat("dd-MM-yyyy");
@@ -393,10 +401,13 @@ public class Generator_PDF extends Conexion {
         } catch (DocumentException | FileNotFoundException e) {
             System.err.println(e);
             return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
         }
+        return false;
     }
 
-    public static boolean LBUOperativoTurno(LBU mod) throws SQLException {
+    public static boolean LBUOperativoTurno(LBU mod) {
         Document doc = new Document();
         Date fecha = new Date();
         SimpleDateFormat formatFecha = new SimpleDateFormat("dd-MM-yyyy");
@@ -421,111 +432,65 @@ public class Generator_PDF extends Conexion {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                doc.add(new Paragraph("LBU Operativo, Área: " + rs.getString("Nombre_Area")));
+                doc.add(new Paragraph("LBU Operativo, Área: " + rs.getString("Nombre_Area") + " Turno: " + mod.getNombre_Turno()));
                 doc.add(new Paragraph("Fecha: " + FechaS));
                 doc.add(new Paragraph("\n"));
 
-                PdfPTable tablaT = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
-                tablaT.setWidthPercentage(100);
+                int idTurno = Integer.parseInt(CbBoxFuctions.Capturar("turno", "idTurno", "Nombre_Turno", mod.getNombre_Turno()));
+                PreparedStatement psV = con.prepareStatement("SET @id_turno:=?");
+                psV.setInt(1, idTurno);
+                psV.executeUpdate();
 
-                tablaT.addCell(new Phrase("A", font));
-                tablaT.addCell(new Phrase("B", font));
-                tablaT.addCell(new Phrase("C", font));
-                tablaT.addCell(new Phrase("D", font));
-                tablaT.addCell(new Phrase("LV", font));
-
-                PreparedStatement ps1 = con.prepareStatement("SELECT * FROM view_lbu_puesto where Area = ?");
+                PreparedStatement ps1 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_puesto_turno WHERE Area = ?");
                 ps1.setString(1, mod.getNombre_Area());
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuesto = tablaPuesto(font, rs1);
-                    PdfPTable tablaE = encabezadoTrabajador();
+                    PdfPTable tablaPuestoTurno = tablaPuestoTurno(font, rs1);
+                    PdfPTable tablaE = encabezadoTrabajadorTurno();
                     String turno = mod.getNombre_Turno();
-                    switch (turno) {
-                        case "A":
-                            PdfPTable tablaA = tablaTrabajador("A");
-                            ResultSet rsA = datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
-                            while (rsA.next()) {
-                                tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
-                                tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
-                                tablaA.addCell(new Phrase("A", font1));
-                            }
-                            doc.add(tablaPuesto);
-                            doc.add(tablaE);
-                            doc.add(tablaA);
-                            PageNumber(writer, doc);
-                            break;
-
-                        case "B":
-                            PdfPTable tablaB = tablaTrabajador("B");
-                            ResultSet rsB = datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
-                            while (rsB.next()) {
-                                tablaB.addCell(new Phrase(rsB.getString("Folio_Trabajador"), font1));
-                                tablaB.addCell(new Phrase(rsB.getString("Nombre_Trabajador"), font1));
-                                tablaB.addCell(new Phrase("B", font1));
-                            }
-                            doc.add(tablaPuesto);
-                            doc.add(tablaE);
-                            doc.add(tablaB);
-                            PageNumber(writer, doc);
-                            break;
-
-                        case "C":
-                            PdfPTable tablaC = tablaTrabajador("C");
-                            ResultSet rsC = datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
-                            while (rsC.next()) {
-                                tablaC.addCell(new Phrase(rsC.getString("Folio_Trabajador"), font1));
-                                tablaC.addCell(new Phrase(rsC.getString("Nombre_Trabajador"), font1));
-                                tablaC.addCell(new Phrase("C", font1));
-                            }
-                            doc.add(tablaPuesto);
-                            doc.add(tablaE);
-                            doc.add(tablaC);
-                            PageNumber(writer, doc);
-                            break;
-                        case "D":
-                            PdfPTable tablaD = tablaTrabajador("D");
-                            ResultSet rsD = datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
-                            while (rsD.next()) {
-                                tablaD.addCell(new Phrase(rsD.getString("Folio_Trabajador"), font1));
-                                tablaD.addCell(new Phrase(rsD.getString("Nombre_Trabajador"), font1));
-                                tablaD.addCell(new Phrase("D", font1));
-                            }
-                            doc.add(tablaPuesto);
-                            doc.add(tablaE);
-                            doc.add(tablaD);
-                            PageNumber(writer, doc);
-                            break;
-                        case "LV":
-                            PdfPTable tablaLV = tablaTrabajador("LV");
-                            ResultSet rsLV = datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
-                            while (rsLV.next()) {
-                                tablaLV.addCell(new Phrase(rsLV.getString("Folio_Trabajador"), font1));
-                                tablaLV.addCell(new Phrase(rsLV.getString("Nombre_Trabajador"), font1));
-                                tablaLV.addCell(new Phrase("LV", font1));
-                            }
-                            doc.add(tablaPuesto);
-                            doc.add(tablaE);
-                            doc.add(tablaLV);
-                            PageNumber(writer, doc);
-                            break;
-                        default:
-                            break;
+                    PdfPTable tablaA = tablaTrabajadorTurno(turno);
+                    ResultSet rsA = datosTrabajador(turno, rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    while (rsA.next()) {
+                        tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
+                        tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
                     }
+                    doc.add(tablaPuestoTurno);
+                    if (rs1.getInt("Plantilla") > 0) {
+                        doc.add(tablaE);
+                        doc.add(tablaA);
+                    }
+                    PageNumber(writer, doc);
+
+                }
+                 doc.add(new Paragraph("\n"));
+                 
+                PreparedStatement psA = con.prepareStatement("SET @nombre_area:=?");
+                psA.setString(1, mod.getNombre_Area());
+                psA.executeUpdate();
+
+                PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_puesto_turno_total");
+                ResultSet rs2 = ps2.executeQuery();
+
+                if (rs2.next()) {
+                    PdfPTable tablaPuestoTurnoTotal = tablaPuestoTurnoTotal(font, rs2);
+                    doc.add(tablaPuestoTurnoTotal);
                 }
                 doc.newPage();
             }
             doc.close();
             JOptionPane.showMessageDialog(null, "Archivo Creado");
             return true;
-        } catch (DocumentException | FileNotFoundException e) {
-            System.err.println(e);
+        } catch (DocumentException | FileNotFoundException ex) {
+            System.err.println(ex);
             return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
         }
+        return false;
     }
 
-    public static boolean LBUOperativoSelecto(LBU mod) throws SQLException {
+    public static boolean LBUOperativoSelecto(LBU mod) {
         Document doc = new Document();
         Date fecha = new Date();
         SimpleDateFormat formatFecha = new SimpleDateFormat("dd-MM-yyyy");
@@ -652,7 +617,10 @@ public class Generator_PDF extends Conexion {
         } catch (DocumentException | FileNotFoundException e) {
             System.err.println(e);
             return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
         }
+        return false;
     }
 
     public static PdfPTable encabezadoTrabajador() {
@@ -667,8 +635,25 @@ public class Generator_PDF extends Conexion {
         return tabla;
     }
 
+    public static PdfPTable encabezadoTrabajadorTurno() {
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F});
+        tabla.setWidthPercentage(100);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(9);
+        tabla.addCell(createHeaderCell("Folio", font1, BaseColor.LIGHT_GRAY, 1));
+        tabla.addCell(createHeaderCell("Nombre", font1, BaseColor.LIGHT_GRAY, 1));
+        return tabla;
+    }
+
     public static PdfPTable tablaTrabajador(String turno) {
         PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
+        tabla.setWidthPercentage(100);
+        return tabla;
+    }
+
+    public static PdfPTable tablaTrabajadorTurno(String turno) {
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F});
         tabla.setWidthPercentage(100);
         return tabla;
     }
@@ -706,6 +691,51 @@ public class Generator_PDF extends Conexion {
 
         // Agregar celdas de datos
         String[] columnas = {"Propuesto", "Diferencia", "Plantilla", "A", "B", "C", "D", "LV"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+        }
+
+        return tablaPuesto;
+    }
+
+    public static PdfPTable tablaPuestoTurno(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{5F, 0.5F, 0.5F, 0.5F});
+        tablaPuesto.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
+
+        // Agregar celda de encabezado
+        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto"), font1, color, 2);
+        tablaPuesto.addCell(headerCell);
+        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
+
+        // Agregar celdas de datos
+        String[] columnas = {"Propuesto", "Diferencia", "Plantilla", "Turno"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+        }
+
+        return tablaPuesto;
+    }
+
+    public static PdfPTable tablaPuestoTurnoTotal(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F});
+        tablaPuesto.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
+
+        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
+
+        // Agregar celdas de datos
+        String[] columnas = {"Total_P", "Total_D", "Total_Pl"};
         for (String columna : columnas) {
             tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
         }
