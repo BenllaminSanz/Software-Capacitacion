@@ -352,10 +352,13 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         jSeparator9.setOrientation(javax.swing.SwingConstants.VERTICAL);
         Panel_Resumen_LBU.add(jSeparator9, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 10, 10, 20));
 
+        itemReporte.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconList.png"))); // NOI18N
         itemReporte.setText("Reporte");
 
+        itemLBU.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCottonx16.png"))); // NOI18N
         itemLBU.setText("LBU Operativo");
 
+        itemRptLBU_PDF.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPDF.png"))); // NOI18N
         itemRptLBU_PDF.setText("Via PDF");
         itemLBU.add(itemRptLBU_PDF);
 

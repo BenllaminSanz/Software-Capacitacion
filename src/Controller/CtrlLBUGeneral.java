@@ -22,7 +22,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.swing.JOptionPane;
 
 public class CtrlLBUGeneral implements ActionListener {
 
@@ -142,7 +141,14 @@ public class CtrlLBUGeneral implements ActionListener {
         }
 
         if (e.getSource() == frm.itemRptLBU_PDF) {
-            Generator_PDF.LBUGeneral();
+            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            try {
+                Generator_PDF.LBUGeneral();
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            } catch (Exception ex) {
+                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            }
         }
     }
 

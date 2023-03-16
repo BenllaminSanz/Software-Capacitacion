@@ -8,7 +8,7 @@ public class LBU {
     private String Nombre_Puesto;
     private String Nombre_Puesto_Ingles;
     private int id_Supervisor;
-    private String Supervisor;
+    private String Nombre_Supervisor;
     private int Supervisor_Propuesto;
     private int Supervisor_Diferencia;
     private int Supervisor_Plantilla;
@@ -73,12 +73,12 @@ public class LBU {
         this.id_Supervisor = id_Supervisor;
     }
 
-    public String getSupervisor() {
-        return Supervisor;
+    public String getNombre_Supervisor() {
+        return Nombre_Supervisor;
     }
 
-    public void setSupervisor(String Supervisor) {
-        this.Supervisor = Supervisor;
+    public void setNombre_Supervisor(String Nombre_Supervisor) {
+        this.Nombre_Supervisor = Nombre_Supervisor;
     }
 
     public int getSupervisor_Propuesto() {
@@ -202,4 +202,5 @@ public class LBU {
     }
     
     
+
 }

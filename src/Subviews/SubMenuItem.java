@@ -84,7 +84,7 @@ public class SubMenuItem extends javax.swing.JPanel {
         lbDiferencia = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        jTable_Trabajadores_Supervisor = new javax.swing.JTable();
 
         ItemAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         ItemAgregar.setText("Agregar");
@@ -161,7 +161,7 @@ public class SubMenuItem extends javax.swing.JPanel {
         lbDiferencia.setText("Num..");
         jPanel1.add(lbDiferencia, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 10, 70, -1));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        jTable_Trabajadores_Supervisor.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {},
                 {},
@@ -172,7 +172,7 @@ public class SubMenuItem extends javax.swing.JPanel {
 
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(jTable_Trabajadores_Supervisor);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -214,7 +214,7 @@ public class SubMenuItem extends javax.swing.JPanel {
             hideMenu();
             this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 35));
         } else {
-            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, jTable1.getHeight() + 75));
+            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, jTable_Trabajadores_Supervisor.getHeight() + 75));
             showMenu();
         }
         if (act != null) {
@@ -290,7 +290,7 @@ public class SubMenuItem extends javax.swing.JPanel {
     private javax.swing.JSeparator jSeparator7;
     private javax.swing.JSeparator jSeparator8;
     private javax.swing.JSeparator jSeparator9;
-    public javax.swing.JTable jTable1;
+    public javax.swing.JTable jTable_Trabajadores_Supervisor;
     public javax.swing.JLabel lbA;
     public javax.swing.JLabel lbB;
     public javax.swing.JLabel lbC;

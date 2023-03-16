@@ -5,11 +5,16 @@
  */
 package Subviews;
 
+import Controller.CtrlEditarTrabajador;
+import Documents.Generator_PDF;
+import Model.LBU;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
@@ -200,9 +205,17 @@ public class MenuItem extends javax.swing.JPanel {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        System.out.println("Hola");
+        String Supervisor = lbName.getText();
+        LBU mod = new LBU();
+        mod.setNombre_Supervisor(Supervisor);
+        try {
+            Generator_PDF.LBUOperativoSupervisor(mod);
+        } catch (Exception ex) {
+            Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE,
+                    "Error para la funcion Generator_PDF: ", ex);
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
-    
+
 //    Antiguo Metodo
     public void showMenu() {
         new Thread(() -> {

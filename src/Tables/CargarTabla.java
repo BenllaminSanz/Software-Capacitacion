@@ -16,6 +16,8 @@ import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class CargarTabla {
 
@@ -104,6 +106,7 @@ public class CargarTabla {
             while (rs.next()) {
                 LBU tbr = new LBU();
                 tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                tbr.setNombre_Supervisor(rs.getString("Nombre_Supervisor"));
                 tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
                 tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
                 tbr.setPropuesto_Trabajadores(rs.getInt("Propuesto_Trabajadores"));
@@ -165,7 +168,7 @@ public class CargarTabla {
             while (rs.next()) {
                 LBU tbr = new LBU();
                 tbr.setId_Supervisor(rs.getInt("id_Supervisor"));
-                tbr.setSupervisor(rs.getString("Supervisor"));
+                tbr.setNombre_Supervisor(rs.getString("Supervisor"));
                 tbr.setSupervisor_Propuesto(rs.getInt("Propuesto"));
                 tbr.setId_Area(rs.getInt("Area"));
                 tbr.setSupervisor_Diferencia(rs.getInt("Diferencia"));
@@ -220,8 +223,8 @@ public class CargarTabla {
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
         return lbu;
@@ -498,6 +501,7 @@ public class CargarTabla {
                     while (rs.next()) {
                         LBU tbr = new LBU();
                         tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                        tbr.setNombre_Supervisor(rs.getString("Nombre_Supervisor"));
                         tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
                         tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
                         tbr.setPropuesto_Trabajadores(rs.getInt("Propuesto_Trabajadores"));
@@ -530,6 +534,7 @@ public class CargarTabla {
                     while (rs.next()) {
                         LBU tbr = new LBU();
                         tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                        tbr.setNombre_Supervisor(rs.getString("Nombre_Supervisor"));
                         tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
                         tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
                         tbr.setPropuesto_Trabajadores(rs.getInt("Propuesto_Trabajadores"));
@@ -562,6 +567,7 @@ public class CargarTabla {
                     while (rs.next()) {
                         LBU tbr = new LBU();
                         tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                        tbr.setNombre_Supervisor(rs.getString("Nombre_Supervisor"));
                         tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
                         tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
                         tbr.setPropuesto_Trabajadores(rs.getInt("Propuesto_Trabajadores"));
@@ -595,6 +601,7 @@ public class CargarTabla {
                     while (rs.next()) {
                         LBU tbr = new LBU();
                         tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                        tbr.setNombre_Supervisor(rs.getString("Nombre_Supervisor"));
                         tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
                         tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
                         tbr.setPropuesto_Trabajadores(rs.getInt("Propuesto_Trabajadores"));

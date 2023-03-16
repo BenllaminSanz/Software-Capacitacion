@@ -171,12 +171,13 @@ public class DesingTabla {
 
         TableColumnModel colum = frm.jTable_LBU.getColumnModel();
         colum.getColumn(0).setPreferredWidth(100);
-        colum.getColumn(1).setPreferredWidth(200);
-        colum.getColumn(2).setPreferredWidth(100);
-        colum.getColumn(3).setPreferredWidth(80);
+        colum.getColumn(1).setPreferredWidth(100);
+        colum.getColumn(2).setPreferredWidth(200);
+        colum.getColumn(3).setPreferredWidth(100);
         colum.getColumn(4).setPreferredWidth(80);
         colum.getColumn(5).setPreferredWidth(80);
-        colum.getColumn(6).setPreferredWidth(300);
+        colum.getColumn(6).setPreferredWidth(80);
+        colum.getColumn(7).setPreferredWidth(300);
 
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Tlbu);
         frm.jTable_LBU.setRowSorter(sorter);
@@ -193,12 +194,13 @@ public class DesingTabla {
 
         TableColumnModel colum = frm.jTable_LBU.getColumnModel();
         colum.getColumn(0).setPreferredWidth(100);
-        colum.getColumn(1).setPreferredWidth(200);
-        colum.getColumn(2).setPreferredWidth(100);
-        colum.getColumn(3).setPreferredWidth(80);
+        colum.getColumn(1).setPreferredWidth(100);
+        colum.getColumn(2).setPreferredWidth(200);
+        colum.getColumn(3).setPreferredWidth(100);
         colum.getColumn(4).setPreferredWidth(80);
         colum.getColumn(5).setPreferredWidth(80);
-        colum.getColumn(6).setPreferredWidth(300);
+        colum.getColumn(6).setPreferredWidth(80);
+        colum.getColumn(7).setPreferredWidth(300);
 
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Tlbu);
         frm.jTable_LBU.setRowSorter(sorter);
@@ -207,20 +209,20 @@ public class DesingTabla {
     public static void disignLBUTrabajadorArea(SubMenuItem frm, int a, int b) {
         //Modelo de la tabla personaliza de trabajador
         TableLBUTbr Tlbu = new TableLBUTbr(CargarTabla.cargarTablaLBUResumenTrabajador(a, b));
-        frm.jTable1.setModel(Tlbu);
+        frm.jTable_Trabajadores_Supervisor.setModel(Tlbu);
 
-        JTableHeader header = frm.jTable1.getTableHeader();
+        JTableHeader header = frm.jTable_Trabajadores_Supervisor.getTableHeader();
         ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
                 JLabel.CENTER);
 
-        TableColumnModel colum = frm.jTable1.getColumnModel();
+        TableColumnModel colum = frm.jTable_Trabajadores_Supervisor.getColumnModel();
         colum.getColumn(0).setPreferredWidth(50);
         colum.getColumn(1).setPreferredWidth(50);
         colum.getColumn(2).setPreferredWidth(300);
 
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Tlbu);
-        frm.jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        frm.jTable1.setRowSorter(sorter);
+        frm.jTable_Trabajadores_Supervisor.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        frm.jTable_Trabajadores_Supervisor.setRowSorter(sorter);
     }
 
     public static void disignSupervisor(IFrmLBU frm) throws ParseException {

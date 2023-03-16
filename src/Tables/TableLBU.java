@@ -8,7 +8,7 @@ import javax.swing.table.AbstractTableModel;
 public class TableLBU extends AbstractTableModel {
 
     private List<LBU> LBU = new ArrayList<>();
-    private final String[] columnas = {"Area", "Puesto", "Position", "Propuesto", 
+    private final String[] columnas = {"Area", "Supervisor", "Puesto", "Position", "Propuesto",
         "Turno", "Folio", "Nombre"};
 
     public TableLBU(List<LBU> lbu) {
@@ -36,16 +36,18 @@ public class TableLBU extends AbstractTableModel {
             case 0:
                 return LBU.get(rowIndex).getNombre_Area();
             case 1:
-                return LBU.get(rowIndex).getNombre_Puesto();
+                return LBU.get(rowIndex).getNombre_Supervisor();
             case 2:
-                return LBU.get(rowIndex).getNombre_Puesto_Ingles();
+                return LBU.get(rowIndex).getNombre_Puesto();
             case 3:
-                return LBU.get(rowIndex).getPropuesto_Trabajadores();
+                return LBU.get(rowIndex).getNombre_Puesto_Ingles();
             case 4:
-                return LBU.get(rowIndex).getNombre_Turno();
+                return LBU.get(rowIndex).getPropuesto_Trabajadores();
             case 5:
-                return LBU.get(rowIndex).getFolio_Trabajador();
+                return LBU.get(rowIndex).getNombre_Turno();
             case 6:
+                return LBU.get(rowIndex).getFolio_Trabajador();
+            case 7:
                 return LBU.get(rowIndex).getNombre_Trabajador();
         }
         return null;

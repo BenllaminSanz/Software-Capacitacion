@@ -35,7 +35,7 @@ public class CargarDatosTask extends SwingWorker<Void, MenuItem> {
             }
             SubMenuItem[] submenuArray = submenus.toArray(new SubMenuItem[0]);
 
-            MenuItem menu = new MenuItem(l.getSupervisor(), l.getSupervisor_Propuesto(), l.getSupervisor_Diferencia(),
+            MenuItem menu = new MenuItem(l.getNombre_Supervisor(), l.getSupervisor_Propuesto(), l.getSupervisor_Diferencia(),
                     l.getSupervisor_Plantilla(), l.getTurnoA(), l.getTurnoB(), l.getTurnoC(),
                     l.getTurnoD(), l.getTurnoLV(), null, submenuArray);
             publish(menu);

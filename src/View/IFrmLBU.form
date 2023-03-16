@@ -6,11 +6,17 @@
       <SubComponents>
         <Menu class="javax.swing.JMenu" name="itemReporte">
           <Properties>
+            <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+              <Image iconType="3" name="/Images/IconList.png"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Reporte"/>
           </Properties>
           <SubComponents>
             <Menu class="javax.swing.JMenu" name="itemLBU">
               <Properties>
+                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/Images/IconCottonx16.png"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="LBU Operativo"/>
               </Properties>
               <AuxValues>
@@ -19,6 +25,9 @@
               <SubComponents>
                 <MenuItem class="javax.swing.JMenuItem" name="itemRptLBU_PDF">
                   <Properties>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/Images/IconPDF.png"/>
+                    </Property>
                     <Property name="text" type="java.lang.String" value="Via PDF"/>
                   </Properties>
                   <AuxValues>

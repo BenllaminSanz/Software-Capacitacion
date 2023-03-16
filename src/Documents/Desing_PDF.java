@@ -12,8 +12,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class Desing_PDF {
-      public static PdfPTable encabezadoTrabajador() {
-        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
+
+    public static PdfPTable encabezadoTrabajador() {
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1.1F, 0.5F});
         tabla.setWidthPercentage(100);
         Font font1 = new Font();
         font1.setStyle(Font.BOLD);
@@ -36,7 +37,7 @@ public class Desing_PDF {
     }
 
     public static PdfPTable tablaTrabajador(String turno) {
-        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1.1F, 0.5F});
         tabla.setWidthPercentage(100);
         return tabla;
     }
@@ -85,6 +86,28 @@ public class Desing_PDF {
         }
 
         return tablaPuesto;
+    }
+
+    public static PdfPTable tablaLBUResumen(Font font) throws SQLException {
+        PdfPTable tablaResumen = new PdfPTable(new float[]{2F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
+        tablaResumen.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
+
+        // Agregar celda de encabezado
+        tablaResumen.addCell(createHeaderCell("Supervisor", font1, color, 1));
+        tablaResumen.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        tablaResumen.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        tablaResumen.addCell(createHeaderCell("Plantilla", font1, color, 1));
+        tablaResumen.addCell(createHeaderCell("A", font1, color, 1));
+        tablaResumen.addCell(createHeaderCell("B", font1, color, 1));
+        tablaResumen.addCell(createHeaderCell("C", font1, color, 1));
+        tablaResumen.addCell(createHeaderCell("D", font1, color, 1));
+        tablaResumen.addCell(createHeaderCell("LV", font1, color, 1));
+
+        return tablaResumen;
     }
 
     public static PdfPTable tablaPuestoTurno(Font font, ResultSet rs1) throws SQLException {
