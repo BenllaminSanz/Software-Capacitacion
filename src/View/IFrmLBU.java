@@ -44,7 +44,7 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         cb_area = new javax.swing.JComboBox<>();
         cb_puesto = new javax.swing.JComboBox<>();
         cb_turno = new javax.swing.JComboBox<>();
-        jButton1 = new javax.swing.JButton();
+        btn_Consultar = new javax.swing.JButton();
         btn_RefreshTabla = new javax.swing.JButton();
         btn_Imprimir = new javax.swing.JButton();
         jLabel10 = new javax.swing.JLabel();
@@ -229,8 +229,8 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
 
         TbLBU.add(cb_turno, new org.netbeans.lib.awtextra.AbsoluteConstraints(415, 25, 110, -1));
 
-        jButton1.setText("Consultar");
-        TbLBU.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 25, 100, -1));
+        btn_Consultar.setText("Consultar");
+        TbLBU.add(btn_Consultar, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 25, 100, -1));
 
         btn_RefreshTabla.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconRefresh.png"))); // NOI18N
         TbLBU.add(btn_RefreshTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 20, 30, 30));
@@ -411,6 +411,7 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     public javax.swing.JTabbedPane View_Entregable;
     public javax.swing.JPanel View_LBU;
     public javax.swing.JPanel View_Resúmen;
+    public javax.swing.JButton btn_Consultar;
     public javax.swing.JButton btn_Imprimir;
     public javax.swing.JButton btn_RefreshTabla;
     public javax.swing.JComboBox<String> cb_area;
@@ -419,7 +420,6 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     public javax.swing.JMenu itemLBU;
     private javax.swing.JMenu itemReporte;
     public javax.swing.JMenuItem itemRptLBU_PDF;
-    public javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

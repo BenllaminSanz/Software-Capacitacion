@@ -110,16 +110,11 @@ public class CtrlAdministrador implements ActionListener {
             String x = IFrmLBU.x;
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
-                try {
-                    ContextoLBU contextoLBU = new ContextoLBU(frame);
-                    CtrlLBUGeneral ctrl = new CtrlLBUGeneral(contextoLBU);
-                    ctrl.iniciar();
-                    ViewTools.Centrar(frame, contextoLBU.frmL);
-                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                } catch (ParseException ex) {
-                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
-                            "Error al llamar al controlador LBU: ", ex);
-                }
+                ContextoLBU contextoLBU = new ContextoLBU(frame);
+                CtrlLBUGeneral ctrl = new CtrlLBUGeneral(contextoLBU);
+                ctrl.iniciar();
+                ViewTools.Centrar(frame, contextoLBU.frmL);
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
 

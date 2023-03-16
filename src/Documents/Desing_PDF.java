@@ -1,0 +1,143 @@
+package Documents;
+
+import com.itextpdf.text.BaseColor;
+import com.itextpdf.text.Element;
+import com.itextpdf.text.Font;
+import com.itextpdf.text.Phrase;
+import com.itextpdf.text.pdf.PdfPCell;
+import com.itextpdf.text.pdf.PdfPTable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class Desing_PDF {
+      public static PdfPTable encabezadoTrabajador() {
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
+        tabla.setWidthPercentage(100);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(9);
+        tabla.addCell(createHeaderCell("Folio", font1, BaseColor.LIGHT_GRAY, 1));
+        tabla.addCell(createHeaderCell("Nombre", font1, BaseColor.LIGHT_GRAY, 1));
+        tabla.addCell(createHeaderCell("Turno", font1, BaseColor.LIGHT_GRAY, 1));
+        return tabla;
+    }
+
+    public static PdfPTable encabezadoTrabajadorTurno() {
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F});
+        tabla.setWidthPercentage(100);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(9);
+        tabla.addCell(createHeaderCell("Folio", font1, BaseColor.LIGHT_GRAY, 1));
+        tabla.addCell(createHeaderCell("Nombre", font1, BaseColor.LIGHT_GRAY, 1));
+        return tabla;
+    }
+
+    public static PdfPTable tablaTrabajador(String turno) {
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
+        tabla.setWidthPercentage(100);
+        return tabla;
+    }
+
+    public static PdfPTable tablaTrabajadorTurno(String turno) {
+        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F});
+        tabla.setWidthPercentage(100);
+        return tabla;
+    }
+
+    public static PreparedStatement datosTrabajador(String turno, String puesto, Connection con) throws SQLException {
+        String query = "SELECT Folio_Trabajador, Nombre_Trabajador "
+                + "FROM view_Trabajador "
+                + "WHERE nombre_turno = ? AND Nombre_Puesto = ? "
+                + "AND Folio_Trabajador IS NOT NULL AND Nombre_Trabajador IS NOT NULL";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, turno);
+        ps.setString(2, puesto);
+        return ps;
+    }
+
+    public static PdfPTable tablaPuesto(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{2F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
+        tablaPuesto.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
+
+        // Agregar celda de encabezado
+        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto"), font1, color, 2);
+        tablaPuesto.addCell(headerCell);
+        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("A", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("B", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("C", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("D", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("LV", font1, color, 1));
+
+        // Agregar celdas de datos
+        String[] columnas = {"Propuesto", "Diferencia", "Plantilla", "A", "B", "C", "D", "LV"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+        }
+
+        return tablaPuesto;
+    }
+
+    public static PdfPTable tablaPuestoTurno(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{5F, 0.5F, 0.5F, 0.5F});
+        tablaPuesto.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
+
+        // Agregar celda de encabezado
+        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto"), font1, color, 2);
+        tablaPuesto.addCell(headerCell);
+        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
+
+        // Agregar celdas de datos
+        String[] columnas = {"Propuesto", "Diferencia", "Plantilla", "Turno"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+        }
+
+        return tablaPuesto;
+    }
+
+    public static PdfPTable tablaPuestoTurnoTotal(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F});
+        tablaPuesto.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
+
+        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
+
+        // Agregar celdas de datos
+        String[] columnas = {"Total_P", "Total_D", "Total_Pl"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+        }
+
+        return tablaPuesto;
+    }
+
+    private static PdfPCell createHeaderCell(String text, Font font, BaseColor color, int rowspan) {
+        PdfPCell cell = new PdfPCell(new Phrase(text, font));
+        cell.setBackgroundColor(color);
+        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
+        cell.setRowspan(rowspan);
+        cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
+        return cell;
+    }
+}

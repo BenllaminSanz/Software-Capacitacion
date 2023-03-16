@@ -137,41 +137,41 @@ public class Generator_PDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuesto = tablaPuesto(font, rs1);
-                    PdfPTable tablaA = tablaTrabajador("A");
-                    ResultSet rsA = datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaPuesto = Desing_PDF.tablaPuesto(font, rs1);
+                    PdfPTable tablaA = Desing_PDF.tablaTrabajador("A");
+                    ResultSet rsA = Desing_PDF.datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
                         tablaA.addCell(new Phrase("A", font1));
                     }
 
-                    PdfPTable tablaB = tablaTrabajador("B");
-                    ResultSet rsB = datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaB = Desing_PDF.tablaTrabajador("B");
+                    ResultSet rsB = Desing_PDF.datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsB.next()) {
                         tablaB.addCell(new Phrase(rsB.getString("Folio_Trabajador"), font1));
                         tablaB.addCell(new Phrase(rsB.getString("Nombre_Trabajador"), font1));
                         tablaB.addCell(new Phrase("B", font1));
                     }
 
-                    PdfPTable tablaC = tablaTrabajador("C");
-                    ResultSet rsC = datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaC = Desing_PDF.tablaTrabajador("C");
+                    ResultSet rsC = Desing_PDF.datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsC.next()) {
                         tablaC.addCell(new Phrase(rsC.getString("Folio_Trabajador"), font1));
                         tablaC.addCell(new Phrase(rsC.getString("Nombre_Trabajador"), font1));
                         tablaC.addCell(new Phrase("C", font1));
                     }
 
-                    PdfPTable tablaD = tablaTrabajador("D");
-                    ResultSet rsD = datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaD = Desing_PDF.tablaTrabajador("D");
+                    ResultSet rsD = Desing_PDF.datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsD.next()) {
                         tablaD.addCell(new Phrase(rsD.getString("Folio_Trabajador"), font1));
                         tablaD.addCell(new Phrase(rsD.getString("Nombre_Trabajador"), font1));
                         tablaD.addCell(new Phrase("D", font1));
                     }
 
-                    PdfPTable tablaLV = tablaTrabajador("LV");
-                    ResultSet rsLV = datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaLV = Desing_PDF.tablaTrabajador("LV");
+                    ResultSet rsLV = Desing_PDF.datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsLV.next()) {
                         tablaLV.addCell(new Phrase(rsLV.getString("Folio_Trabajador"), font1));
                         tablaLV.addCell(new Phrase(rsLV.getString("Nombre_Trabajador"), font1));
@@ -179,7 +179,7 @@ public class Generator_PDF extends Conexion {
                     }
 
                     doc.add(tablaPuesto);
-                    PdfPTable tablaE = encabezadoTrabajador();
+                    PdfPTable tablaE = Desing_PDF.encabezadoTrabajador();
                     doc.add(tablaE);
                     doc.add(tablaA);
                     doc.add(tablaB);
@@ -235,41 +235,41 @@ public class Generator_PDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuesto = tablaPuesto(font, rs1);
-                    PdfPTable tablaA = tablaTrabajador("A");
-                    ResultSet rsA = datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaPuesto = Desing_PDF.tablaPuesto(font, rs1);
+                    PdfPTable tablaA = Desing_PDF.tablaTrabajador("A");
+                    ResultSet rsA = Desing_PDF.datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
                         tablaA.addCell(new Phrase("A", font1));
                     }
 
-                    PdfPTable tablaB = tablaTrabajador("B");
-                    ResultSet rsB = datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaB = Desing_PDF.tablaTrabajador("B");
+                    ResultSet rsB = Desing_PDF.datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsB.next()) {
                         tablaB.addCell(new Phrase(rsB.getString("Folio_Trabajador"), font1));
                         tablaB.addCell(new Phrase(rsB.getString("Nombre_Trabajador"), font1));
                         tablaB.addCell(new Phrase("B", font1));
                     }
 
-                    PdfPTable tablaC = tablaTrabajador("C");
-                    ResultSet rsC = datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaC = Desing_PDF.tablaTrabajador("C");
+                    ResultSet rsC = Desing_PDF.datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsC.next()) {
                         tablaC.addCell(new Phrase(rsC.getString("Folio_Trabajador"), font1));
                         tablaC.addCell(new Phrase(rsC.getString("Nombre_Trabajador"), font1));
                         tablaC.addCell(new Phrase("C", font1));
                     }
 
-                    PdfPTable tablaD = tablaTrabajador("D");
-                    ResultSet rsD = datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaD = Desing_PDF.tablaTrabajador("D");
+                    ResultSet rsD = Desing_PDF.datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsD.next()) {
                         tablaD.addCell(new Phrase(rsD.getString("Folio_Trabajador"), font1));
                         tablaD.addCell(new Phrase(rsD.getString("Nombre_Trabajador"), font1));
                         tablaD.addCell(new Phrase("D", font1));
                     }
 
-                    PdfPTable tablaLV = tablaTrabajador("LV");
-                    ResultSet rsLV = datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaLV = Desing_PDF.tablaTrabajador("LV");
+                    ResultSet rsLV = Desing_PDF.datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsLV.next()) {
                         tablaLV.addCell(new Phrase(rsLV.getString("Folio_Trabajador"), font1));
                         tablaLV.addCell(new Phrase(rsLV.getString("Nombre_Trabajador"), font1));
@@ -277,7 +277,7 @@ public class Generator_PDF extends Conexion {
                     }
 
                     doc.add(tablaPuesto);
-                    PdfPTable tablaE = encabezadoTrabajador();
+                    PdfPTable tablaE = Desing_PDF.encabezadoTrabajador();
                     doc.add(tablaE);
                     doc.add(tablaA);
                     doc.add(tablaB);
@@ -343,41 +343,41 @@ public class Generator_PDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 if (rs1.next()) {
-                    PdfPTable tablaPuesto = tablaPuesto(font, rs1);
-                    PdfPTable tablaA = tablaTrabajador("A");
-                    ResultSet rsA = datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaPuesto = Desing_PDF.tablaPuesto(font, rs1);
+                    PdfPTable tablaA = Desing_PDF.tablaTrabajador("A");
+                    ResultSet rsA = Desing_PDF.datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
                         tablaA.addCell(new Phrase("A", font1));
                     }
 
-                    PdfPTable tablaB = tablaTrabajador("B");
-                    ResultSet rsB = datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaB = Desing_PDF.tablaTrabajador("B");
+                    ResultSet rsB = Desing_PDF.datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsB.next()) {
                         tablaB.addCell(new Phrase(rsB.getString("Folio_Trabajador"), font1));
                         tablaB.addCell(new Phrase(rsB.getString("Nombre_Trabajador"), font1));
                         tablaB.addCell(new Phrase("B", font1));
                     }
 
-                    PdfPTable tablaC = tablaTrabajador("C");
-                    ResultSet rsC = datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaC = Desing_PDF.tablaTrabajador("C");
+                    ResultSet rsC = Desing_PDF.datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsC.next()) {
                         tablaC.addCell(new Phrase(rsC.getString("Folio_Trabajador"), font1));
                         tablaC.addCell(new Phrase(rsC.getString("Nombre_Trabajador"), font1));
                         tablaC.addCell(new Phrase("C", font1));
                     }
 
-                    PdfPTable tablaD = tablaTrabajador("D");
-                    ResultSet rsD = datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaD = Desing_PDF.tablaTrabajador("D");
+                    ResultSet rsD = Desing_PDF.datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsD.next()) {
                         tablaD.addCell(new Phrase(rsD.getString("Folio_Trabajador"), font1));
                         tablaD.addCell(new Phrase(rsD.getString("Nombre_Trabajador"), font1));
                         tablaD.addCell(new Phrase("D", font1));
                     }
 
-                    PdfPTable tablaLV = tablaTrabajador("LV");
-                    ResultSet rsLV = datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaLV = Desing_PDF.tablaTrabajador("LV");
+                    ResultSet rsLV = Desing_PDF.datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsLV.next()) {
                         tablaLV.addCell(new Phrase(rsLV.getString("Folio_Trabajador"), font1));
                         tablaLV.addCell(new Phrase(rsLV.getString("Nombre_Trabajador"), font1));
@@ -385,7 +385,7 @@ public class Generator_PDF extends Conexion {
                     }
 
                     doc.add(tablaPuesto);
-                    PdfPTable tablaE = encabezadoTrabajador();
+                    PdfPTable tablaE = Desing_PDF.encabezadoTrabajador();
                     doc.add(tablaE);
                     doc.add(tablaA);
                     doc.add(tablaB);
@@ -446,11 +446,11 @@ public class Generator_PDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuestoTurno = tablaPuestoTurno(font, rs1);
-                    PdfPTable tablaE = encabezadoTrabajadorTurno();
+                    PdfPTable tablaPuestoTurno = Desing_PDF.tablaPuestoTurno(font, rs1);
+                    PdfPTable tablaE = Desing_PDF.encabezadoTrabajadorTurno();
                     String turno = mod.getNombre_Turno();
-                    PdfPTable tablaA = tablaTrabajadorTurno(turno);
-                    ResultSet rsA = datosTrabajador(turno, rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaA = Desing_PDF.tablaTrabajadorTurno(turno);
+                    ResultSet rsA = Desing_PDF.datosTrabajador(turno, rs1.getString("Nombre_Puesto"), con).executeQuery();
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
@@ -473,7 +473,7 @@ public class Generator_PDF extends Conexion {
                 ResultSet rs2 = ps2.executeQuery();
 
                 if (rs2.next()) {
-                    PdfPTable tablaPuestoTurnoTotal = tablaPuestoTurnoTotal(font, rs2);
+                    PdfPTable tablaPuestoTurnoTotal = Desing_PDF.tablaPuestoTurnoTotal(font, rs2);
                     doc.add(tablaPuestoTurnoTotal);
                 }
                 doc.newPage();
@@ -534,13 +534,13 @@ public class Generator_PDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuesto = tablaPuesto(font, rs1);
-                    PdfPTable tablaE = encabezadoTrabajador();
+                    PdfPTable tablaPuesto = Desing_PDF.tablaPuesto(font, rs1);
+                    PdfPTable tablaE = Desing_PDF.encabezadoTrabajador();
                     String turno = mod.getNombre_Turno();
                     switch (turno) {
                         case "A":
-                            PdfPTable tablaA = tablaTrabajador("A");
-                            ResultSet rsA = datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaA = Desing_PDF.tablaTrabajador("A");
+                            ResultSet rsA = Desing_PDF.datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsA.next()) {
                                 tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
                                 tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
@@ -553,8 +553,8 @@ public class Generator_PDF extends Conexion {
                             break;
 
                         case "B":
-                            PdfPTable tablaB = tablaTrabajador("B");
-                            ResultSet rsB = datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaB = Desing_PDF.tablaTrabajador("B");
+                            ResultSet rsB = Desing_PDF.datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsB.next()) {
                                 tablaB.addCell(new Phrase(rsB.getString("Folio_Trabajador"), font1));
                                 tablaB.addCell(new Phrase(rsB.getString("Nombre_Trabajador"), font1));
@@ -567,8 +567,8 @@ public class Generator_PDF extends Conexion {
                             break;
 
                         case "C":
-                            PdfPTable tablaC = tablaTrabajador("C");
-                            ResultSet rsC = datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaC = Desing_PDF.tablaTrabajador("C");
+                            ResultSet rsC = Desing_PDF.datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsC.next()) {
                                 tablaC.addCell(new Phrase(rsC.getString("Folio_Trabajador"), font1));
                                 tablaC.addCell(new Phrase(rsC.getString("Nombre_Trabajador"), font1));
@@ -580,8 +580,8 @@ public class Generator_PDF extends Conexion {
                             PageNumber(writer, doc);
                             break;
                         case "D":
-                            PdfPTable tablaD = tablaTrabajador("D");
-                            ResultSet rsD = datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaD = Desing_PDF.tablaTrabajador("D");
+                            ResultSet rsD = Desing_PDF.datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsD.next()) {
                                 tablaD.addCell(new Phrase(rsD.getString("Folio_Trabajador"), font1));
                                 tablaD.addCell(new Phrase(rsD.getString("Nombre_Trabajador"), font1));
@@ -593,8 +593,8 @@ public class Generator_PDF extends Conexion {
                             PageNumber(writer, doc);
                             break;
                         case "LV":
-                            PdfPTable tablaLV = tablaTrabajador("LV");
-                            ResultSet rsLV = datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaLV = Desing_PDF.tablaTrabajador("LV");
+                            ResultSet rsLV = Desing_PDF.datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsLV.next()) {
                                 tablaLV.addCell(new Phrase(rsLV.getString("Folio_Trabajador"), font1));
                                 tablaLV.addCell(new Phrase(rsLV.getString("Nombre_Trabajador"), font1));
@@ -621,135 +621,6 @@ public class Generator_PDF extends Conexion {
             Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
-    }
-
-    public static PdfPTable encabezadoTrabajador() {
-        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
-        tabla.setWidthPercentage(100);
-        Font font1 = new Font();
-        font1.setStyle(Font.BOLD);
-        font1.setSize(9);
-        tabla.addCell(createHeaderCell("Folio", font1, BaseColor.LIGHT_GRAY, 1));
-        tabla.addCell(createHeaderCell("Nombre", font1, BaseColor.LIGHT_GRAY, 1));
-        tabla.addCell(createHeaderCell("Turno", font1, BaseColor.LIGHT_GRAY, 1));
-        return tabla;
-    }
-
-    public static PdfPTable encabezadoTrabajadorTurno() {
-        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F});
-        tabla.setWidthPercentage(100);
-        Font font1 = new Font();
-        font1.setStyle(Font.BOLD);
-        font1.setSize(9);
-        tabla.addCell(createHeaderCell("Folio", font1, BaseColor.LIGHT_GRAY, 1));
-        tabla.addCell(createHeaderCell("Nombre", font1, BaseColor.LIGHT_GRAY, 1));
-        return tabla;
-    }
-
-    public static PdfPTable tablaTrabajador(String turno) {
-        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F, 0.5F});
-        tabla.setWidthPercentage(100);
-        return tabla;
-    }
-
-    public static PdfPTable tablaTrabajadorTurno(String turno) {
-        PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F});
-        tabla.setWidthPercentage(100);
-        return tabla;
-    }
-
-    public static PreparedStatement datosTrabajador(String turno, String puesto, Connection con) throws SQLException {
-        String query = "SELECT Folio_Trabajador, Nombre_Trabajador "
-                + "FROM view_Trabajador "
-                + "WHERE nombre_turno = ? AND Nombre_Puesto = ? "
-                + "AND Folio_Trabajador IS NOT NULL AND Nombre_Trabajador IS NOT NULL";
-        PreparedStatement ps = con.prepareStatement(query);
-        ps.setString(1, turno);
-        ps.setString(2, puesto);
-        return ps;
-    }
-
-    public static PdfPTable tablaPuesto(Font font, ResultSet rs1) throws SQLException {
-        PdfPTable tablaPuesto = new PdfPTable(new float[]{2F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
-        tablaPuesto.setWidthPercentage(100);
-        BaseColor color = new BaseColor(175, 196, 174);
-        Font font1 = new Font();
-        font1.setStyle(Font.BOLD);
-        font1.setSize(10);
-
-        // Agregar celda de encabezado
-        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto"), font1, color, 2);
-        tablaPuesto.addCell(headerCell);
-        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("A", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("B", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("C", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("D", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("LV", font1, color, 1));
-
-        // Agregar celdas de datos
-        String[] columnas = {"Propuesto", "Diferencia", "Plantilla", "A", "B", "C", "D", "LV"};
-        for (String columna : columnas) {
-            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
-        }
-
-        return tablaPuesto;
-    }
-
-    public static PdfPTable tablaPuestoTurno(Font font, ResultSet rs1) throws SQLException {
-        PdfPTable tablaPuesto = new PdfPTable(new float[]{5F, 0.5F, 0.5F, 0.5F});
-        tablaPuesto.setWidthPercentage(100);
-        BaseColor color = new BaseColor(175, 196, 174);
-        Font font1 = new Font();
-        font1.setStyle(Font.BOLD);
-        font1.setSize(10);
-
-        // Agregar celda de encabezado
-        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto"), font1, color, 2);
-        tablaPuesto.addCell(headerCell);
-        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
-
-        // Agregar celdas de datos
-        String[] columnas = {"Propuesto", "Diferencia", "Plantilla", "Turno"};
-        for (String columna : columnas) {
-            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
-        }
-
-        return tablaPuesto;
-    }
-
-    public static PdfPTable tablaPuestoTurnoTotal(Font font, ResultSet rs1) throws SQLException {
-        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F});
-        tablaPuesto.setWidthPercentage(100);
-        BaseColor color = new BaseColor(175, 196, 174);
-        Font font1 = new Font();
-        font1.setStyle(Font.BOLD);
-        font1.setSize(10);
-
-        tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
-        tablaPuesto.addCell(createHeaderCell("Plantilla", font1, color, 1));
-
-        // Agregar celdas de datos
-        String[] columnas = {"Total_P", "Total_D", "Total_Pl"};
-        for (String columna : columnas) {
-            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
-        }
-
-        return tablaPuesto;
-    }
-
-    private static PdfPCell createHeaderCell(String text, Font font, BaseColor color, int rowspan) {
-        PdfPCell cell = new PdfPCell(new Phrase(text, font));
-        cell.setBackgroundColor(color);
-        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
-        cell.setRowspan(rowspan);
-        cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
-        return cell;
     }
 
     public static void PageNumber(PdfWriter writer, Document document) {

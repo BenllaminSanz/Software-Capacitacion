@@ -18,6 +18,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
@@ -26,49 +28,25 @@ public class CtrlLBUGeneral implements ActionListener {
 
     private final LBU mod;
     private final IFrmLBU frm;
-
     public static PreparedStatement ps = null;
     public static ResultSet rs = null;
 
+    //Relacionamos el controlador con la vista
     public CtrlLBUGeneral(ContextoLBU contexto) {
         this.mod = contexto.modL;
         this.frm = contexto.frmL;
-        this.frm.jButton1.addActionListener(this);
+        this.frm.btn_Consultar.addActionListener(this);
         this.frm.btn_RefreshTabla.addActionListener(this);
         this.frm.btn_Imprimir.addActionListener(this);
         this.frm.itemRptLBU_PDF.addActionListener(this);
     }
 
-    public void iniciar() throws ParseException {
+    //Funcion de inicio
+    public void iniciar() {
+        //Llamado a los metodos de diseño de los paneles
+        DesingTablas();
+        //Funciones de Arranque
         setWindowProperties();
-        setWindowUIDesing();
-        DesingTabla.disignLBU(frm, mod);
-        DesingTabla.disignSupervisor(frm);
-        CargarLBU();
-        CargarLBU_Total();
-    }
-
-    private void setWindowProperties() {
-        frm.setResizable(false);
-        frm.setTitle("LBU Operativo");
-    }
-
-    private void setWindowUIDesing() {
-        frm.cb_area.addItem("Todas las áreas...");
-        frm.cb_puesto.addItem("Todos...");
-        frm.cb_turno.addItem("Todos...");
-        CbBoxFuctions.Llenar("area", "Nombre_Area", frm.cb_area);
-        CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
-        CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
-        frm.lbName.setHorizontalAlignment(0);
-        frm.lbPropuesto.setHorizontalAlignment(0);
-        frm.lbDiferencia.setHorizontalAlignment(0);
-        frm.lbPlantilla.setHorizontalAlignment(0);
-        frm.lbA.setHorizontalAlignment(0);
-        frm.lbB.setHorizontalAlignment(0);
-        frm.lbC.setHorizontalAlignment(0);
-        frm.lbD.setHorizontalAlignment(0);
-        frm.lbLV.setHorizontalAlignment(0);
     }
 
     @Override
@@ -79,53 +57,43 @@ public class CtrlLBUGeneral implements ActionListener {
             String turno = frm.cb_turno.getSelectedItem().toString();
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
-            if (area.equals("Todas las áreas...") && puesto.equals("Todos...") && turno.equals("Todos...")) {
-                if (Generator_PDF.LBUGeneral()) {
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            try {
+                if (area.equals("Todas las áreas...") && puesto.equals("Todos...") && turno.equals("Todos...")) {
+                    if (Generator_PDF.LBUGeneral()) {
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    }
+                } else if (puesto.equals("Todos...") && turno.equals("Todos...")) {
+                    mod.setNombre_Area(area);
+                    if (Generator_PDF.LBUOperativoArea(mod)) {
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    }
+                } else if (turno.equals("Todos...")) {
+                    mod.setNombre_Area(area);
+                    mod.setNombre_Puesto(puesto);
+                    if (Generator_PDF.LBUOperativoPuesto(mod)) {
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    }
+                } else if (puesto.equals("Todos...")) {
+                    mod.setNombre_Area(area);
+                    mod.setNombre_Turno(turno);
+                    if (Generator_PDF.LBUOperativoTurno(mod)) {
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    }
                 } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar documento");
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    mod.setNombre_Area(area);
+                    mod.setNombre_Puesto(puesto);
+                    mod.setNombre_Turno(turno);
+                    if (Generator_PDF.LBUOperativoSelecto(mod)) {
+                        frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                    }
                 }
-            } else if (puesto.equals("Todos...") && turno.equals("Todos...")) {
-                mod.setNombre_Area(area);
-                if (Generator_PDF.LBUOperativoArea(mod)) {
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar documento");
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                }
-            } else if (turno.equals("Todos...")) {
-                mod.setNombre_Area(area);
-                mod.setNombre_Puesto(puesto);
-                if (Generator_PDF.LBUOperativoPuesto(mod)) {
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar documento");
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                }
-            } else if (puesto.equals("Todos...")) {
-                mod.setNombre_Area(area);
-                mod.setNombre_Turno(turno);
-                if (Generator_PDF.LBUOperativoTurno(mod)) {
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar documento");
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                }
-            } else {
-                mod.setNombre_Area(area);
-                mod.setNombre_Puesto(puesto);
-                mod.setNombre_Turno(turno);
-                if (Generator_PDF.LBUOperativoSelecto(mod)) {
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar documento");
-                    frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                }
+            } catch (Exception ex) {
+                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE,
+                        "Error para las funciones Generator_PDF: ", ex);
             }
         }
 
-        if (e.getSource() == frm.jButton1) {
+        if (e.getSource() == frm.btn_Consultar) {
             String area = frm.cb_area.getSelectedItem().toString();
             String puesto = frm.cb_puesto.getSelectedItem().toString();
             String turno = frm.cb_turno.getSelectedItem().toString();
@@ -168,13 +136,12 @@ public class CtrlLBUGeneral implements ActionListener {
             }
         }
 
-        if (e.getSource()
-                == frm.btn_RefreshTabla) {
+        List<Object> validSourcesActualizarTabla = Arrays.asList(frm.btn_RefreshTabla, frm.btn_Imprimir);
+        if (validSourcesActualizarTabla.contains(e.getSource())) {
             actualizar();
         }
 
-        if (e.getSource()
-                == frm.itemRptLBU_PDF) {
+        if (e.getSource() == frm.itemRptLBU_PDF) {
             Generator_PDF.LBUGeneral();
         }
     }
@@ -240,6 +207,38 @@ public class CtrlLBUGeneral implements ActionListener {
             }
         }
 
+    }
+
+    public void DesingTablas() {
+        try {
+            DesingTabla.disignLBU(frm, mod);
+            DesingTabla.disignSupervisor(frm);
+            CargarLBU();
+            CargarLBU_Total();
+        } catch (ParseException ex) {
+            Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE,
+                    "Error en el metodo disignSupervisor: ", ex);
+        }
+    }
+
+    private void setWindowProperties() {
+        frm.setResizable(false);
+        frm.setTitle("LBU Operativo");
+        frm.cb_area.addItem("Todas las áreas...");
+        frm.cb_puesto.addItem("Todos...");
+        frm.cb_turno.addItem("Todos...");
+        CbBoxFuctions.Llenar("area", "Nombre_Area", frm.cb_area);
+        CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
+        CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
+        frm.lbName.setHorizontalAlignment(0);
+        frm.lbPropuesto.setHorizontalAlignment(0);
+        frm.lbDiferencia.setHorizontalAlignment(0);
+        frm.lbPlantilla.setHorizontalAlignment(0);
+        frm.lbA.setHorizontalAlignment(0);
+        frm.lbB.setHorizontalAlignment(0);
+        frm.lbC.setHorizontalAlignment(0);
+        frm.lbD.setHorizontalAlignment(0);
+        frm.lbLV.setHorizontalAlignment(0);
     }
 
 }

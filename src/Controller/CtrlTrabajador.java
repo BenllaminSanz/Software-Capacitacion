@@ -247,7 +247,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
                         actualizar();
                         actualizar_bajas();
                     } catch (ParseException ex) {
-                        Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, 
+                        Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
                                 "Error en el metodo Eliminar Baja", ex);
                     }
                 }
@@ -264,7 +264,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.frm);
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, 
+                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
                         "Error al llamar EditarBaja: ", ex);
             }
         }
@@ -288,7 +288,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
             ctrl.iniciar();
             ViewTools.Centrar(frmA, frmT);
         }
-        
+
         //Boton que llama al metodo actualizar tabla trabajador
         if (e.getSource() == frame_Trabajador.btn_RefreshTabla) {
             try {
@@ -537,9 +537,11 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
     }
 
     @Override
-    public void keyTyped(KeyEvent e) {}
-  
+    public void keyTyped(KeyEvent e) {
+    }
+
     @Override
-    public void keyPressed(KeyEvent e) {}
-    
+    public void keyPressed(KeyEvent e) {
+    }
+
 }
