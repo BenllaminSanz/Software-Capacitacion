@@ -50,6 +50,7 @@ public class CargarTabla {
                 tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
                 tbr.setSalarioDiario_Trabajador(Double.valueOf(
                         rs.getString("SalarioDiario_Trabajador")));
+                tbr.setStatus_Trabajador(rs.getString("Status_Trabajador"));
                 trabajador.add(tbr);
             }
         } catch (SQLException e) {

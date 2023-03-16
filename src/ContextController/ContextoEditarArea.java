@@ -1,0 +1,22 @@
+package ContextController;
+
+import Model.Area;
+import Model.ConsultasArea;
+import Subviews.IFrmEditarArea;
+
+public class ContextoEditarArea {
+
+    public Area mod;
+    public ConsultasArea modC;
+    public IFrmEditarArea frm;
+    public String texto = null;
+    public int folio;
+
+    public ContextoEditarArea(String boton, int folioTrabajador) {
+        mod = new Area();
+        modC = new ConsultasArea();
+        frm = new IFrmEditarArea();
+        texto = boton;
+        folio = folioTrabajador;
+    }
+}

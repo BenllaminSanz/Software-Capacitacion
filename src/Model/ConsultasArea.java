@@ -1,13 +1,121 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
-/**
- *
- * @author jesanchez
- */
-public class ConsultasArea {
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.ParseException;
+
+public class ConsultasArea extends Conexion{
+
+    //Funcion de Registro para Area
+    public boolean registrar(Area tbr) throws ParseException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "INSERT INTO `area`\n"
+                + "(`Nombre_Area`)\n"
+                + "VALUES (?)";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getNombre_Area());
+            ps.execute();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("Error en Query registro: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
     
+    //Funcion de Moficar para Trabajadores
+    public boolean modificar(Area tbr, int folio) throws ParseException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "UPDATE `area`\n"
+                + "SET\n"
+                + "`Nombre_area` = ? \n"
+                + "WHERE `idArea` = ?;";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getNombre_Area());
+            ps.setInt(2, folio);
+            ps.execute();
+            return true;
+        } catch (SQLException e) {
+            System.err.println("Error en Query modificar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
+    
+    //Funcion de Eliminar para Trabajadores
+    public boolean eliminar(Area tbr) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "DELETE FROM `area`\n"
+                + "WHERE `idArea` = ?;";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, tbr.getIdArea());
+            ps.execute();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("Error en Query eliminar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
+    
+    //Funcion de Registro para Trabajadores
+    public boolean buscar(Area tbr) throws ParseException {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Connection con = getConnection();
+
+        String sql = "SELECT * FROM area WHERE idArea = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, tbr.getIdArea());
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                return true;
+            }
+            return false;
+        } catch (SQLException e) {
+            System.err.println("Error en Query buscar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
 }

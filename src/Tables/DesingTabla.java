@@ -48,7 +48,7 @@ public class DesingTabla {
         colum.getColumn(8).setCellRenderer(createTooltipRenderer());
         colum.getColumn(8).setPreferredWidth(200);
         colum.getColumn(9).setPreferredWidth(60);
-
+        
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
         frm.jTable_Trabajadores.setRowSorter(sorter);
         frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -312,6 +312,7 @@ public class DesingTabla {
         colum.getColumn(0).setPreferredWidth(300);
 
         frm.jTable_Areas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        frm.jTable_Areas.setComponentPopupMenu(frm.PopMenu_Area);
     }
 
     public static void disignPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {
@@ -329,6 +330,7 @@ public class DesingTabla {
         colum.getColumn(1).setPreferredWidth(300);
 
         frm.jTable_Puestos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        frm.jTable_Puestos.setComponentPopupMenu(frm.PopMenu_Puesto);
     }
 
     public static DefaultTableCellRenderer createTooltipRenderer() {

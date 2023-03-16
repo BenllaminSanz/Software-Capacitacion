@@ -1,0 +1,95 @@
+//Controlador de la ventana Editar Trabajador
+//Recibe la estructura grafica de Frame EditarTrabajador
+/*Esta pantalla debe permitir al administrador modificar el aspecto general 
+del trabajador, todas sus caractersiticas y relaciones con la empresa con 
+respecto a la estructura marcada en la base de datos*/
+package Controller;
+
+import ContextController.ContextoEditarArea;
+import Funtions.TextBtn;
+import Model.Area;
+import Model.ConsultasArea;
+import Subviews.IFrmEditarArea;
+import java.awt.HeadlessException;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.sql.SQLException;
+import java.text.ParseException;
+import javax.swing.JOptionPane;
+
+public class CtrlEditarArea implements ActionListener {
+
+    private final Area mod;
+    private final ConsultasArea modC;
+    private final IFrmEditarArea frm;
+    private String texto = null;
+    private final int folio;
+
+    //Relacionamos el controlador con la vista
+    public CtrlEditarArea(ContextoEditarArea contexto) {
+        this.mod = contexto.mod;
+        this.modC = contexto.modC;
+        this.frm = contexto.frm;
+        this.texto = contexto.texto;
+        this.folio = contexto.folio;
+        this.frm.btn_guardar.addActionListener(this);
+        this.frm.btn_cancelar.addActionListener(this);
+    }
+
+    //Funcion de inicio
+    public void iniciar() throws SQLException, ParseException {
+        //Caracteristicas de la ventana
+        frm.setTitle("Áreas");
+        frm.setSize(360, 250);
+        //Metodo para asignar texto al boton
+        TextBtn.TxtBtnArea(texto, folio, frm, mod, modC);
+    }
+
+    //Acciones de los botones 
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        //Función del botón Guardar
+        if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Guardar")) {
+            mod.setNombre_Area(frm.txt_Folio.getText());
+            try {
+                //Llamada a la funcion de modificar enviando los datos guardados en la instacia
+                if (modC.registrar(mod)) {
+                    JOptionPane.showMessageDialog(null, "Área agregada");
+                    frm.dispose();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al agregar área");
+                }
+            } catch (HeadlessException | ParseException ex) {
+                System.err.println("Error al Guardar: " + ex);
+            }
+        }
+
+        //Función del botón Modificar
+        if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Actualizar")) {
+            try {
+                //Capturamos los datos de la ventana en la instacia del objeto Trabajador
+                mod.setNombre_Area(frm.txt_Folio.getText());
+
+                //Llamada a la funcion de modificar enviando los datos guardados en la instacia
+                if (modC.modificar(mod, folio)) {
+                    JOptionPane.showMessageDialog(null, "Registro Modificado");
+                    frm.dispose();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al modificar");
+                }
+            } catch (ParseException ex) {
+                System.err.println("Error al Actualizar: " + ex);
+            }
+        }
+
+        //Función del botón Cancelar
+        if (e.getSource() == frm.btn_cancelar) {
+            frm.dispose();
+        }
+    }
+
+//Metodo para limpiar las casillas
+    public void limpiar() {
+        frm.txt_Folio.setText(null);
+    }
+}

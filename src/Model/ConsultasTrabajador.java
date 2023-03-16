@@ -12,6 +12,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.text.ParseException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
@@ -149,7 +151,7 @@ public class ConsultasTrabajador extends Conexion {
             return true;
 
         } catch (SQLException e) {
-            System.err.println("Error en Query eliminar: "+e);
+            System.err.println("Error en Query eliminar: " + e);
             return false;
         } finally {
             try {
@@ -191,7 +193,7 @@ public class ConsultasTrabajador extends Conexion {
             }
             return false;
         } catch (SQLException e) {
-            System.err.println("Error en Query buscar: "+e);
+            System.err.println("Error en Query buscar: " + e);
             return false;
         } finally {
             try {
@@ -200,6 +202,34 @@ public class ConsultasTrabajador extends Conexion {
                 System.err.println(e);
             }
         }
+    }
+
+    //Funcion de Moficar para Trabajadores
+    public boolean modificarStatus(Trabajador tbr, String folio) throws ParseException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+        try {
+
+            String sql = "UPDATE `sistema_capacitacion`.`trabajador`\n"
+                    + "SET Status_Trabajador = ? "
+                    + "WHERE `Folio_Trabajador` = ?;";
+
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getStatus_Trabajador());
+            ps.setString(2, folio);
+            System.out.println(ps);
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return false;
     }
 
     //Funcion de Registro para Trabajadores a travez de archivo Excel

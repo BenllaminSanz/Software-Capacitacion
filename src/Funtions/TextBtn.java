@@ -3,8 +3,11 @@ de los botones de las ventanas asi como asignar datos dentro de los parametros
 obtenidos entre las base de datos y la vista*/
 package Funtions;
 
+import Model.Area;
+import Model.ConsultasArea;
 import Model.ConsultasTrabajador;
 import Model.Trabajador;
+import Subviews.IFrmEditarArea;
 import Subviews.IFrmEditarTrabajador;
 import java.sql.SQLException;
 import java.text.ParseException;
@@ -18,7 +21,7 @@ public class TextBtn {
             case "Guardar":
                 frm.btn_guardar.setText(texto);
                 frm.txt_area.addItem("Seleccionar Area");
-                llenarComboBoxes(frm);
+                llenarComboBoxesTrabajador(frm);
                 frm.repaint();
                 break;
             case "Actualizar":
@@ -41,7 +44,7 @@ public class TextBtn {
                             "Nombre_Area", frm.txt_area.getSelectedItem().toString());
                     CbBoxFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
                             idx, "Nombre_Puesto", frm.txt_puesto);
-                    
+
                     String puesto = mod.getNombre_Puesto();
                     frm.txt_puesto.setSelectedItem(puesto);
 
@@ -65,7 +68,24 @@ public class TextBtn {
         }
     }
 
-    private static void llenarComboBoxes(IFrmEditarTrabajador frm) {
+    public static void TxtBtnArea(String texto, int folio, IFrmEditarArea frm, Area mod, ConsultasArea modC) throws SQLException, ParseException {
+        switch (texto) {
+            case "Guardar":
+                frm.btn_guardar.setText(texto);
+                frm.repaint();
+                break;
+            case "Actualizar":
+                frm.btn_guardar.setText(texto);
+                mod.setIdArea(folio);
+                if (modC.buscar(mod)) {
+                    frm.txt_Folio.setText(mod.getNombre_Area());
+                    frm.repaint();
+                    break;
+                }
+        }
+    }
+
+    private static void llenarComboBoxesTrabajador(IFrmEditarTrabajador frm) {
         CbBoxFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
         CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
         CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.txt_turno);
