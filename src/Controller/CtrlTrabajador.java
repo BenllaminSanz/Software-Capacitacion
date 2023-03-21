@@ -232,7 +232,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
             }
         }
 
-        //Elimina un trabajador seleccionado en la tabla
+        //Elimina un trabajador seleccionado en la tabla baja permanentemente
         if (e.getSource() == frame_Trabajador.ItemEliminar_Baja) {
             String folio = frame_Trabajador.jTable_Bajas.getValueAt(
                     frame_Trabajador.jTable_Bajas.getSelectedRow(), 0).toString();
@@ -307,6 +307,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
             }
         }
 
+        //
         if (e.getSource() == frame_Trabajador.ItemModificarS) {
             limpiarRBSupervisor();
             try {
@@ -367,11 +368,18 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
                 modelo_Supervisor.setArea_idarea(frame_Trabajador.cb_Area.getSelectedIndex() + 1);
                 obtenerTurnosSeleccionados();
                 try {
-                    consultas_Supervisor.insertar(modelo_Supervisor, obtenerTurnosSeleccionados());
-
+                    if (consultas_Supervisor.insertar(modelo_Supervisor, obtenerTurnosSeleccionados())) {
+                        JOptionPane.showMessageDialog(null, "Registro de Supervisor Existoso");
+                    }
                 } catch (SQLException ex) {
-                    Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
+                            "Error en el metedo consultas Supervisor: ", ex);
                 }
+            } else if (frame_Trabajador.btn_guardar_sup.getText().equals("Actualizar")) {
+                modelo_Supervisor.setNombre_supervisor(frame_Trabajador.txt_NombreSupervisor.getText());
+                modelo_Supervisor.setArea_idarea(frame_Trabajador.cb_Area.getSelectedIndex() + 1);
+                obtenerTurnosSeleccionados();
+
             }
         }
 
@@ -379,8 +387,11 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
             String folio = frame_Trabajador.jTable_Supervisores.getValueAt(
                     frame_Trabajador.jTable_Supervisores.getSelectedRow(), 0).toString();
             modelo_Supervisor.setNombre_supervisor(folio);
-            if (consultas_Supervisor.eliminar(modelo_Supervisor)) {
-                JOptionPane.showMessageDialog(frame_Trabajador, "Supervisor Eliminado");
+            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este Supervisor?");
+            if (option == JOptionPane.OK_OPTION) {
+                if (consultas_Supervisor.eliminar(modelo_Supervisor)) {
+                    JOptionPane.showMessageDialog(frame_Trabajador, "Supervisor Eliminado");
+                }
             }
         }
     }
@@ -485,6 +496,11 @@ public class CtrlTrabajador implements ActionListener, KeyListener, ItemListener
         frame_Trabajador.txt_NombreSupervisor.setText(null);
         frame_Trabajador.cb_Area.setSelectedIndex(0);
         frame_Trabajador.btn_guardar_sup.setText("Guardar");
+        try {
+            DesingSupervisor();
+        } catch (ParseException ex) {
+            Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+        }
         limpiarRBSupervisor();
     }
 

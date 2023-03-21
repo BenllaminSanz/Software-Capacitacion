@@ -36,6 +36,47 @@ public class Desing_PDF {
         return tabla;
     }
 
+    public static PdfPTable encabezadoSupervisor() {
+        PdfPTable encabezadoSupervisor = new PdfPTable(new float[]{2F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
+        encabezadoSupervisor.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
+
+        encabezadoSupervisor.addCell(createHeaderCell("Supervisor", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("Plantilla", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("A", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("B", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("C", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("D", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("LV", font1, color, 1));
+        
+        return encabezadoSupervisor;
+    }
+    
+    public static PdfPTable encabezadoSupervisorTotal() {
+        PdfPTable encabezadoSupervisor = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
+        encabezadoSupervisor.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
+
+        encabezadoSupervisor.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("Diferencia", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("Plantilla", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("A", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("B", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("C", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("D", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("LV", font1, color, 1));
+        
+        return encabezadoSupervisor;
+    }
+
     public static PdfPTable tablaTrabajador(String turno) {
         PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1.1F, 0.5F});
         tabla.setWidthPercentage(100);
@@ -155,6 +196,28 @@ public class Desing_PDF {
         return tablaPuesto;
     }
 
+    public static PdfPTable tablaSupervisoresResumen(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{2F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
+        tablaPuesto.setWidthPercentage(100);
+        // Agregar celdas de datos
+        String[] columnas = {"Supervisor", "Propuesto", "Diferencia", "Plantilla", "A", "B", "C", "D", "LV"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+        }
+        return tablaPuesto;
+    }
+    
+    public static PdfPTable tablaSupervisoresTotal(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
+        tablaPuesto.setWidthPercentage(100);
+        // Agregar celdas de datos
+        String[] columnas = {"Total_P", "Total_D", "Total_Pl", "A", "B", "C", "D", "LV"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+        }
+        return tablaPuesto;
+    }
+    
     private static PdfPCell createHeaderCell(String text, Font font, BaseColor color, int rowspan) {
         PdfPCell cell = new PdfPCell(new Phrase(text, font));
         cell.setBackgroundColor(color);

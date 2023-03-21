@@ -38,6 +38,7 @@ public class CtrlLBUGeneral implements ActionListener {
         this.frm.btn_RefreshTabla.addActionListener(this);
         this.frm.btn_Imprimir.addActionListener(this);
         this.frm.itemRptLBU_PDF.addActionListener(this);
+        this.frm.itemRptSup_PDF.addActionListener(this);
     }
 
     //Funcion de inicio
@@ -144,6 +145,17 @@ public class CtrlLBUGeneral implements ActionListener {
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
                 Generator_PDF.LBUGeneral();
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            } catch (Exception ex) {
+                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            }
+        }
+        
+        if (e.getSource() == frm.itemRptSup_PDF) {
+            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            try {
+                Generator_PDF.LBUResumenSupervisor(mod);
                 frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             } catch (Exception ex) {
                 Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);

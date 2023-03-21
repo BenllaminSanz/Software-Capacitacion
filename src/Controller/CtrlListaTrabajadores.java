@@ -1,6 +1,7 @@
 package Controller;
 
 import Documents.Generator_PDF;
+import Model.Bajas;
 import Model.Trabajador;
 import Subviews.IFrmVentanaFecha;
 import java.awt.event.ActionEvent;
@@ -19,6 +20,7 @@ public class CtrlListaTrabajadores implements ActionListener {
 
     private final IFrmVentanaFecha frm;
     private final Trabajador mod;
+    private final Bajas mod2;
     private final String title;
     private final String desc;
 
@@ -27,6 +29,7 @@ public class CtrlListaTrabajadores implements ActionListener {
         this.mod = mod;
         this.title = title;
         this.desc = desc;
+        this.mod2 = null;
     }
 
     public void iniciar() {
@@ -65,8 +68,7 @@ public class CtrlListaTrabajadores implements ActionListener {
                 Logger.getLogger(CtrlListaTrabajadores.class.getName()).log(Level.SEVERE, null, ex);
             }
         } else if (e.getSource() == frm.btn_aceptar && title.equals("Listar Bajas de Trabajadores")) {
-            String fecha = ((JTextField) frm.dc_fecha.getDateEditor().getUiComponent()).getText();
-            //Proximamente
+            //Aún nada
         }
     }
 }

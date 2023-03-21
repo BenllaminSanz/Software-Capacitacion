@@ -108,6 +108,35 @@ public class Generator_PDF extends Conexion {
         }
     }
 
+    public static boolean Bajas_Trabajadores(Trabajador mod) throws ParseException {
+        Document doc = new Document();
+        String fecha = String.valueOf(mod.getFecha_Antiguedad());
+        String fecha1 = DateTools.StringtoMySQL(fecha);
+        String fecha2 = DateTools.StringtoDoc(fecha);
+
+        try {
+            PdfWriter.getInstance(doc,
+                    new FileOutputStream("//sum-yec-san/Publico/Capacitacion/ListaBajasTrabajdores" + fecha2 + ".pdf"));
+            doc.setPageSize(PageSize.LETTER.rotate());
+            doc.setMargins(50, 50, 50, 50);
+            doc.open();
+
+            float[] relativeWidths = {1F, 2F, 0.8F, 1F, 1F, 1F, 1F, 1F, 1F, 1F, 1F};
+            PdfPTable tabla = new PdfPTable(relativeWidths);
+            tabla.setWidthPercentage(100);
+            Font font = new Font();
+            font.setSize(9);
+
+            doc.add(new Paragraph("LISTA DE BAJAS DEL MES DE: "));
+            doc.add(new Paragraph("\n"));
+
+        } catch (DocumentException | FileNotFoundException e) {
+            System.err.println(e);
+            return false;
+        }
+        return false;
+    }
+
     public static boolean LBUGeneral() {
         Document doc = new Document();
         Date fecha = new Date();
@@ -154,18 +183,28 @@ public class Generator_PDF extends Conexion {
                     }
                     PageNumber(writer, doc);
                 }
-                doc.newPage();
+                if (!(rs.getString("Nombre_Area")).equals("CAPACITACIÓN")) {
+                    doc.newPage();
+                } else {
+                    doc.add(new Paragraph("\n"));
+                    PdfPTable tablaSt = Desing_PDF.encabezadoSupervisorTotal();
+                    doc.add(tablaSt);
+                    PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_total");
+                    ResultSet rs2 = ps2.executeQuery();
+
+                    if (rs2.next()) {
+                        PdfPTable tablaEt = Desing_PDF.tablaSupervisoresTotal(font, rs2);
+                        doc.add(tablaEt);
+                    }
+                }
             }
             doc.close();
             JOptionPane.showMessageDialog(null, "Archivo Creado Correctamente");
             return true;
-        } catch (DocumentException | FileNotFoundException e) {
-            System.err.println(e);
+        } catch (DocumentException | FileNotFoundException | SQLException e) {
+            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, e);
             return false;
-        } catch (SQLException ex) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
         }
-        return false;
     }
 
     public static boolean LBUOperativoArea(LBU mod) {
@@ -595,6 +634,62 @@ public class Generator_PDF extends Conexion {
                     doc.add(tablaPuestoTurnoTotal);
                 }
                 doc.newPage();
+            }
+            doc.close();
+            JOptionPane.showMessageDialog(null, "Archivo Creado");
+            return true;
+        } catch (DocumentException | FileNotFoundException ex) {
+            System.err.println(ex);
+            return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return false;
+    }
+
+    public static boolean LBUResumenSupervisor(LBU mod) {
+        Document doc = new Document();
+        Date fecha = new Date();
+        SimpleDateFormat formatFecha = new SimpleDateFormat("dd-MM-yyyy");
+        String FechaS = formatFecha.format(fecha);
+        Connection con = conn.getConnection();
+
+        try {
+            PdfWriter writer = PdfWriter.getInstance(doc, new FileOutputStream(
+                    "//sum-yec-san/Publico/Capacitacion/LBU_Operativo_Resumen_Supervisores_" + FechaS + ".pdf"));
+            doc.setPageSize(PageSize.LETTER.rotate());
+            doc.setMargins(20, 20, 20, 20);
+            doc.open();
+
+            Font font = new Font();
+            font.setSize(9);
+            Font font1 = new Font();
+            font1.setSize(8);
+
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_resumen");
+            ResultSet rs = ps.executeQuery();
+
+            doc.add(new Paragraph("LBU Operativo Resúmen de Supervisores"));
+            doc.add(new Paragraph("Fecha: " + FechaS));
+            doc.add(new Paragraph("\n"));
+
+            PdfPTable tablaE = Desing_PDF.encabezadoSupervisor();
+            doc.add(tablaE);
+            while (rs.next()) {
+                PdfPTable tableS = Desing_PDF.tablaSupervisoresResumen(font, rs);
+                doc.add(tableS);
+            }
+            doc.add(new Paragraph("\n"));
+            doc.add(new Paragraph("Resúmen de todas las Áreas:"));
+            PdfPTable tablaSt = Desing_PDF.encabezadoSupervisorTotal();
+            doc.add(tablaSt);
+
+            PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_total");
+            ResultSet rs2 = ps2.executeQuery();
+
+            if (rs2.next()) {
+                PdfPTable tablaEt = Desing_PDF.tablaSupervisoresTotal(font, rs2);
+                doc.add(tablaEt);
             }
             doc.close();
             JOptionPane.showMessageDialog(null, "Archivo Creado");

@@ -53,7 +53,7 @@ public class ConsultasSupervisor extends Conexion {
         ResultSet rs = null;
         Connection con = getConnection();
 
-        String sql = "SELECT * FROM sistema_capacitacion.supervisor WHERE Nombre_Supervisor = ?";
+        String sql = "SELECT * FROM supervisor WHERE Nombre_Supervisor = ?";
 
         try {
             ps = con.prepareStatement(sql);
@@ -91,14 +91,48 @@ public class ConsultasSupervisor extends Conexion {
             ps.setString(1, tbr.getNombre_supervisor());
             ps.setInt(2, tbr.getArea_idarea());
             ps.execute();
+            System.out.println(ps);
 
             if (buscarID(tbr)) {
+                System.out.println(tbr.getId_supervisor());
                 if (insertarTurnos(tbr, turnos)) {
                     return true;
                 }
             }
         } catch (SQLException e) {
             System.err.println("Error en Query insertar: " + e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+
+        return false;
+    }
+
+    public boolean modificar(Supervisor tbr, List<Turno> turnos) throws SQLException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "UPDATE `sistema_capacitacion`.`supervisor`\n"
+                + "SET\n"
+                + "`Nombre_Supervisor` = ?,\n"
+                + "`Propuesto_Trabajadores` = ?,\n"
+                + "`area_idArea` = ?\n"
+                + "WHERE `idSupervisor` = ? AND `area_idArea` = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getNombre_supervisor());
+            ps.setInt(2, tbr.getPropuesto_trabajadores());
+            ps.setInt(3, tbr.getArea_idarea());
+            ps.setInt(4, tbr.getId_supervisor());
+            ps.setInt(5, tbr.getArea_idarea());
+            ps.execute();
+        } catch (SQLException e) {
+            System.err.println("Error en Query modificar: " + e);
         } finally {
             try {
                 con.close();
@@ -175,14 +209,14 @@ public class ConsultasSupervisor extends Conexion {
 
         return false;
     }
-    
+
     public boolean eliminar(Supervisor tbr) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
         String sql = "DELETE FROM `sistema_capacitacion`.`supervisor`\n"
                 + "WHERE `Nombre_Supervisor` = ?;";
-        
+
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, tbr.getNombre_supervisor());
@@ -190,7 +224,7 @@ public class ConsultasSupervisor extends Conexion {
             return true;
 
         } catch (SQLException e) {
-            System.err.println("Error en Query eliminar: "+e);
+            System.err.println("Error en Query eliminar: " + e);
             return false;
         } finally {
             try {

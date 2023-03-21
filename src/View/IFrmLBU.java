@@ -75,6 +75,8 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         itemReporte = new javax.swing.JMenu();
         itemLBU = new javax.swing.JMenu();
         itemRptLBU_PDF = new javax.swing.JMenuItem();
+        jMenu1 = new javax.swing.JMenu();
+        itemRptSup_PDF = new javax.swing.JMenuItem();
 
         setClosable(true);
         setIconifiable(true);
@@ -364,6 +366,13 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
 
         itemReporte.add(itemLBU);
 
+        jMenu1.setText("Resúmen Trabajador");
+
+        itemRptSup_PDF.setText("Via PDF");
+        jMenu1.add(itemRptSup_PDF);
+
+        itemReporte.add(jMenu1);
+
         Bar_LBU.add(itemReporte);
 
         setJMenuBar(Bar_LBU);
@@ -423,6 +432,7 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     public javax.swing.JMenu itemLBU;
     private javax.swing.JMenu itemReporte;
     public javax.swing.JMenuItem itemRptLBU_PDF;
+    public javax.swing.JMenuItem itemRptSup_PDF;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -435,6 +445,7 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JMenu jMenu1;
     public javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
