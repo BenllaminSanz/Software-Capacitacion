@@ -317,7 +317,6 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                     frame_Trabajador.txt_Propuesto.setText(String.valueOf(supervisor.getPropuesto_trabajadores()));
                     int index = supervisor.getArea_idarea();
                     frame_Trabajador.cb_Area.setSelectedIndex(index - 1);
-
                     switch (supervisor.getNombre_turno()) {
                         case "A":
                             frame_Trabajador.btn_A.setSelected(true);
@@ -345,10 +344,6 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             }
         }
 
-        if (e.getSource() == frame_Trabajador.btn_limpiar) {
-            limpiarSupervisor();
-        }
-
         if (e.getSource() == frame_Trabajador.btn_guardar_sup) {
             if (frame_Trabajador.btn_guardar_sup.getText().equals("Guardar")) {
                 modelo_Supervisor.setNombre_supervisor(frame_Trabajador.txt_NombreSupervisor.getText());
@@ -365,6 +360,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             } else if (frame_Trabajador.btn_guardar_sup.getText().equals("Actualizar")) {
                 modelo_Supervisor.setNombre_supervisor(frame_Trabajador.txt_NombreSupervisor.getText());
                 modelo_Supervisor.setArea_idarea(frame_Trabajador.cb_Area.getSelectedIndex() + 1);
+                modelo_Supervisor.setPropuesto_trabajadores(Integer.parseInt(frame_Trabajador.txt_Propuesto.getText()));
                 obtenerTurnosSeleccionados();
                 try {
                     if (consultas_Supervisor.modificar(modelo_Supervisor, obtenerTurnosSeleccionados())) {
@@ -387,6 +383,10 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                     JOptionPane.showMessageDialog(frame_Trabajador, "Supervisor Eliminado");
                 }
             }
+        }
+
+        if (e.getSource() == frame_Trabajador.btn_limpiar) {
+            limpiarSupervisor();
         }
     }
 
