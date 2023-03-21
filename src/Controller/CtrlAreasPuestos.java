@@ -104,12 +104,16 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 modelo_Area.setIdArea(Integer.parseInt(
                         CbBoxFuctions.Capturar("area", "idArea", "Nombre_Area", Area)));
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia
-                if (consultas_Area.eliminar(modelo_Area)) {
-                    JOptionPane.showMessageDialog(null, "Área eliminada");
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al eliminar área");
+                int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Área?");
+                if (option == JOptionPane.OK_OPTION) {
+                    if (consultas_Area.eliminar(modelo_Area)) {
+                        JOptionPane.showMessageDialog(null, "Área eliminada");
+                        actualizar();
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Error al eliminar área");
+                    }
                 }
-            } catch (SQLException ex) {
+            } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
@@ -145,7 +149,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                         "Error al llamar el metodo EditarPuesto: ", ex);
             }
         }
-        
+
         //Abre la ventana para modificar el trabajador seleccionado
         if (e.getSource() == frame_AreaPuestos.ItemEliminarP) {
             try {
@@ -154,17 +158,20 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 modelo_Puesto.setIdPuesto(Integer.parseInt(
                         CbBoxFuctions.Capturar("puesto", "idPuesto", "Nombre_Puesto", Puesto)));
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia
-                if (consultas_Puesto.eliminar(modelo_Puesto)) {
-                    JOptionPane.showMessageDialog(null, "Puesto eliminado");
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al eliminar puesto");
+                int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Área?");
+                if (option == JOptionPane.OK_OPTION) {
+                    if (consultas_Puesto.eliminar(modelo_Puesto)) {
+                        JOptionPane.showMessageDialog(null, "Puesto eliminado");
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Error al eliminar puesto");
+                    }
                 }
             } catch (SQLException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
-        List<Object> validSourcesActualizar = Arrays.asList(frame_AreaPuestos.btn_act1, frame_AreaPuestos.btn_act2);
+        List<Object> validSourcesActualizar = Arrays.asList(frame_AreaPuestos.btn_act1);
         if (validSourcesActualizar.contains(e.getSource())) {
             try {
                 actualizar();
@@ -182,15 +189,19 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
 
     @Override
     public void valueChanged(ListSelectionEvent e) {
-        String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
-                frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
-        try {
-            int idArea = Integer.parseInt(CbBoxFuctions.Capturar("area", "idArea", "nombre_Area", Area));
-            DesingTabla.disignPuestosArea(frame_AreaPuestos, idArea);
+        if (frame_AreaPuestos.jTable_Areas.getSelectedRow() >= 0
+                && frame_AreaPuestos.jTable_Areas.getSelectedRow() < frame_AreaPuestos.jTable_Areas.getRowCount()) {
+            String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
+                    frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
 
-        } catch (SQLException | ParseException ex) {
-            Logger.getLogger(CtrlAreasPuestos.class
-                    .getName()).log(Level.SEVERE, null, ex);
+            try {
+                int idArea = Integer.parseInt(CbBoxFuctions.Capturar("area", "idArea", "nombre_Area", Area));
+                DesingTabla.disignPuestosArea(frame_AreaPuestos, idArea);
+
+            } catch (SQLException | ParseException ex) {
+                Logger.getLogger(CtrlAreasPuestos.class
+                        .getName()).log(Level.SEVERE, null, ex);
+            }
         }
 
     }

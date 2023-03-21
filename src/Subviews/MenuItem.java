@@ -287,7 +287,7 @@ public class MenuItem extends javax.swing.JPanel {
     public javax.swing.JLabel lbD;
     public javax.swing.JLabel lbDiferencia;
     public javax.swing.JLabel lbLV;
-    private javax.swing.JLabel lbName;
+    public javax.swing.JLabel lbName;
     public javax.swing.JLabel lbPlantilla;
     public javax.swing.JLabel lbPropuesto;
     // End of variables declaration//GEN-END:variables

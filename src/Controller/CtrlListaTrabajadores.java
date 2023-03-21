@@ -4,10 +4,12 @@ import Documents.Generator_PDF;
 import Model.Bajas;
 import Model.Trabajador;
 import Subviews.IFrmVentanaFecha;
+import com.toedter.calendar.JMonthChooser;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.logging.Level;
@@ -20,7 +22,6 @@ public class CtrlListaTrabajadores implements ActionListener {
 
     private final IFrmVentanaFecha frm;
     private final Trabajador mod;
-    private final Bajas mod2;
     private final String title;
     private final String desc;
 
@@ -29,7 +30,6 @@ public class CtrlListaTrabajadores implements ActionListener {
         this.mod = mod;
         this.title = title;
         this.desc = desc;
-        this.mod2 = null;
     }
 
     public void iniciar() {
@@ -68,7 +68,22 @@ public class CtrlListaTrabajadores implements ActionListener {
                 Logger.getLogger(CtrlListaTrabajadores.class.getName()).log(Level.SEVERE, null, ex);
             }
         } else if (e.getSource() == frm.btn_aceptar && title.equals("Listar Bajas de Trabajadores")) {
-            //Aún nada
+            LocalDate fecha = obtenerFechaDesdeJMonthChooser(frm.dc_Mes);
+            try {
+                if (Generator_PDF.Bajas_Trabajadores(fecha)) {
+                    JOptionPane.showMessageDialog(null, "Archivo Bajas generado correctamente");
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al generar");
+                }
+            } catch (ParseException ex) {
+                Logger.getLogger(CtrlListaTrabajadores.class.getName()).log(Level.SEVERE, null, ex);
+            }
         }
+    }
+
+    public LocalDate obtenerFechaDesdeJMonthChooser(JMonthChooser monthChooser) {
+        int mesSeleccionado = monthChooser.getMonth() + 1; // Agregar 1 ya que los meses en Java se numeran de 0 a 11
+        int anioActual = LocalDate.now().getYear();
+        return LocalDate.of(anioActual, mesSeleccionado, 1);
     }
 }

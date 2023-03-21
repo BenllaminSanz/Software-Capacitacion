@@ -31,6 +31,7 @@ public class ConsultasSupervisor extends Conexion {
                 sup.setNombre_supervisor(rs.getString("Nombre_Supervisor"));
                 sup.setArea_idarea(rs.getInt("idArea"));
                 sup.setNombre_area(rs.getString("Nombre_area"));
+                sup.setPropuesto_trabajadores(rs.getInt("Propuesto_Trabajadores"));
                 sup.setTurno_idturno(rs.getInt("idTurno"));
                 sup.setNombre_turno(rs.getString("Nombre_turno"));
                 supervisor.add(sup);

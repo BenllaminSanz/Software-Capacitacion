@@ -48,6 +48,14 @@ public class DateTools {
     }
 
     //Metodo para adaptar las fechas en el formato de MySQL a de uso en la empresa
+    public static String DateLocaltoString(String fecha) throws ParseException {
+        SimpleDateFormat formatoEntrada = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat formatoSalida = new SimpleDateFormat("dd-MM-yyyy");
+        Date fechaD = formatoEntrada.parse(fecha);
+        return formatoSalida.format(fechaD);
+    }
+
+    //Metodo para adaptar las fechas en el formato de MySQL a de uso en la empresa
     public static String MySQLtoString(Date fecha) throws ParseException {
         if (fecha != null) {
             SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");

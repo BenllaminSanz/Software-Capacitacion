@@ -272,31 +272,31 @@ public class DesingTabla {
         frm.jTable_Supervisores.setComponentPopupMenu(frm.PopMenu_Supervisor);
     }
 
-    public static void disignPuestoSupervisorEdit(IFrmTrabajador frm) throws ParseException, SQLException {
-        String area = frm.cb_Area.getSelectedItem().toString();
-        int id = (Integer.parseInt(CbBoxFuctions.Capturar(
-                "area", "idArea", "Nombre_Area", area)));
-        TablePuestoSupervisor Ttbr = new TablePuestoSupervisor(CargarTabla.cargarTablaPuestoSupervisorEdit(id));
-        //Definimos el modelo a jTable1 en la vista
-        frm.jTable_PuestoSupervisores.setModel(Ttbr);
-
-        //Defino un diseño para el encabezado de la tabla
-        JTableHeader header = frm.jTable_PuestoSupervisores.getTableHeader();
-        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
-                JLabel.CENTER);
-
-        //Difino diseño de la columnas 
-        TableColumnModel colum = frm.jTable_PuestoSupervisores.getColumnModel();
-        colum.getColumn(0).setCellRenderer(createTooltipRenderer());
-        colum.getColumn(0).setPreferredWidth(100);
-        colum.getColumn(1).setCellRenderer(createTooltipRenderer());
-        colum.getColumn(1).setPreferredWidth(100);
-
-        ToolTipManager.sharedInstance().registerComponent(frm.jTable_PuestoSupervisores);
-
-        TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
-        frm.jTable_PuestoSupervisores.setRowSorter(sorter);
-    }
+//    public static void disignPuestoSupervisorEdit(IFrmTrabajador frm) throws ParseException, SQLException {
+//        String area = frm.cb_Area.getSelectedItem().toString();
+//        int id = (Integer.parseInt(CbBoxFuctions.Capturar(
+//                "area", "idArea", "Nombre_Area", area)));
+//        TablePuestoSupervisor Ttbr = new TablePuestoSupervisor(CargarTabla.cargarTablaPuestoSupervisorEdit(id));
+//        //Definimos el modelo a jTable1 en la vista
+//        frm.jTable_PuestoSupervisores.setModel(Ttbr);
+//
+//        //Defino un diseño para el encabezado de la tabla
+//        JTableHeader header = frm.jTable_PuestoSupervisores.getTableHeader();
+//        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+//                JLabel.CENTER);
+//
+//        //Difino diseño de la columnas 
+//        TableColumnModel colum = frm.jTable_PuestoSupervisores.getColumnModel();
+//        colum.getColumn(0).setCellRenderer(createTooltipRenderer());
+//        colum.getColumn(0).setPreferredWidth(100);
+//        colum.getColumn(1).setCellRenderer(createTooltipRenderer());
+//        colum.getColumn(1).setPreferredWidth(100);
+//
+//        ToolTipManager.sharedInstance().registerComponent(frm.jTable_PuestoSupervisores);
+//
+//        TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
+//        frm.jTable_PuestoSupervisores.setRowSorter(sorter);
+//    }
 
     public static void disignAreas(IFrmAreasPuestos frm) throws ParseException {
         TableAreas Ttbr = new TableAreas(CargarTabla.cargarArea());

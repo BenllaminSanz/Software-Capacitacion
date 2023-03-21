@@ -24,6 +24,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.logging.Level;
@@ -108,17 +109,16 @@ public class Generator_PDF extends Conexion {
         }
     }
 
-    public static boolean Bajas_Trabajadores(Trabajador mod) throws ParseException {
+    public static boolean Bajas_Trabajadores(LocalDate fechaMoth) throws ParseException {
         Document doc = new Document();
-        String fecha = String.valueOf(mod.getFecha_Antiguedad());
-        String fecha1 = DateTools.StringtoMySQL(fecha);
-        String fecha2 = DateTools.StringtoDoc(fecha);
+        String fecha = DateTools.DateLocaltoString(fechaMoth.toString());
+        Connection con = conn.getConnection();
 
         try {
             PdfWriter.getInstance(doc,
-                    new FileOutputStream("//sum-yec-san/Publico/Capacitacion/ListaBajasTrabajdores" + fecha2 + ".pdf"));
+                    new FileOutputStream("//sum-yec-san/Publico/Capacitacion/ListaBajasTrabajadores_" + fecha + ".pdf"));
             doc.setPageSize(PageSize.LETTER.rotate());
-            doc.setMargins(50, 50, 50, 50);
+            doc.setMargins(65, 50, 50, 50);
             doc.open();
 
             float[] relativeWidths = {1F, 2F, 0.8F, 1F, 1F, 1F, 1F, 1F, 1F, 1F, 1F};
@@ -127,12 +127,24 @@ public class Generator_PDF extends Conexion {
             Font font = new Font();
             font.setSize(9);
 
-            doc.add(new Paragraph("LISTA DE BAJAS DEL MES DE: "));
+            doc.add(new Paragraph("LISTA DE BAJAS DEL MES DE "+DateTools.obtenerNombreMes( fechaMoth.getMonthValue()).toUpperCase()));
             doc.add(new Paragraph("\n"));
 
-        } catch (DocumentException | FileNotFoundException e) {
-            System.err.println(e);
-            return false;
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM view_bajas "
+                    + "WHERE MONTH(Fecha_Baja) = " + fechaMoth.getMonthValue() + " AND YEAR(Fecha_Baja) =" + fechaMoth.getYear());
+            ResultSet rs = ps.executeQuery();
+
+            PdfPTable TeBajas = Desing_PDF.encabezadoBajas(font);
+            doc.add(TeBajas);
+            
+            while (rs.next()) {
+                PdfPTable tablaBajas = Desing_PDF.tablaBajas(font, rs);   
+                doc.add(tablaBajas);
+            }
+            doc.close();
+            return true;
+        } catch (DocumentException | FileNotFoundException | SQLException e) {
+            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, e);
         }
         return false;
     }
