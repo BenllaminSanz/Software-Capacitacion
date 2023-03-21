@@ -41,7 +41,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
         Panel_Botones.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btn_AreasPuestos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btn_AreasPuestos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPositions.png"))); // NOI18N
+        btn_AreasPuestos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/suitcase (2).png"))); // NOI18N
         btn_AreasPuestos.setText("Áreas y Puestos");
         btn_AreasPuestos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_AreasPuestos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -72,7 +72,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
 
         jMenu1.setText("Navegar");
 
-        itm_AreasPuestos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPositionsx16.png"))); // NOI18N
+        itm_AreasPuestos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/suitcase (3).png"))); // NOI18N
         itm_AreasPuestos.setText("Áreas y Puestos");
         jMenu1.add(itm_AreasPuestos);
 

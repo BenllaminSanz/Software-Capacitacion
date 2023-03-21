@@ -17,8 +17,6 @@ public class Supervisor {
     public void setId_supervisor(int id_supervisor) {
         this.id_supervisor = id_supervisor;
     }
-    
-    
 
     public String getNombre_supervisor() {
         return nombre_supervisor;
@@ -67,7 +65,6 @@ public class Supervisor {
     public void setNombre_turno(String nombre_turno) {
         this.nombre_turno = nombre_turno;
     }
-    
-    
 
+    
 }
