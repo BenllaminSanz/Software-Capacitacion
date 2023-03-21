@@ -17,6 +17,11 @@ public class Conexion {
     static String url = "jdbc:mysql://10.102.128.63:3306/" + bd;
     static String user = "sc.admin";
     static String password = "root";
+    
+//    static String bd = "sistema capacitación";
+//    static String url = "jdbc:mysql://localhost:3306/" + bd;
+//    static String user = "root";
+//    static String password = "root";
 
     public Connection getConnection(){
         try {

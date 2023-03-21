@@ -1,13 +1,152 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
-/**
- *
- * @author jesanchez
- */
-public class ConsultasPuesto {
-    
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.ParseException;
+
+public class ConsultasPuesto extends Conexion {
+
+    //Funcion de Registro para Area
+    public boolean registrar(Puesto tbr) throws ParseException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "INSERT INTO `sistema_capacitacion`.`puesto`\n"
+                + "(`Nombre_Puesto`,\n"
+                + "`Nombre_Puesto_Ingles`,\n"
+                + "`Nivel`,\n"
+                + "`Centro_de_Costo`,\n"
+                + "`Propuesto_Trabajadores`,\n"
+                + "`Propuesto_Turno`,\n"
+                + "`area_idArea`)\n"
+                + "VALUES\n"
+                + "(?,?,?,?,?,?,?)";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getNombre_Puesto());
+            ps.setString(2, tbr.getNombre_Puesto_Ingles());
+            ps.setString(3, tbr.getNivel());
+            ps.setInt(4, tbr.getCentro_de_Costo());
+            ps.setInt(5, tbr.getPropuesto_Trabajadores());
+            ps.setInt(6, tbr.getPropuesto_Turno());
+            ps.setInt(7, tbr.getArea_idArea());
+            ps.execute();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("Error en Query registro: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
+
+    //Funcion de Moficar para Trabajadores
+    public boolean modificar(Puesto tbr, int folio) throws ParseException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "UPDATE `sistema_capacitacion`.`puesto`\n"
+                + "SET\n"
+                + "`Nombre_Puesto` = ?,\n"
+                + "`Nombre_Puesto_Ingles` = ?,\n"
+                + "`Nivel` = ?,\n"
+                + "`Centro_de_Costo` = ?,\n"
+                + "`Propuesto_Trabajadores` = ?,\n"
+                + "`Propuesto_Turno` = ?,\n"
+                + "`area_idArea` = ?\n"
+                + "WHERE `idPuesto` = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getNombre_Puesto());
+            ps.setString(2, tbr.getNombre_Puesto_Ingles());
+            ps.setString(3, tbr.getNivel());
+            ps.setInt(4, tbr.getCentro_de_Costo());
+            ps.setInt(5, tbr.getPropuesto_Trabajadores());
+            ps.setInt(6, tbr.getPropuesto_Turno());
+            ps.setInt(7, tbr.getArea_idArea());
+            ps.setInt(8, folio);
+            ps.execute();
+            return true;
+        } catch (SQLException e) {
+            System.err.println("Error en Query modificar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
+
+    //Funcion de Eliminar para Trabajadores
+    public boolean eliminar(Puesto tbr) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "DELETE FROM `puesto`\n"
+                + "WHERE `idPuesto` = ?;";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, tbr.getIdPuesto());
+            ps.execute();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("Error en Query eliminar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
+
+    //Funcion de Registro para Trabajadores
+    public boolean buscar(Puesto tbr) throws ParseException {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Connection con = getConnection();
+
+        String sql = "SELECT * FROM puesto WHERE idPuesto = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, tbr.getIdPuesto());
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
+                tbr.setNivel(rs.getString("Nivel"));
+                tbr.setCentro_de_Costo(rs.getInt("Centro_de_Costo"));
+                tbr.setPropuesto_Trabajadores(rs.getInt("Propuesto_Trabajadores"));
+                tbr.setPropuesto_Turno(rs.getInt("Propuesto_Turno"));
+                tbr.setArea_idArea(rs.getInt("area_idArea"));
+                return true;
+            }
+            return false;
+        } catch (SQLException e) {
+            System.err.println("Error en Query buscar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
 }

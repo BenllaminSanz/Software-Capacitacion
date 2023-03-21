@@ -5,9 +5,12 @@ package Funtions;
 
 import Model.Area;
 import Model.ConsultasArea;
+import Model.ConsultasPuesto;
 import Model.ConsultasTrabajador;
+import Model.Puesto;
 import Model.Trabajador;
 import Subviews.IFrmEditarArea;
+import Subviews.IFrmEditarPuesto;
 import Subviews.IFrmEditarTrabajador;
 import java.sql.SQLException;
 import java.text.ParseException;
@@ -34,31 +37,31 @@ public class TextBtn {
                     frm.txt_RFC.setText(mod.getRFC_Trabajador());
                     frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
                     frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
-
+                    
                     String idx2 = CbBoxFuctions.Capturar("area", "idArea",
                             "Nombre_Area", mod.getNombre_Area());
                     CbBoxFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
                     frm.txt_area.setSelectedIndex(Integer.parseInt(idx2) - 1);
-
+                    
                     String idx = CbBoxFuctions.Capturar("area", "idArea",
                             "Nombre_Area", frm.txt_area.getSelectedItem().toString());
                     CbBoxFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
                             idx, "Nombre_Puesto", frm.txt_puesto);
-
+                    
                     String puesto = mod.getNombre_Puesto();
                     frm.txt_puesto.setSelectedItem(puesto);
-
+                    
                     String idx3 = CbBoxFuctions.Capturar("turno", "idTurno",
                             "nombre_turno", mod.getNombre_Turno());
                     CbBoxFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
                     frm.txt_turno.setSelectedIndex(Integer.parseInt(idx3) - 1);
-
+                    
                     frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
-
+                    
                     if (mod.getFecha_Cumpleaños() != null) {
                         frm.dt_Cumpleaños.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
                     }
-
+                    
                     frm.txt_Email.setText(mod.getEmail_Trabajador());
                     frm.txt_tel.setText(mod.getTel_Trabajador());
                     frm.txtA_Com.setText(mod.getComentario());
@@ -67,7 +70,7 @@ public class TextBtn {
                 }
         }
     }
-
+    
     public static void TxtBtnArea(String texto, int folio, IFrmEditarArea frm, Area mod, ConsultasArea modC) throws SQLException, ParseException {
         switch (texto) {
             case "Guardar":
@@ -84,10 +87,41 @@ public class TextBtn {
                 }
         }
     }
-
+    
+    public static void TxtBtnPuesto(String texto, int folio, IFrmEditarPuesto frm, Puesto mod, ConsultasPuesto modC) throws SQLException, ParseException {
+        switch (texto) {
+            case "Guardar":
+                frm.cb_AreaPuesto.addItem("Seleccionar Area");
+                llenarComboBoxesPuesto(frm);
+                frm.btn_guardar.setText(texto);
+                frm.repaint();
+                break;
+            case "Actualizar":
+                frm.btn_guardar.setText(texto);
+                mod.setIdPuesto(folio);
+                if (modC.buscar(mod)) {
+                    frm.txt_Puesto.setText(mod.getNombre_Puesto());
+                    frm.txt_PuestoIngles.setText(mod.getNombre_Puesto_Ingles());
+                    CbBoxFuctions.Llenar("area", "Nombre_Area", frm.cb_AreaPuesto);
+                    String puesto = CbBoxFuctions.Capturar("area", "Nombre_Area", "idArea", String.valueOf(mod.getArea_idArea()));
+                    frm.cb_AreaPuesto.setSelectedItem(puesto);
+                    frm.txt_nivel.setText(mod.getNivel());
+                    frm.txt_centrocosto.setText(String.valueOf(mod.getCentro_de_Costo()));
+                    frm.txt_totaltbr.setText(String.valueOf(mod.getPropuesto_Trabajadores()));
+                    frm.txt_totalturno_tbr.setText(String.valueOf(mod.getPropuesto_Turno()));
+                    frm.repaint();
+                    break;
+                }
+        }
+    }
+    
     private static void llenarComboBoxesTrabajador(IFrmEditarTrabajador frm) {
         CbBoxFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
         CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
         CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.txt_turno);
+    }
+    
+    private static void llenarComboBoxesPuesto(IFrmEditarPuesto frm) {
+        CbBoxFuctions.Llenar("area", "Nombre_Area", frm.cb_AreaPuesto);
     }
 }

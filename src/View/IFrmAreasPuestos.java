@@ -18,47 +18,47 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
     private void initComponents() {
 
         PopMenu_Area = new javax.swing.JPopupMenu();
-        ItemAgregar = new javax.swing.JMenuItem();
-        ItemModificar = new javax.swing.JMenuItem();
-        ItemEliminar = new javax.swing.JMenuItem();
+        ItemAgregarA = new javax.swing.JMenuItem();
+        ItemModificarA = new javax.swing.JMenuItem();
+        ItemEliminarA = new javax.swing.JMenuItem();
         PopMenu_Puesto = new javax.swing.JPopupMenu();
-        ItemAgregar1 = new javax.swing.JMenuItem();
-        ItemModificar1 = new javax.swing.JMenuItem();
-        ItemEliminar1 = new javax.swing.JMenuItem();
+        ItemAgregarP = new javax.swing.JMenuItem();
+        ItemModificarP = new javax.swing.JMenuItem();
+        ItemEliminarP = new javax.swing.JMenuItem();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable_Areas = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btn_act1 = new javax.swing.JButton();
+        btn_agregarArea = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable_Puestos = new javax.swing.JTable();
-        jButton4 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btn_agregarPuesto = new javax.swing.JButton();
+        btn_act2 = new javax.swing.JButton();
 
-        ItemAgregar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
-        ItemAgregar.setText("Agregar");
-        PopMenu_Area.add(ItemAgregar);
+        ItemAgregarA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
+        ItemAgregarA.setText("Agregar");
+        PopMenu_Area.add(ItemAgregarA);
 
-        ItemModificar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
-        ItemModificar.setText("Modificar");
-        PopMenu_Area.add(ItemModificar);
+        ItemModificarA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
+        ItemModificarA.setText("Modificar");
+        PopMenu_Area.add(ItemModificarA);
 
-        ItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
-        ItemEliminar.setText("Eliminar");
-        PopMenu_Area.add(ItemEliminar);
+        ItemEliminarA.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
+        ItemEliminarA.setText("Eliminar");
+        PopMenu_Area.add(ItemEliminarA);
 
-        ItemAgregar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
-        ItemAgregar1.setText("Agregar");
-        PopMenu_Puesto.add(ItemAgregar1);
+        ItemAgregarP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
+        ItemAgregarP.setText("Agregar");
+        PopMenu_Puesto.add(ItemAgregarP);
 
-        ItemModificar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
-        ItemModificar1.setText("Modificar");
-        PopMenu_Puesto.add(ItemModificar1);
+        ItemModificarP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
+        ItemModificarP.setText("Modificar");
+        PopMenu_Puesto.add(ItemModificarP);
 
-        ItemEliminar1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
-        ItemEliminar1.setText("Eliminar");
-        PopMenu_Puesto.add(ItemEliminar1);
+        ItemEliminarP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
+        ItemEliminarP.setText("Eliminar");
+        PopMenu_Puesto.add(ItemEliminarP);
 
         setClosable(true);
         setIconifiable(true);
@@ -99,9 +99,9 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
         ));
         jScrollPane1.setViewportView(jTable_Areas);
 
-        jButton1.setText("Actualizar Tablas");
+        btn_act1.setText("Actualizar Tablas");
 
-        jButton3.setText("Agregar Área");
+        btn_agregarArea.setText("Agregar Área");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -110,22 +110,22 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 278, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jButton3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton1)))
+                        .addComponent(btn_agregarArea)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 31, Short.MAX_VALUE)
+                        .addComponent(btn_act1)))
                 .addContainerGap())
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 510, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton3))
-                .addContainerGap())
+                    .addComponent(btn_agregarArea)
+                    .addComponent(btn_act1))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Puestos del Área:"));
@@ -143,9 +143,9 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
         ));
         jScrollPane2.setViewportView(jTable_Puestos);
 
-        jButton4.setText("Agregar Puesto");
+        btn_agregarPuesto.setText("Agregar Puesto");
 
-        jButton2.setText("Actualizar Tablas");
+        btn_act2.setText("Actualizar Tablas");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -156,20 +156,21 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jButton4)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 122, Short.MAX_VALUE)
-                        .addComponent(jButton2)))
+                        .addComponent(btn_agregarPuesto)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 152, Short.MAX_VALUE)
+                        .addComponent(btn_act2)))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 510, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton4)
-                    .addComponent(jButton2))
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 498, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btn_act2)
+                    .addComponent(btn_agregarPuesto))
+                .addGap(0, 4, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -177,19 +178,19 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap())
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 565, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -201,18 +202,18 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    public javax.swing.JMenuItem ItemAgregar;
-    public javax.swing.JMenuItem ItemAgregar1;
-    public javax.swing.JMenuItem ItemEliminar;
-    public javax.swing.JMenuItem ItemEliminar1;
-    public javax.swing.JMenuItem ItemModificar;
-    public javax.swing.JMenuItem ItemModificar1;
+    public javax.swing.JMenuItem ItemAgregarA;
+    public javax.swing.JMenuItem ItemAgregarP;
+    public javax.swing.JMenuItem ItemEliminarA;
+    public javax.swing.JMenuItem ItemEliminarP;
+    public javax.swing.JMenuItem ItemModificarA;
+    public javax.swing.JMenuItem ItemModificarP;
     public javax.swing.JPopupMenu PopMenu_Area;
     public javax.swing.JPopupMenu PopMenu_Puesto;
-    public javax.swing.JButton jButton1;
-    public javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
+    public javax.swing.JButton btn_act1;
+    public javax.swing.JButton btn_act2;
+    public javax.swing.JButton btn_agregarArea;
+    public javax.swing.JButton btn_agregarPuesto;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
