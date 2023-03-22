@@ -127,7 +127,7 @@ public class Generator_PDF extends Conexion {
             Font font = new Font();
             font.setSize(9);
 
-            doc.add(new Paragraph("LISTA DE BAJAS DEL MES DE "+DateTools.obtenerNombreMes( fechaMoth.getMonthValue()).toUpperCase()));
+            doc.add(new Paragraph("LISTA DE BAJAS DEL MES DE " + DateTools.obtenerNombreMes(fechaMoth.getMonthValue()).toUpperCase()));
             doc.add(new Paragraph("\n"));
 
             PreparedStatement ps = con.prepareStatement("SELECT * FROM view_bajas "
@@ -136,9 +136,9 @@ public class Generator_PDF extends Conexion {
 
             PdfPTable TeBajas = Desing_PDF.encabezadoBajas(font);
             doc.add(TeBajas);
-            
+
             while (rs.next()) {
-                PdfPTable tablaBajas = Desing_PDF.tablaBajas(font, rs);   
+                PdfPTable tablaBajas = Desing_PDF.tablaBajas(font, rs);
                 doc.add(tablaBajas);
             }
             doc.close();
@@ -199,6 +199,7 @@ public class Generator_PDF extends Conexion {
                     doc.newPage();
                 } else {
                     doc.add(new Paragraph("\n"));
+                    doc.add(new Phrase("Resúmen de todas las Áreas:"));
                     PdfPTable tablaSt = Desing_PDF.encabezadoSupervisorTotal();
                     doc.add(tablaSt);
                     PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_total");
@@ -394,16 +395,20 @@ public class Generator_PDF extends Conexion {
                 psV.setInt(1, idTurno);
                 psV.executeUpdate();
 
-                PreparedStatement ps1 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_puesto_turno WHERE Area = ?");
-                ps1.setString(1, mod.getNombre_Area());
+                int idArea = Integer.parseInt(CbBoxFuctions.Capturar("area", "idArea", "Nombre_Area", mod.getNombre_Area()));
+                PreparedStatement psA = con.prepareStatement("SET @id_area:=?");
+                psA.setInt(1, idArea);
+                psA.executeUpdate();
+
+                PreparedStatement ps1 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_puesto_turno");
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
                     PdfPTable tablaPuestoTurno = Desing_PDF.tablaPuestoTurno(font, rs1);
                     PdfPTable tablaE = Desing_PDF.encabezadoTrabajadorTurno();
                     String turno = mod.getNombre_Turno();
-                    PdfPTable tablaA = Desing_PDF.tablaTrabajadorTurno(turno);
-                    ResultSet rsA = Desing_PDF.datosTrabajador(turno, rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaA = Desing_PDF.tablaTrabajadorTurno();
+                    ResultSet rsA = Desing_PDF.datosTrabajador(turno, rs1.getString("Puesto"), con).executeQuery();
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
@@ -414,20 +419,6 @@ public class Generator_PDF extends Conexion {
                         doc.add(tablaA);
                     }
                     PageNumber(writer, doc);
-
-                }
-                doc.add(new Paragraph("\n"));
-
-                PreparedStatement psA = con.prepareStatement("SET @nombre_area:=?");
-                psA.setString(1, mod.getNombre_Area());
-                psA.executeUpdate();
-
-                PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_puesto_turno_total");
-                ResultSet rs2 = ps2.executeQuery();
-
-                if (rs2.next()) {
-                    PdfPTable tablaPuestoTurnoTotal = Desing_PDF.tablaPuestoTurnoTotal(font, rs2);
-                    doc.add(tablaPuestoTurnoTotal);
                 }
                 doc.newPage();
             }
@@ -592,68 +583,68 @@ public class Generator_PDF extends Conexion {
             doc.open();
 
             Font font = new Font();
-            font.setSize(9);
+            font.setSize(10);
             Font font1 = new Font();
             font1.setSize(8);
 
+            doc.add(new Paragraph("LBU Operativo Supervisor: " + mod.getNombre_Supervisor()));
+            doc.add(new Paragraph("Fecha: " + FechaS));
+            doc.add(new Paragraph("\n"));
+            
             PreparedStatement ps = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_supervisor where Nombre_Supervisor = ?");
             ps.setString(1, mod.getNombre_Supervisor());
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                doc.add(new Paragraph("LBU Operativo Supervisor: " + rs.getString("Nombre_Supervisor") + " Área: " + rs.getString("Nombre_Area") + " Turno: " + rs.getString("Nombre_Turno")));
-                doc.add(new Paragraph("Fecha: " + FechaS));
-                doc.add(new Paragraph("\n"));
+                doc.add(new Phrase("Área: "+rs.getString("Nombre_Area")+"Turno: " + rs.getString("Nombre_Turno"), font));
 
-                int idTurno = rs.getInt("idTurno");
                 PreparedStatement psV = con.prepareStatement("SET @id_turno:=?");
-                psV.setInt(1, idTurno);
+                psV.setInt(1, rs.getInt("idTurno"));
                 psV.executeUpdate();
 
-                PreparedStatement ps1 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_puesto_turno WHERE Area = ?");
-                ps1.setString(1, rs.getString("Nombre_Area"));
+                PreparedStatement psA = con.prepareStatement("SET @id_area:=?");
+                psA.setInt(1, rs.getInt("idArea"));
+                psA.executeUpdate();
+
+                PreparedStatement ps1 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_puesto_turno");
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuestoTurno = Desing_PDF.tablaPuestoTurno(font, rs1);
+                    PdfPTable tablaPuestoTurno = Desing_PDF.tablaPuestoTurnoS(font, rs1);
                     PdfPTable tablaE = Desing_PDF.encabezadoTrabajadorTurno();
                     String turno = rs.getString("Nombre_Turno");
-                    PdfPTable tablaA = Desing_PDF.tablaTrabajadorTurno(turno);
-                    ResultSet rsA = Desing_PDF.datosTrabajador(turno, rs1.getString("Nombre_Puesto"), con).executeQuery();
+                    PdfPTable tablaA = Desing_PDF.tablaTrabajadorTurno();
+                    ResultSet rsA = Desing_PDF.datosTrabajador(turno, rs1.getString("Puesto"), con).executeQuery();
                     while (rsA.next()) {
-                        tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
-                        tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
+                        tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font));
+                        tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font));
                     }
-                    doc.add(tablaPuestoTurno);
+
                     if (rs1.getInt("Plantilla") > 0) {
+                        doc.add(tablaPuestoTurno);
                         doc.add(tablaE);
                         doc.add(tablaA);
                     }
                     PageNumber(writer, doc);
-
                 }
-                doc.add(new Paragraph("\n"));
+            }
+            doc.add(new Phrase("Resúmen de todas los Puestos del Supervisor:"));
 
-                PreparedStatement psA = con.prepareStatement("SET @nombre_area:=?");
-                psA.setString(1, rs.getString("Nombre_Area"));
-                psA.executeUpdate();
+            PdfPTable tablaSt = Desing_PDF.encabezadoSupervisorTotal();
+            doc.add(tablaSt);
 
-                PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_puesto_turno_total");
-                ResultSet rs2 = ps2.executeQuery();
-
-                if (rs2.next()) {
-                    PdfPTable tablaPuestoTurnoTotal = Desing_PDF.tablaPuestoTurnoTotal(font, rs2);
-                    doc.add(tablaPuestoTurnoTotal);
-                }
-                doc.newPage();
+            PreparedStatement ps2 = con.prepareStatement(
+                    "SELECT * FROM sistema_capacitacion.view_lbu_resumen WHERE Supervisor = ?");
+            ps2.setString(1, mod.getNombre_Supervisor());
+            ResultSet rs2 = ps2.executeQuery();
+            if (rs2.next()) {
+                PdfPTable tablaEt = Desing_PDF.tablaSupervisores(font, rs2);
+                doc.add(tablaEt);
             }
             doc.close();
             JOptionPane.showMessageDialog(null, "Archivo Creado");
             return true;
-        } catch (DocumentException | FileNotFoundException ex) {
-            System.err.println(ex);
-            return false;
-        } catch (SQLException ex) {
+        } catch (DocumentException | FileNotFoundException | SQLException ex) {
             Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
@@ -691,14 +682,13 @@ public class Generator_PDF extends Conexion {
                 PdfPTable tableS = Desing_PDF.tablaSupervisoresResumen(font, rs);
                 doc.add(tableS);
             }
-            doc.add(new Paragraph("\n"));
-            doc.add(new Paragraph("Resúmen de todas las Áreas:"));
+            doc.add(new Phrase("Resúmen de todas las Áreas:"));
+
             PdfPTable tablaSt = Desing_PDF.encabezadoSupervisorTotal();
             doc.add(tablaSt);
 
             PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_total");
             ResultSet rs2 = ps2.executeQuery();
-
             if (rs2.next()) {
                 PdfPTable tablaEt = Desing_PDF.tablaSupervisoresTotal(font, rs2);
                 doc.add(tablaEt);

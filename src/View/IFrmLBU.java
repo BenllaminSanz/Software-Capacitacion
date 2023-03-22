@@ -366,8 +366,10 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
 
         itemReporte.add(itemLBU);
 
-        jMenu1.setText("Resúmen Trabajador");
+        jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCottonx16.png"))); // NOI18N
+        jMenu1.setText("Resúmen LBU");
 
+        itemRptSup_PDF.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPDF.png"))); // NOI18N
         itemRptSup_PDF.setText("Via PDF");
         jMenu1.add(itemRptSup_PDF);
 

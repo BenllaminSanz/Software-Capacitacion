@@ -1,6 +1,5 @@
 package Tables;
 
-import Funtions.CbBoxFuctions;
 import Model.LBU;
 import Subviews.SubMenuItem;
 import View.IFrmAreasPuestos;
@@ -239,10 +238,10 @@ public class DesingTabla {
 
         //Difino diseño de la columnas 
         TableColumnModel colum = frm.jTable1.getColumnModel();
-        colum.getColumn(0).setPreferredWidth(60);
-        colum.getColumn(1).setPreferredWidth(300);
-        colum.getColumn(2).setPreferredWidth(100);
-        colum.getColumn(3).setPreferredWidth(200);
+        colum.getColumn(0).setPreferredWidth(200);
+        colum.getColumn(1).setPreferredWidth(60);
+        colum.getColumn(2).setPreferredWidth(300);
+        colum.getColumn(3).setPreferredWidth(60);
 
         ToolTipManager.sharedInstance().registerComponent(frm.jTable1);
 

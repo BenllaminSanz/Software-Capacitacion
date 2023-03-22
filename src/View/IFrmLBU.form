@@ -38,11 +38,17 @@
             </Menu>
             <Menu class="javax.swing.JMenu" name="jMenu1">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Res&#xfa;men Trabajador"/>
+                <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                  <Image iconType="3" name="/Images/IconCottonx16.png"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Res&#xfa;men LBU"/>
               </Properties>
               <SubComponents>
                 <MenuItem class="javax.swing.JMenuItem" name="itemRptSup_PDF">
                   <Properties>
+                    <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
+                      <Image iconType="3" name="/Images/IconPDF.png"/>
+                    </Property>
                     <Property name="text" type="java.lang.String" value="Via PDF"/>
                   </Properties>
                   <AuxValues>

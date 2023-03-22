@@ -59,13 +59,14 @@ public class Desing_PDF {
 
     public static PdfPTable encabezadoSupervisorTotal() {
         PdfPTable encabezadoSupervisor = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
-        encabezadoSupervisor.setWidthPercentage(100);
+        encabezadoSupervisor.setWidthPercentage(67);
+        encabezadoSupervisor.setHorizontalAlignment(Element.ALIGN_RIGHT);
         BaseColor color = new BaseColor(175, 196, 174);
         Font font1 = new Font();
         font1.setStyle(Font.BOLD);
         font1.setSize(10);
 
-        encabezadoSupervisor.addCell(createHeaderCell("Propuesto", font1, color, 1));
+        encabezadoSupervisor.addCell(createHeaderCell("Puestos Totales", font1, color, 1));
         encabezadoSupervisor.addCell(createHeaderCell("Diferencia", font1, color, 1));
         encabezadoSupervisor.addCell(createHeaderCell("Plantilla", font1, color, 1));
         encabezadoSupervisor.addCell(createHeaderCell("A", font1, color, 1));
@@ -76,9 +77,9 @@ public class Desing_PDF {
 
         return encabezadoSupervisor;
     }
-    
+
     public static PdfPTable encabezadoBajas(Font font) throws SQLException {
-        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.3F, 1.7F, 0.5F, 0.3F, 0.5F, 0.5F,1F});
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.3F, 1.7F, 0.5F, 0.3F, 0.5F, 0.5F, 1F});
         tablaPuesto.setWidthPercentage(100);
         BaseColor color = new BaseColor(175, 196, 174);
         Font font1 = new Font();
@@ -102,7 +103,7 @@ public class Desing_PDF {
         return tabla;
     }
 
-    public static PdfPTable tablaTrabajadorTurno(String turno) {
+    public static PdfPTable tablaTrabajadorTurno() {
         PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1F});
         tabla.setWidthPercentage(100);
         return tabla;
@@ -179,7 +180,7 @@ public class Desing_PDF {
         font1.setSize(10);
 
         // Agregar celda de encabezado
-        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto"), font1, color, 2);
+        PdfPCell headerCell = createHeaderCell(rs1.getString("Puesto"), font1, color, 2);
         tablaPuesto.addCell(headerCell);
         tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
         tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
@@ -193,7 +194,21 @@ public class Desing_PDF {
 
         return tablaPuesto;
     }
+    
+     public static PdfPTable tablaPuestoTurnoS(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{1F});
+        tablaPuesto.setWidthPercentage(100);
+        BaseColor color = new BaseColor(175, 196, 174);
+        Font font1 = new Font();
+        font1.setStyle(Font.BOLD);
+        font1.setSize(10);
 
+        // Agregar celda de encabezado
+        PdfPCell headerCell = createHeaderCell(rs1.getString("Puesto"), font1, color, 2);
+        tablaPuesto.addCell(headerCell);
+        return tablaPuesto;
+    }
+     
     public static PdfPTable tablaPuestoTurnoTotal(Font font, ResultSet rs1) throws SQLException {
         PdfPTable tablaPuesto = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F});
         tablaPuesto.setWidthPercentage(100);
@@ -219,26 +234,99 @@ public class Desing_PDF {
         PdfPTable tablaPuesto = new PdfPTable(new float[]{2F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
         tablaPuesto.setWidthPercentage(100);
         // Agregar celdas de datos
-        String[] columnas = {"Supervisor", "Propuesto", "Diferencia", "Plantilla", "A", "B", "C", "D", "LV"};
+        tablaPuesto.addCell((new Phrase(rs1.getString("Supervisor"), font)));
+        tablaPuesto.addCell((createRowsCell(rs1.getString("Propuesto"), font)));
+        if (rs1.getInt("Diferencia") > 0) {
+            Font vd = new Font();
+            vd.setSize(9);
+            vd.setStyle(Font.BOLD);
+            vd.setColor(0, 153, 0);
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Diferencia"), vd));
+        } else if (rs1.getInt("Diferencia") < 0) {
+            Font rj = new Font();
+            rj.setSize(9);
+            rj.setStyle(Font.BOLD);
+            rj.setColor(BaseColor.RED);
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Diferencia"), rj));
+        } else {
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Diferencia"), font));
+        }
+        tablaPuesto.addCell((createRowsCell(rs1.getString("Plantilla"), font)));
+
+        String[] columnas = {"A", "B", "C", "D", "LV"};
         for (String columna : columnas) {
-            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+            if (rs1.getInt(columna) > 0) {
+                Font ng = new Font();
+                ng.setSize(9);
+                ng.setStyle(Font.BOLD);
+                tablaPuesto.addCell(createRowsCell(rs1.getString(columna), ng));
+            } else {
+                tablaPuesto.addCell((createRowsCell(rs1.getString(columna), font)));
+            }
         }
         return tablaPuesto;
     }
 
     public static PdfPTable tablaSupervisoresTotal(Font font, ResultSet rs1) throws SQLException {
         PdfPTable tablaPuesto = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
-        tablaPuesto.setWidthPercentage(100);
+        tablaPuesto.setWidthPercentage(67);
+        tablaPuesto.setHorizontalAlignment(Element.ALIGN_RIGHT);
         // Agregar celdas de datos
-        String[] columnas = {"Total_P", "Total_D", "Total_Pl", "A", "B", "C", "D", "LV"};
+        tablaPuesto.addCell(createRowsCell(rs1.getString("Total_P"), font));
+        if (rs1.getInt("Total_D") > 0) {
+            Font vd = new Font();
+            vd.setSize(9);
+            vd.setStyle(Font.BOLD);
+            vd.setColor(0, 153, 0);
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Total_D"), vd));
+        } else if (rs1.getInt("Total_D") < 0) {
+            Font rj = new Font();
+            rj.setSize(9);
+            rj.setStyle(Font.BOLD);
+            rj.setColor(BaseColor.RED);
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Total_D"), rj));
+        } else {
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Total_D"), font));
+        }
+        tablaPuesto.addCell(createRowsCell(rs1.getString("Total_Pl"), font));
+        String[] columnas = {"A", "B", "C", "D", "LV"};
         for (String columna : columnas) {
-            tablaPuesto.addCell(new Phrase(rs1.getString(columna), font));
+            tablaPuesto.addCell(createRowsCell(rs1.getString(columna), font));
+        }
+        return tablaPuesto;
+    }
+    
+    public static PdfPTable tablaSupervisores(Font font, ResultSet rs1) throws SQLException {
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F, 0.5F});
+        tablaPuesto.setWidthPercentage(67);
+        tablaPuesto.setHorizontalAlignment(Element.ALIGN_RIGHT);
+        // Agregar celdas de datos
+        tablaPuesto.addCell(createRowsCell(rs1.getString("Propuesto"), font));
+        if (rs1.getInt("Diferencia") > 0) {
+            Font vd = new Font();
+            vd.setSize(9);
+            vd.setStyle(Font.BOLD);
+            vd.setColor(0, 153, 0);
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Diferencia"), vd));
+        } else if (rs1.getInt("Diferencia") < 0) {
+            Font rj = new Font();
+            rj.setSize(9);
+            rj.setStyle(Font.BOLD);
+            rj.setColor(BaseColor.RED);
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Diferencia"), rj));
+        } else {
+            tablaPuesto.addCell(createRowsCell(rs1.getString("Diferencia"), font));
+        }
+        tablaPuesto.addCell(createRowsCell(rs1.getString("Plantilla"), font));
+        String[] columnas = {"A", "B", "C", "D", "LV"};
+        for (String columna : columnas) {
+            tablaPuesto.addCell(createRowsCell(rs1.getString(columna), font));
         }
         return tablaPuesto;
     }
 
     public static PdfPTable tablaBajas(Font font, ResultSet rs1) throws SQLException {
-        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.3F, 1.7F, 0.5F, 0.3F, 0.5F, 0.5F,1F});
+        PdfPTable tablaPuesto = new PdfPTable(new float[]{0.3F, 1.7F, 0.5F, 0.3F, 0.5F, 0.5F, 1F});
         tablaPuesto.setWidthPercentage(100);
 
         // Agregar celdas de datos
@@ -255,6 +343,13 @@ public class Desing_PDF {
         cell.setBackgroundColor(color);
         cell.setHorizontalAlignment(Element.ALIGN_CENTER);
         cell.setRowspan(rowspan);
+        cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
+        return cell;
+    }
+
+    private static PdfPCell createRowsCell(String text, Font font) {
+        PdfPCell cell = new PdfPCell(new Phrase(text, font));
+        cell.setHorizontalAlignment(Element.ALIGN_CENTER);
         cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
         return cell;
     }
