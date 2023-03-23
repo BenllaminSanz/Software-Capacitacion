@@ -6,9 +6,9 @@ respecto a la estructura marcada en la base de datos*/
 package Controller;
 
 import ContextController.ContextoEditarPuesto;
-import Funtions.CbBoxFuctions;
-import Funtions.TextBtn;
-import Model.ConsultasPuesto;
+import Funtions.QueryFuctions;
+import Funtions.ButtonFunctions;
+import Querys.ConsultasPuesto;
 import Model.Puesto;
 import Subviews.IFrmEditarPuesto;
 import java.awt.HeadlessException;
@@ -45,7 +45,7 @@ public class CtrlEditarPuesto implements ActionListener {
         frm.setTitle("Áreas");
         frm.setSize(360, 500);
         //Metodo para asignar texto al boton
-        TextBtn.TxtBtnPuesto(texto, folio, frm, mod, modC);
+        ButtonFunctions.TxtBtnPuesto(texto, folio, frm, mod, modC);
     }
 
     //Acciones de los botones 
@@ -61,7 +61,7 @@ public class CtrlEditarPuesto implements ActionListener {
                 mod.setPropuesto_Trabajadores(Integer.parseInt(frm.txt_totaltbr.getText()));
                 mod.setPropuesto_Turno(Integer.parseInt(frm.txt_totalturno_tbr.getText()));
                 String area = frm.cb_AreaPuesto.getSelectedItem().toString();
-                mod.setArea_idArea(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setArea_idArea(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
 
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia
@@ -86,7 +86,7 @@ public class CtrlEditarPuesto implements ActionListener {
                 mod.setPropuesto_Trabajadores(Integer.parseInt(frm.txt_totaltbr.getText()));
                 mod.setPropuesto_Turno(Integer.parseInt(frm.txt_totalturno_tbr.getText()));
                 String area = frm.cb_AreaPuesto.getSelectedItem().toString();
-                mod.setArea_idArea(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setArea_idArea(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
 
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia

@@ -1,7 +1,7 @@
 package ContextController;
 
 import Model.Area;
-import Model.ConsultasArea;
+import Querys.ConsultasArea;
 import Subviews.IFrmEditarArea;
 
 public class ContextoEditarArea {

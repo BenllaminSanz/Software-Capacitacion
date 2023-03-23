@@ -4,7 +4,7 @@ package Tables;
 import Funtions.DateTools;
 import Model.Area;
 import Model.Bajas;
-import Model.Conexion;
+import Querys.Conexion;
 import Model.LBU;
 import Model.Puesto;
 import Model.Supervisor;

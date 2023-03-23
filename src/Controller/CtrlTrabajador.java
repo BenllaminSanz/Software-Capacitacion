@@ -9,13 +9,13 @@ package Controller;
 import ContextController.ContextoEditarBaja;
 import ContextController.ContextoEditarTrabajador;
 import ContextController.ContextoTrabajador;
-import Funtions.CbBoxFuctions;
+import Funtions.QueryFuctions;
 import Funtions.ViewTools;
 import Funtions.TextPrompt;
 import Model.Bajas;
-import Model.ConsultasBaja;
-import Model.ConsultasSupervisor;
-import Model.ConsultasTrabajador;
+import Querys.ConsultasBaja;
+import Querys.ConsultasSupervisor;
+import Querys.ConsultasTrabajador;
 import Model.Supervisor;
 import Model.Trabajador;
 import Model.Turno;
@@ -528,7 +528,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
 
     public void DesingSupervisor() throws ParseException {
         DesingTabla.disignSupervisorEdit(frame_Trabajador);
-        CbBoxFuctions.Llenar("area", "Nombre_Area", frame_Trabajador.cb_Area);
+        QueryFuctions.Llenar("area", "Nombre_Area", frame_Trabajador.cb_Area);
     }
 
     public void DesingAtajos() throws ParseException {

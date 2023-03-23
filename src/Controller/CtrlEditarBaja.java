@@ -6,10 +6,10 @@ respecto a la estructura marcada en la base de datos*/
 package Controller;
 
 import ContextController.ContextoEditarBaja;
-import Funtions.CbBoxFuctions;
+import Funtions.QueryFuctions;
 import Funtions.DateTools;
 import Model.Bajas;
-import Model.ConsultasBaja;
+import Querys.ConsultasBaja;
 import Subviews.IFrmEditarBaja;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -65,15 +65,15 @@ public class CtrlEditarBaja implements ActionListener {
                 mod.setFecha_Antiguedad(fecha);
 
                 String area = frm.txt_area.getSelectedItem().toString();
-                mod.setÁrea_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
 
                 String turno = frm.txt_turno.getSelectedItem().toString();
-                mod.setTurno_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "turno", "idturno", "nombre_turno", turno)));
 
                 String puesto = frm.txt_puesto.getSelectedItem().toString();
-                mod.setPuesto_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
                 mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
@@ -122,16 +122,16 @@ public class CtrlEditarBaja implements ActionListener {
                 frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
                 frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
 
-                CbBoxFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
+                QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
                 frm.txt_area.setSelectedIndex(mod.getÁrea_Trabajador() - 1);
 
-                CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
-                String idx1 = CbBoxFuctions.CapturarAnidado(
+                QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
+                String idx1 = QueryFuctions.CapturarAnidado(
                         "puesto", "area", "area_idArea", "idArea", "Nombre_Puesto", 
                         "idPuesto", String.valueOf(mod.getPuesto_Trabajador()));
                 frm.txt_puesto.setSelectedItem(idx1);
 
-                CbBoxFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
+                QueryFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
                 frm.txt_turno.setSelectedIndex(mod.getTurno_Trabajador() - 1);
 
                 frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));

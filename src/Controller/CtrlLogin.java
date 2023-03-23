@@ -9,7 +9,7 @@ package Controller;
 
 import Funtions.TextPrompt;
 import General.InicioAdministrador;
-import Model.ConsultasLogin;
+import Querys.ConsultasLogin;
 import Model.Usuario;
 import View.FrmLogin;
 import java.awt.Image;

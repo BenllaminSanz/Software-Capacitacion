@@ -1,8 +1,8 @@
 package Documents;
 
-import Funtions.CbBoxFuctions;
+import Funtions.QueryFuctions;
 import Funtions.DateTools;
-import Model.Conexion;
+import Querys.Conexion;
 import Model.LBU;
 import Model.Trabajador;
 import com.itextpdf.text.Document;
@@ -390,12 +390,12 @@ public class Generator_PDF extends Conexion {
                 doc.add(new Paragraph("Fecha: " + FechaS));
                 doc.add(new Paragraph("\n"));
 
-                int idTurno = Integer.parseInt(CbBoxFuctions.Capturar("turno", "idTurno", "Nombre_Turno", mod.getNombre_Turno()));
+                int idTurno = Integer.parseInt(QueryFuctions.Capturar("turno", "idTurno", "Nombre_Turno", mod.getNombre_Turno()));
                 PreparedStatement psV = con.prepareStatement("SET @id_turno:=?");
                 psV.setInt(1, idTurno);
                 psV.executeUpdate();
 
-                int idArea = Integer.parseInt(CbBoxFuctions.Capturar("area", "idArea", "Nombre_Area", mod.getNombre_Area()));
+                int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "Nombre_Area", mod.getNombre_Area()));
                 PreparedStatement psA = con.prepareStatement("SET @id_area:=?");
                 psA.setInt(1, idArea);
                 psA.executeUpdate();

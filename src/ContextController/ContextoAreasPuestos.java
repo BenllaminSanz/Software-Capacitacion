@@ -1,8 +1,8 @@
 package ContextController;
 
 import Model.Area;
-import Model.ConsultasArea;
-import Model.ConsultasPuesto;
+import Querys.ConsultasArea;
+import Querys.ConsultasPuesto;
 import Model.Puesto;
 import View.FrmAdministrador;
 import View.IFrmAreasPuestos;

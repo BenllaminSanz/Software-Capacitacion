@@ -6,9 +6,9 @@ respecto a la estructura marcada en la base de datos*/
 package Controller;
 
 import ContextController.ContextoEditarTrabajador;
-import Funtions.TextBtn;
-import Funtions.CbBoxFuctions;
-import Model.ConsultasTrabajador;
+import Funtions.ButtonFunctions;
+import Funtions.QueryFuctions;
+import Querys.ConsultasTrabajador;
 import Model.Trabajador;
 import Subviews.IFrmEditarTrabajador;
 import java.awt.event.ActionEvent;
@@ -44,7 +44,7 @@ public class CtrlEditarTrabajador implements ActionListener {
         frm.setTitle("Trabajador");
         frm.setSize(720, 600);
         //Metodo para asignar texto al boton
-        TextBtn.TxtBtnTrabajador(texto, folio, frm, mod, modC);
+        ButtonFunctions.TxtBtnTrabajador(texto, folio, frm, mod, modC);
     }
 
     //Acciones de los botones 
@@ -64,15 +64,15 @@ public class CtrlEditarTrabajador implements ActionListener {
                 mod.setFecha_Antiguedad(fecha);
 
                 String area = frm.txt_area.getSelectedItem().toString();
-                mod.setÁrea_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
 
                 String turno = frm.txt_turno.getSelectedItem().toString();
-                mod.setTurno_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "turno", "idturno", "nombre_turno", turno)));
 
                 String puesto = frm.txt_puesto.getSelectedItem().toString();
-                mod.setPuesto_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
                 mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
@@ -121,15 +121,15 @@ public class CtrlEditarTrabajador implements ActionListener {
                 mod.setFecha_Antiguedad(fecha);
 
                 String area = frm.txt_area.getSelectedItem().toString();
-                mod.setÁrea_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
 
                 String turno = frm.txt_turno.getSelectedItem().toString();
-                mod.setTurno_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "turno", "idturno", "nombre_turno", turno)));
 
                 String puesto = frm.txt_puesto.getSelectedItem().toString();
-                mod.setPuesto_Trabajador(Integer.parseInt(CbBoxFuctions.Capturar(
+                mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
                         "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
                 mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));

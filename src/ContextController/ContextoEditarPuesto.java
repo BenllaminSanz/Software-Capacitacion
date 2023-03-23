@@ -1,6 +1,6 @@
 package ContextController;
 
-import Model.ConsultasPuesto;
+import Querys.ConsultasPuesto;
 import Model.Puesto;
 import Subviews.IFrmEditarPuesto;
 

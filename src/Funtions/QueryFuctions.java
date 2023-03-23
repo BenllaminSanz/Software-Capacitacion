@@ -1,14 +1,14 @@
 //Clase con el metodo para llenar Combo Box segun los datos en BD
 package Funtions;
 
-import Model.Conexion;
+import Querys.Conexion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JComboBox;
 
-public class CbBoxFuctions {
+public class QueryFuctions {
 
     //Metodo para llenar los ComboBox segun una consulta en la bd
     public static void Llenar(String tabla, String valor, JComboBox<String> combo) {

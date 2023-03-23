@@ -1,9 +1,9 @@
 package ContextController;
 
 import Model.Bajas;
-import Model.ConsultasBaja;
-import Model.ConsultasSupervisor;
-import Model.ConsultasTrabajador;
+import Querys.ConsultasBaja;
+import Querys.ConsultasSupervisor;
+import Querys.ConsultasTrabajador;
 import Model.Supervisor;
 import Model.Trabajador;
 import View.FrmAdministrador;

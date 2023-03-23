@@ -1,5 +1,5 @@
 //Clase Conexion con la base de Datos en MySQL
-package Model;
+package Querys;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

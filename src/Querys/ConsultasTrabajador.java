@@ -1,7 +1,8 @@
 //Consultas SQL para la clase Trabajador
-package Model;
+package Querys;
 
 import Funtions.DateTools;
+import Model.Trabajador;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;

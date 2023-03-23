@@ -11,7 +11,7 @@ import ContextController.ContextoLBU;
 import ContextController.ContextoTrabajador;
 import Funtions.DateTools;
 import Funtions.ViewTools;
-import Model.Conexion;
+import Querys.Conexion;
 import View.FrmAdministrador;
 import View.IFrmLBU;
 import View.IFrmTrabajador;

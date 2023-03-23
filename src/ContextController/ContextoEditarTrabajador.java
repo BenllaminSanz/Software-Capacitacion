@@ -1,6 +1,6 @@
 package ContextController;
 
-import Model.ConsultasTrabajador;
+import Querys.ConsultasTrabajador;
 import Model.Trabajador;
 import Subviews.IFrmEditarTrabajador;
 

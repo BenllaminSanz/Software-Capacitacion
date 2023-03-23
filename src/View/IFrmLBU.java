@@ -1,6 +1,6 @@
 package View;
 
-import Funtions.CbBoxFuctions;
+import Funtions.QueryFuctions;
 import java.awt.event.ItemEvent;
 import java.sql.SQLException;
 import java.util.logging.Level;
@@ -406,10 +406,10 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         if (evt.getStateChange() == ItemEvent.SELECTED) {
             if (cb_area.getSelectedIndex() > 0) {
                 try {
-                    String idx = CbBoxFuctions.Capturar("area", "idArea",
+                    String idx = QueryFuctions.Capturar("area", "idArea",
                             "Nombre_Area", cb_area.getSelectedItem().toString());
                     
-                    CbBoxFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
+                    QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
                             idx, "Nombre_Puesto", cb_puesto);
                 } catch (SQLException ex) {
                     Logger.getLogger(IFrmLBU.class.getName()).log(Level.SEVERE, null, ex);

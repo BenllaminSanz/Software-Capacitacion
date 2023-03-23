@@ -1,6 +1,6 @@
 package Subviews;
 
-import Funtions.CbBoxFuctions;
+import Funtions.QueryFuctions;
 import java.awt.Toolkit;
 import java.awt.event.ItemEvent;
 import java.sql.SQLException;
@@ -293,10 +293,10 @@ public class IFrmEditarTrabajador extends javax.swing.JInternalFrame {
         if (evt.getStateChange() == ItemEvent.SELECTED) {
             if (txt_area.getSelectedIndex()>=0) {
                 try {
-                    String idx = CbBoxFuctions.Capturar("area", "idArea",
+                    String idx = QueryFuctions.Capturar("area", "idArea",
                             "Nombre_Area", txt_area.getSelectedItem().toString());
                     
-                    CbBoxFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
+                    QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
                             idx, "Nombre_Puesto", txt_puesto);
                 } catch (SQLException ex) {
                     Logger.getLogger(IFrmEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);

@@ -3,7 +3,7 @@
 package General;
 
 import Controller.CtrlLogin;
-import Model.ConsultasLogin;
+import Querys.ConsultasLogin;
 import Model.Usuario;
 import View.FrmLogin;
 

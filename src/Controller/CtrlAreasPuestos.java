@@ -3,11 +3,11 @@ package Controller;
 import ContextController.ContextoAreasPuestos;
 import ContextController.ContextoEditarArea;
 import ContextController.ContextoEditarPuesto;
-import Funtions.CbBoxFuctions;
+import Funtions.QueryFuctions;
 import Funtions.ViewTools;
 import Model.Area;
-import Model.ConsultasArea;
-import Model.ConsultasPuesto;
+import Querys.ConsultasArea;
+import Querys.ConsultasPuesto;
 import Model.Puesto;
 import Tables.DesingTabla;
 import View.FrmAdministrador;
@@ -84,7 +84,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             try {
                 String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
                         frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
-                int folio = Integer.parseInt(CbBoxFuctions.Capturar("Area", "idArea", "Nombre_Area", Area));
+                int folio = Integer.parseInt(QueryFuctions.Capturar("Area", "idArea", "Nombre_Area", Area));
                 String txtBoton = "Actualizar";
                 ContextoEditarArea contexto = new ContextoEditarArea(txtBoton, folio);
                 CtrlEditarArea ctrl = new CtrlEditarArea(contexto);
@@ -101,8 +101,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             try {
                 String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
                         frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
-                modelo_Area.setIdArea(Integer.parseInt(
-                        CbBoxFuctions.Capturar("area", "idArea", "Nombre_Area", Area)));
+                modelo_Area.setIdArea(Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "Nombre_Area", Area)));
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia
                 int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Área?");
                 if (option == JOptionPane.OK_OPTION) {
@@ -138,7 +137,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             try {
                 String Puesto = frame_AreaPuestos.jTable_Puestos.getValueAt(
                         frame_AreaPuestos.jTable_Puestos.getSelectedRow(), 0).toString();
-                int folio = Integer.parseInt(CbBoxFuctions.Capturar("Puesto", "idPuesto", "Nombre_Puesto", Puesto));
+                int folio = Integer.parseInt(QueryFuctions.Capturar("Puesto", "idPuesto", "Nombre_Puesto", Puesto));
                 String txtBoton = "Actualizar";
                 ContextoEditarPuesto contexto = new ContextoEditarPuesto(txtBoton, folio);
                 CtrlEditarPuesto ctrl = new CtrlEditarPuesto(contexto);
@@ -155,8 +154,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             try {
                 String Puesto = frame_AreaPuestos.jTable_Puestos.getValueAt(
                         frame_AreaPuestos.jTable_Puestos.getSelectedRow(), 0).toString();
-                modelo_Puesto.setIdPuesto(Integer.parseInt(
-                        CbBoxFuctions.Capturar("puesto", "idPuesto", "Nombre_Puesto", Puesto)));
+                modelo_Puesto.setIdPuesto(Integer.parseInt(QueryFuctions.Capturar("puesto", "idPuesto", "Nombre_Puesto", Puesto)));
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia
                 int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Área?");
                 if (option == JOptionPane.OK_OPTION) {
@@ -195,7 +193,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                     frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
 
             try {
-                int idArea = Integer.parseInt(CbBoxFuctions.Capturar("area", "idArea", "nombre_Area", Area));
+                int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area));
                 DesingTabla.disignPuestosArea(frame_AreaPuestos, idArea);
 
             } catch (SQLException | ParseException ex) {

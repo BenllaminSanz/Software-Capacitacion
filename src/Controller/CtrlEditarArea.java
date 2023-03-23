@@ -6,9 +6,9 @@ respecto a la estructura marcada en la base de datos*/
 package Controller;
 
 import ContextController.ContextoEditarArea;
-import Funtions.TextBtn;
+import Funtions.ButtonFunctions;
 import Model.Area;
-import Model.ConsultasArea;
+import Querys.ConsultasArea;
 import Subviews.IFrmEditarArea;
 import java.awt.HeadlessException;
 import java.awt.event.ActionEvent;
@@ -42,7 +42,7 @@ public class CtrlEditarArea implements ActionListener {
         frm.setTitle("Áreas");
         frm.setSize(360, 250);
         //Metodo para asignar texto al boton
-        TextBtn.TxtBtnArea(texto, folio, frm, mod, modC);
+        ButtonFunctions.TxtBtnArea(texto, folio, frm, mod, modC);
     }
 
     //Acciones de los botones 

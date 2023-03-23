@@ -3,8 +3,8 @@ package Controller;
 import ContextController.ContextoLBU;
 import Documents.Generator_PDF;
 import Funtions.CargarDatosTask;
-import Funtions.CbBoxFuctions;
-import Model.Conexion;
+import Funtions.QueryFuctions;
+import Querys.Conexion;
 import Model.LBU;
 import Tables.DesingTabla;
 import View.IFrmLBU;
@@ -100,33 +100,33 @@ public class CtrlLBUGeneral implements ActionListener {
 
             try {
                 if (puesto.equals("Todos...") && turno.equals("Todos...")) {
-                    mod.setId_Area(Integer.parseInt(CbBoxFuctions.Capturar(
+                    mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
                     DesingTabla.disignLBUB(frm, mod, 1);
                 } else if (puesto.equals("Todos...")) {
-                    mod.setId_Area(Integer.parseInt(CbBoxFuctions.Capturar(
+                    mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
-                    mod.setId_Turno(Integer.parseInt(CbBoxFuctions.Capturar(
+                    mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
                             "turno", "idturno", "nombre_turno", turno)));
                     DesingTabla.disignLBUB(frm, mod, 2);
                 } else if (turno.equals("Todos...")) {
-                    mod.setId_Area(Integer.parseInt(CbBoxFuctions.Capturar(
+                    mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
-                    mod.setId_Puesto(Integer.parseInt(CbBoxFuctions.Capturar(
+                    mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
                             "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
                     DesingTabla.disignLBUB(frm, mod, 3);
                 } else {
-                    mod.setId_Area(Integer.parseInt(CbBoxFuctions.Capturar(
+                    mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
-                    mod.setId_Turno(Integer.parseInt(CbBoxFuctions.Capturar(
+                    mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
                             "turno", "idturno", "nombre_turno", turno)));
 
-                    mod.setId_Puesto(Integer.parseInt(CbBoxFuctions.Capturar(
+                    mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
                             "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
                     DesingTabla.disignLBUB(frm, mod, 4);
@@ -245,9 +245,9 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.cb_area.addItem("Todas las áreas...");
         frm.cb_puesto.addItem("Todos...");
         frm.cb_turno.addItem("Todos...");
-        CbBoxFuctions.Llenar("area", "Nombre_Area", frm.cb_area);
-        CbBoxFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
-        CbBoxFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
+        QueryFuctions.Llenar("area", "Nombre_Area", frm.cb_area);
+        QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
+        QueryFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
         frm.lbName.setHorizontalAlignment(0);
         frm.lbPropuesto.setHorizontalAlignment(0);
         frm.lbDiferencia.setHorizontalAlignment(0);

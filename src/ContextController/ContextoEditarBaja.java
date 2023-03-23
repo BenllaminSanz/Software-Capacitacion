@@ -1,7 +1,7 @@
 package ContextController;
 
 import Model.Bajas;
-import Model.ConsultasBaja;
+import Querys.ConsultasBaja;
 import Subviews.IFrmEditarBaja;
 
 public class ContextoEditarBaja {

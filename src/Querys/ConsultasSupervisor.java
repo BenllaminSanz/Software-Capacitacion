@@ -1,6 +1,8 @@
-package Model;
+package Querys;
 
-import Funtions.CbBoxFuctions;
+import Funtions.QueryFuctions;
+import Model.Supervisor;
+import Model.Turno;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,7 +18,7 @@ public class ConsultasSupervisor extends Conexion {
         ResultSet rs = null;
         Connection con = getConnection();
 
-        tbr.setId_supervisor(Integer.parseInt(CbBoxFuctions.Capturar(
+        tbr.setId_supervisor(Integer.parseInt(QueryFuctions.Capturar(
                 "supervisor", "idSupervisor", "Nombre_Supervisor", tbr.getNombre_supervisor())));
 
         String sql = "SELECT * FROM sistema_capacitacion.view_supervisor WHERE idSupervisor = ?";

@@ -1,6 +1,7 @@
 //Clase con los metodos de consulta que se hacen a la tabla Usuario
-package Model;
+package Querys;
 
+import Model.Usuario;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
