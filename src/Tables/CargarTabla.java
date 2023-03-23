@@ -4,6 +4,7 @@ package Tables;
 import Funtions.DateTools;
 import Model.Area;
 import Model.Bajas;
+import Model.Capacitacion;
 import Querys.Conexion;
 import Model.LBU;
 import Model.Puesto;
@@ -374,7 +375,7 @@ public class CargarTabla {
         return lbu;
     }
 
-    public static List<Area> cargarArea() {
+    public static List<Area> cargarTablaArea() {
         List<Area> area = new ArrayList<>();
         Connection con = conn.getConnection();
 
@@ -399,6 +400,39 @@ public class CargarTabla {
             }
         }
         return area;
+    }
+    
+    public static List<Capacitacion> cargarTablaCapacitacion() throws ParseException {
+        List<Capacitacion> cap = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM capacitacion";
+
+        try {
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Capacitacion a = new Capacitacion();
+                a.setNombre_capacitacion(rs.getString("nombre_capacitacion"));
+                a.setDescripcion(rs.getString("descripcion"));
+                a.setFecha_inicio(DateTools.MySQLtoString(rs.getDate("fecha_inicio")));
+                a.setFecha_cierre(DateTools.MySQLtoString(rs.getDate("fecha_cierre")));
+                a.setNum_horas(rs.getDouble("num_horas"));
+                a.setNum_personas(rs.getInt("num_personas"));
+                cap.add(a);
+            }
+        } catch (SQLException e) {
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE,
+                    "Error al cargar tabla Capacitacion: ", e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return cap;
     }
 
     public static List<Trabajador> buscarTablaTrabajador(String texto) throws ParseException {

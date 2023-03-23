@@ -3,6 +3,7 @@ package Tables;
 import Model.LBU;
 import Subviews.SubMenuItem;
 import View.IFrmAreasPuestos;
+import View.IFrmCapacitaciones;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
 import java.awt.Component;
@@ -47,7 +48,7 @@ public class DesingTabla {
         colum.getColumn(8).setCellRenderer(createTooltipRenderer());
         colum.getColumn(8).setPreferredWidth(200);
         colum.getColumn(9).setPreferredWidth(60);
-        
+
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
         frm.jTable_Trabajadores.setRowSorter(sorter);
         frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -296,9 +297,8 @@ public class DesingTabla {
 //        TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
 //        frm.jTable_PuestoSupervisores.setRowSorter(sorter);
 //    }
-
     public static void disignAreas(IFrmAreasPuestos frm) throws ParseException {
-        TableAreas Ttbr = new TableAreas(CargarTabla.cargarArea());
+        TableAreas Ttbr = new TableAreas(CargarTabla.cargarTablaArea());
         frm.jTable_Areas.setModel(Ttbr);
 
         //Defino un diseño para el encabezado de la tabla
@@ -312,6 +312,28 @@ public class DesingTabla {
 
         frm.jTable_Areas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         frm.jTable_Areas.setComponentPopupMenu(frm.PopMenu_Area);
+    }
+
+    public static void disignCapacitacion(IFrmCapacitaciones frm) throws ParseException {
+        TableCapacitacion Ttbr = new TableCapacitacion(CargarTabla.cargarTablaCapacitacion());
+        frm.jTable_Capacitaciones.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Capacitaciones.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_Capacitaciones.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(200);
+        colum.getColumn(1).setPreferredWidth(300);
+        colum.getColumn(2).setPreferredWidth(60);
+        colum.getColumn(3).setPreferredWidth(60);
+        colum.getColumn(4).setPreferredWidth(60);
+        colum.getColumn(5).setPreferredWidth(60);
+
+        frm.jTable_Capacitaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        frm.jTable_Capacitaciones.setComponentPopupMenu(frm.jPopupMenu1);
     }
 
     public static void disignPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {

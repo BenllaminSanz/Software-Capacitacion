@@ -7,12 +7,15 @@ del sistema*/
 package Controller;
 
 import ContextController.ContextoAreasPuestos;
+import ContextController.ContextoCapacitaciones;
 import ContextController.ContextoLBU;
 import ContextController.ContextoTrabajador;
 import Funtions.DateTools;
 import Funtions.ViewTools;
 import Querys.Conexion;
 import View.FrmAdministrador;
+import View.IFrmAreasPuestos;
+import View.IFrmCapacitaciones;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
 import java.awt.Cursor;
@@ -44,7 +47,7 @@ public class CtrlAdministrador implements ActionListener {
         this.frame = frame;
         this.frame.btn_Trabajadores.addActionListener(this);
         this.frame.btn_LBU.addActionListener(this);
-        this.frame.btn_Certificaciones.addActionListener(this);
+        this.frame.btn_Capacitaciones.addActionListener(this);
         this.frame.btn_AreasPuestos.addActionListener(this);
         this.frame.itm_Trabajdores.addActionListener(this);
         this.frame.itm_LBU.addActionListener(this);
@@ -67,7 +70,7 @@ public class CtrlAdministrador implements ActionListener {
         //Accion para los botones que abren la ventana Areas y Puestos
         List<Object> validSourcesAreas = Arrays.asList(frame.btn_AreasPuestos, frame.itm_AreasPuestos);
         if (validSourcesAreas.contains(e.getSource())) {
-            String x = IFrmTrabajador.x;
+            String x = IFrmAreasPuestos.x;
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
                 try {
@@ -80,6 +83,8 @@ public class CtrlAdministrador implements ActionListener {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
                             "Error al llamar al controlador AreasPuestos: ", ex);
                 }
+            } else {
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
 
@@ -101,6 +106,8 @@ public class CtrlAdministrador implements ActionListener {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
                             "Error al llamar al controlador Trabajador: ", ex);
                 }
+            } else {
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
 
@@ -115,6 +122,24 @@ public class CtrlAdministrador implements ActionListener {
                 ctrl.iniciar();
                 ViewTools.Centrar(frame, contextoLBU.frmL);
                 frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            } else {
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            }
+        }
+
+        //Accion para los botones que abren la ventana LBU
+        List<Object> validSourcesCapacitaciones = Arrays.asList(frame.btn_Capacitaciones);
+        if (validSourcesCapacitaciones.contains(e.getSource())) {
+            String x = IFrmCapacitaciones.x;
+            frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            if (x == null) {
+                ContextoCapacitaciones contextoCapacitaciones = new ContextoCapacitaciones(frame);
+                CtrlCapacitacion ctrl = new CtrlCapacitacion(contextoCapacitaciones);
+                ctrl.iniciar();
+                ViewTools.Centrar(frame, contextoCapacitaciones.frmL);
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            } else {
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
 
@@ -123,7 +148,7 @@ public class CtrlAdministrador implements ActionListener {
             try {
                 cambioTurnoManual();
             } catch (SQLException ex) {
-                Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, 
+                Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
                         "Error en al llamar al metodo cambioTurnoManual: ", ex);
             }
 
@@ -176,7 +201,7 @@ public class CtrlAdministrador implements ActionListener {
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(frame, "Cambio fallido de turno. Contacte con el programador.",
                     "Error", JOptionPane.ERROR_MESSAGE);
-            Logger.getLogger(getClass().getName()).log(Level.SEVERE, 
+            Logger.getLogger(getClass().getName()).log(Level.SEVERE,
                     "Cambio Fallido de Turno. Contacte con el programador.", e);
         }
     }
@@ -187,7 +212,7 @@ public class CtrlAdministrador implements ActionListener {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 
         } catch (InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException | ClassNotFoundException ex) {
-            Logger.getLogger(CtrlLogin.class.getName()).log(Level.SEVERE, 
+            Logger.getLogger(CtrlLogin.class.getName()).log(Level.SEVERE,
                     "Error al asignar el LookAndFeel: ", ex);
         }
     }
@@ -198,7 +223,7 @@ public class CtrlAdministrador implements ActionListener {
         Icon icon = new ImageIcon(logo.getImage().getScaledInstance(
                 frame.jLabel_Logo.getWidth(), frame.jLabel_Logo.getHeight(), Image.SCALE_SMOOTH));
         frame.jLabel_Logo.setIcon(icon);
-        
+
         ImageIcon icono = new ImageIcon(ClassLoader.getSystemResource("Images/IconParkdale.png"));
         frame.setIconImage(icono.getImage());
     }

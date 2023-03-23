@@ -17,7 +17,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
         btn_AreasPuestos = new javax.swing.JButton();
         btn_Trabajadores = new javax.swing.JButton();
         btn_LBU = new javax.swing.JButton();
-        btn_Certificaciones = new javax.swing.JButton();
+        btn_Capacitaciones = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         itm_AreasPuestos = new javax.swing.JMenuItem();
@@ -41,7 +41,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
         Panel_Botones.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btn_AreasPuestos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btn_AreasPuestos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/suitcase (2).png"))); // NOI18N
+        btn_AreasPuestos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconArea.png"))); // NOI18N
         btn_AreasPuestos.setText("Áreas y Puestos");
         btn_AreasPuestos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_AreasPuestos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
@@ -61,18 +61,18 @@ public class FrmAdministrador extends javax.swing.JFrame {
         btn_LBU.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         Panel_Botones.add(btn_LBU, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 15, 150, 45));
 
-        btn_Certificaciones.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btn_Certificaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCertifycate.png"))); // NOI18N
-        btn_Certificaciones.setText("Capacitaciónes");
-        btn_Certificaciones.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
-        btn_Certificaciones.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        Panel_Botones.add(btn_Certificaciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 15, 150, 45));
+        btn_Capacitaciones.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btn_Capacitaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCertifycate.png"))); // NOI18N
+        btn_Capacitaciones.setText("Capacitaciónes");
+        btn_Capacitaciones.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
+        btn_Capacitaciones.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        Panel_Botones.add(btn_Capacitaciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 15, 150, 45));
 
         Panel_Funciones_Administrador.add(Panel_Botones, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 0, -1, 75));
 
         jMenu1.setText("Navegar");
 
-        itm_AreasPuestos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/suitcase (3).png"))); // NOI18N
+        itm_AreasPuestos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconAreax16.png"))); // NOI18N
         itm_AreasPuestos.setText("Áreas y Puestos");
         jMenu1.add(itm_AreasPuestos);
 
@@ -119,7 +119,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
     public javax.swing.JPanel Panel_Botones;
     private javax.swing.JPanel Panel_Funciones_Administrador;
     public javax.swing.JButton btn_AreasPuestos;
-    public javax.swing.JButton btn_Certificaciones;
+    public javax.swing.JButton btn_Capacitaciones;
     public javax.swing.JButton btn_LBU;
     public javax.swing.JButton btn_Trabajadores;
     public javax.swing.JMenuItem itm_AreasPuestos;

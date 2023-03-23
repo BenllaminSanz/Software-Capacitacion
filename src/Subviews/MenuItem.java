@@ -97,6 +97,7 @@ public class MenuItem extends javax.swing.JPanel {
         Icon = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
 
+        setBackground(new java.awt.Color(126, 172, 132));
         addMouseListener(new java.awt.event.MouseAdapter() {
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 formMousePressed(evt);
@@ -109,66 +110,66 @@ public class MenuItem extends javax.swing.JPanel {
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lbName.setText("Supervisor...");
-        jPanel1.add(lbName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 200, -1));
+        jPanel1.add(lbName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 190, -1));
 
         lbPropuesto.setText("Num...");
-        jPanel1.add(lbPropuesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, 70, -1));
+        jPanel1.add(lbPropuesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 70, -1));
 
         lbDiferencia.setText("Num...");
-        jPanel1.add(lbDiferencia, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 10, 70, -1));
+        jPanel1.add(lbDiferencia, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 10, 70, -1));
 
         lbPlantilla.setText("Num..");
-        jPanel1.add(lbPlantilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 10, 70, -1));
+        jPanel1.add(lbPlantilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 10, 70, -1));
 
         lbA.setText("Num..");
-        jPanel1.add(lbA, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 10, 70, -1));
+        jPanel1.add(lbA, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 10, 70, -1));
 
         lbB.setText("Num...");
-        jPanel1.add(lbB, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 10, 60, -1));
+        jPanel1.add(lbB, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, 60, -1));
 
         lbC.setText("Num...");
-        jPanel1.add(lbC, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 10, 60, -1));
+        jPanel1.add(lbC, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 10, 60, -1));
 
         lbD.setText("Num...");
-        jPanel1.add(lbD, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 10, 70, -1));
+        jPanel1.add(lbD, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 70, -1));
 
         lbLV.setText("Num...");
-        jPanel1.add(lbLV, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 10, 70, -1));
+        jPanel1.add(lbLV, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 10, 70, -1));
 
         jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
         jPanel1.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 30, 760, 9));
 
         jSeparator2.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator2.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jPanel1.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, 10, 20));
+        jPanel1.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 10, 20));
 
         jSeparator3.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator3.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jPanel1.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 10, 10, 20));
+        jPanel1.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 10, 10, 20));
 
         jSeparator4.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator4.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jPanel1.add(jSeparator4, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 10, 10, 20));
+        jPanel1.add(jSeparator4, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 10, 10, 20));
 
         jSeparator5.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator5.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jPanel1.add(jSeparator5, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 10, 10, 20));
+        jPanel1.add(jSeparator5, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 10, 10, 20));
 
         jSeparator6.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator6.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jPanel1.add(jSeparator6, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 10, 10, 20));
+        jPanel1.add(jSeparator6, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 10, 10, 20));
 
         jSeparator7.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator7.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jPanel1.add(jSeparator7, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 10, 10, 20));
+        jPanel1.add(jSeparator7, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 10, 10, 20));
 
         jSeparator8.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator8.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jPanel1.add(jSeparator8, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 10, 10, 20));
+        jPanel1.add(jSeparator8, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, 10, 20));
 
         jSeparator9.setForeground(new java.awt.Color(0, 0, 0));
         jSeparator9.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        jPanel1.add(jSeparator9, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 10, 10, 20));
+        jPanel1.add(jSeparator9, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 10, 20));
         jPanel1.add(Icon, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 7, -1, -1));
 
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPrint.png"))); // NOI18N
@@ -177,13 +178,13 @@ public class MenuItem extends javax.swing.JPanel {
                 jButton1ActionPerformed(evt);
             }
         });
-        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 3, 35, -1));
+        jPanel1.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(775, 2, 35, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 830, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 810, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

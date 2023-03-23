@@ -108,6 +108,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         ItemEliminarS.setText("Eliminar");
         PopMenu_Supervisor.add(ItemEliminarS);
 
+        setBackground(new java.awt.Color(126, 172, 132));
         setClosable(true);
         setIconifiable(true);
         setMaximizable(true);
@@ -404,10 +405,14 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
 
         jTabbedPane1.addTab("Supervisores", Panel_Supervisores);
 
+        Panel_Atajos.setBackground(new java.awt.Color(36, 109, 45));
+
         txt_panel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txt_panel1.setForeground(new java.awt.Color(255, 255, 255));
         txt_panel1.setText("Trabajadores en Planta:");
 
         txt_total.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txt_total.setForeground(new java.awt.Color(255, 255, 255));
 
         javax.swing.GroupLayout Panel_AtajosLayout = new javax.swing.GroupLayout(Panel_Atajos);
         Panel_Atajos.setLayout(Panel_AtajosLayout);

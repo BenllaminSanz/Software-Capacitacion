@@ -1,0 +1,69 @@
+package Model;
+
+public class Capacitacion {
+
+    private int idcapacitacion;
+    private String nombre_capacitacion;
+    private String descripcion;
+    private String fecha_inicio;
+    private String fecha_cierre;
+    private double num_horas;
+    private int num_personas;
+
+    public int getIdcapacitacion() {
+        return idcapacitacion;
+    }
+
+    public void setIdcapacitacion(int idcapacitacion) {
+        this.idcapacitacion = idcapacitacion;
+    }
+
+    public String getNombre_capacitacion() {
+        return nombre_capacitacion;
+    }
+
+    public void setNombre_capacitacion(String nombre_capacitacion) {
+        this.nombre_capacitacion = nombre_capacitacion;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public String getFecha_inicio() {
+        return fecha_inicio;
+    }
+
+    public void setFecha_inicio(String fecha_inicio) {
+        this.fecha_inicio = fecha_inicio;
+    }
+
+    public String getFecha_cierre() {
+        return fecha_cierre;
+    }
+
+    public void setFecha_cierre(String fecha_cierre) {
+        this.fecha_cierre = fecha_cierre;
+    }
+
+    public double getNum_horas() {
+        return num_horas;
+    }
+
+    public void setNum_horas(double num_horas) {
+        this.num_horas = num_horas;
+    }
+
+    public int getNum_personas() {
+        return num_personas;
+    }
+
+    public void setNum_personas(int num_personas) {
+        this.num_personas = num_personas;
+    }
+
+}

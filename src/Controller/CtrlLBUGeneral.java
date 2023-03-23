@@ -240,7 +240,6 @@ public class CtrlLBUGeneral implements ActionListener {
     }
 
     private void setWindowProperties() {
-        frm.setResizable(false);
         frm.setTitle("LBU Operativo");
         frm.cb_area.addItem("Todas las áreas...");
         frm.cb_puesto.addItem("Todos...");

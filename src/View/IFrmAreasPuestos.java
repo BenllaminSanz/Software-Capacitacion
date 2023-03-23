@@ -60,9 +60,9 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
         ItemEliminarP.setText("Eliminar");
         PopMenu_Puesto.add(ItemEliminarP);
 
+        setBackground(new java.awt.Color(126, 172, 132));
         setClosable(true);
         setIconifiable(true);
-        setMaximizable(true);
         setResizable(true);
         setTitle("Áreas y Puestos");
         setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -84,7 +84,8 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
             }
         });
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Lista de Áreas:"));
+        jPanel1.setBackground(new java.awt.Color(126, 172, 132));
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Lista de Áreas:", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12), new java.awt.Color(255, 255, 255))); // NOI18N
 
         jTable_Areas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -128,7 +129,8 @@ public class IFrmAreasPuestos extends javax.swing.JInternalFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Puestos del Área:"));
+        jPanel2.setBackground(new java.awt.Color(126, 172, 132));
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Puestos del Área:", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 12), new java.awt.Color(255, 255, 255))); // NOI18N
 
         jTable_Puestos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
