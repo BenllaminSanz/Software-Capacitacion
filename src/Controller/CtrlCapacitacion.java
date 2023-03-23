@@ -1,48 +1,110 @@
 package Controller;
 
 import ContextController.ContextoCapacitaciones;
+import ContextController.ContextoEditarCapacitacion;
+import Funtions.QueryFuctions;
+import Funtions.ViewTools;
 import Model.Capacitacion;
 import Tables.DesingTabla;
+import View.FrmAdministrador;
 import View.IFrmCapacitaciones;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
-public class CtrlCapacitacion implements ActionListener {
+public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
 
     private final Capacitacion mod;
     private final IFrmCapacitaciones frm;
     public static PreparedStatement ps = null;
     public static ResultSet rs = null;
+    private final FrmAdministrador frmA;
 
     //Relacionamos el controlador con la vista
     public CtrlCapacitacion(ContextoCapacitaciones contexto) {
         this.mod = contexto.modL;
         this.frm = contexto.frmL;
-        this.frm.jMenuItem1.addActionListener(this);
+        this.frmA = contexto.frame;
+        this.frm.AgregarCapacitacion.addActionListener(this);
+        this.frm.ModificarCapacitacion.addActionListener(this);
+        this.frm.jTable_Capacitaciones.getSelectionModel().addListSelectionListener(this);
+        this.frm.btn_agregarArea.addActionListener(this);
+        this.frm.btn_agregarPuesto.addActionListener(this);
+        this.frm.btn_act1.addActionListener(this);
     }
 
-    void iniciar() {
+    void iniciar() throws ParseException {
         DesingTablas();
-    }
-
-    public void DesingTablas() {
-        try {
-            DesingTabla.disignCapacitacion(frm);
-        } catch (ParseException ex) {
-            Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE,
-                    "Error al llamar al diseño de la Tabla: ", ex);
-        }
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if(e.getSource() == frm.jMenuItem1){
-            
+        List<Object> validSourcesAgregarCapacitacion = Arrays.asList(frm.AgregarCapacitacion, frm.btn_agregarArea);
+        if (validSourcesAgregarCapacitacion.contains(e.getSource())) {
+            try {
+                String txtBoton = "Guardar";
+                ContextoEditarCapacitacion contexto = new ContextoEditarCapacitacion(txtBoton, null);
+                CtrlEditarCapacitacion ctrl = new CtrlEditarCapacitacion(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.frm);
+            } catch (SQLException | ParseException ex) {
+                Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+        List<Object> validSourcesModificarCapacitacion = Arrays.asList(frm.ModificarCapacitacion);
+        if (validSourcesModificarCapacitacion.contains(e.getSource())) {
+            try {
+                String cap = frm.jTable_Capacitaciones.getValueAt(
+                        frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
+                String folio = QueryFuctions.Capturar("capacitacion", "idcapacitacion", "nombre_capacitacion", cap);
+                String txtBoton = "Actualizar";
+                ContextoEditarCapacitacion contexto = new ContextoEditarCapacitacion(txtBoton, folio);
+                CtrlEditarCapacitacion ctrl = new CtrlEditarCapacitacion(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.frm);
+            } catch (SQLException | ParseException ex) {
+                Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        
+        List<Object> validSourcesActualizar = Arrays.asList(frm.btn_act1);
+        if (validSourcesActualizar.contains(e.getSource())) {
+            try {
+                DesingTabla.disignCapacitacion(frm);
+            } catch (ParseException ex) {
+                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+    }
+
+    public void DesingTablas() throws ParseException {
+            DesingTabla.disignCapacitacion(frm);
+    }
+
+    @Override
+    public void valueChanged(ListSelectionEvent e) {
+        if (frm.jTable_Capacitaciones.getSelectedRow() >= 0
+                && frm.jTable_Capacitaciones.getSelectedRow() < frm.jTable_Capacitaciones.getRowCount()) {
+            String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
+                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
+
+            try {
+                int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
+                DesingTabla.disignTrabajadorCapacitacion(frm, idCapacitacion);
+            } catch (SQLException | ParseException ex) {
+                Logger.getLogger(CtrlAreasPuestos.class
+                        .getName()).log(Level.SEVERE, null, ex);
+            }
         }
     }
 }

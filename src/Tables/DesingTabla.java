@@ -272,31 +272,6 @@ public class DesingTabla {
         frm.jTable_Supervisores.setComponentPopupMenu(frm.PopMenu_Supervisor);
     }
 
-//    public static void disignPuestoSupervisorEdit(IFrmTrabajador frm) throws ParseException, SQLException {
-//        String area = frm.cb_Area.getSelectedItem().toString();
-//        int id = (Integer.parseInt(CbBoxFuctions.Capturar(
-//                "area", "idArea", "Nombre_Area", area)));
-//        TablePuestoSupervisor Ttbr = new TablePuestoSupervisor(CargarTabla.cargarTablaPuestoSupervisorEdit(id));
-//        //Definimos el modelo a jTable1 en la vista
-//        frm.jTable_PuestoSupervisores.setModel(Ttbr);
-//
-//        //Defino un diseño para el encabezado de la tabla
-//        JTableHeader header = frm.jTable_PuestoSupervisores.getTableHeader();
-//        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
-//                JLabel.CENTER);
-//
-//        //Difino diseño de la columnas 
-//        TableColumnModel colum = frm.jTable_PuestoSupervisores.getColumnModel();
-//        colum.getColumn(0).setCellRenderer(createTooltipRenderer());
-//        colum.getColumn(0).setPreferredWidth(100);
-//        colum.getColumn(1).setCellRenderer(createTooltipRenderer());
-//        colum.getColumn(1).setPreferredWidth(100);
-//
-//        ToolTipManager.sharedInstance().registerComponent(frm.jTable_PuestoSupervisores);
-//
-//        TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
-//        frm.jTable_PuestoSupervisores.setRowSorter(sorter);
-//    }
     public static void disignAreas(IFrmAreasPuestos frm) throws ParseException {
         TableAreas Ttbr = new TableAreas(CargarTabla.cargarTablaArea());
         frm.jTable_Areas.setModel(Ttbr);
@@ -327,13 +302,13 @@ public class DesingTabla {
         TableColumnModel colum = frm.jTable_Capacitaciones.getColumnModel();
         colum.getColumn(0).setPreferredWidth(200);
         colum.getColumn(1).setPreferredWidth(300);
-        colum.getColumn(2).setPreferredWidth(60);
-        colum.getColumn(3).setPreferredWidth(60);
+        colum.getColumn(2).setPreferredWidth(80);
+        colum.getColumn(3).setPreferredWidth(80);
         colum.getColumn(4).setPreferredWidth(60);
         colum.getColumn(5).setPreferredWidth(60);
 
         frm.jTable_Capacitaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        frm.jTable_Capacitaciones.setComponentPopupMenu(frm.jPopupMenu1);
+        frm.jTable_Capacitaciones.setComponentPopupMenu(frm.PopMenu_Capacitacion);
     }
 
     public static void disignPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {
@@ -352,6 +327,23 @@ public class DesingTabla {
 
         frm.jTable_Puestos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         frm.jTable_Puestos.setComponentPopupMenu(frm.PopMenu_Puesto);
+    }
+
+    public static void disignTrabajadorCapacitacion(IFrmCapacitaciones frm, int idCapacitacion) throws ParseException, SQLException {
+        TableTrabajadorCapacitacion Ttbr = new TableTrabajadorCapacitacion(CargarTabla.cargarTablaTrabajadorCapacitacion(idCapacitacion));
+        frm.jTable_TrabajadoresCapacitacion.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_TrabajadoresCapacitacion.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_TrabajadoresCapacitacion.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(200);
+
+        frm.jTable_TrabajadoresCapacitacion.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
 
     public static DefaultTableCellRenderer createTooltipRenderer() {

@@ -4,12 +4,15 @@ obtenidos entre las base de datos y la vista*/
 package Funtions;
 
 import Model.Area;
+import Model.Capacitacion;
 import Querys.ConsultasArea;
 import Querys.ConsultasPuesto;
 import Querys.ConsultasTrabajador;
 import Model.Puesto;
 import Model.Trabajador;
+import Querys.ConsultasCapacitacion;
 import Subviews.IFrmEditarArea;
+import Subviews.IFrmEditarCapacitacion;
 import Subviews.IFrmEditarPuesto;
 import Subviews.IFrmEditarTrabajador;
 import java.sql.SQLException;
@@ -37,31 +40,31 @@ public class ButtonFunctions {
                     frm.txt_RFC.setText(mod.getRFC_Trabajador());
                     frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
                     frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
-                    
+
                     String idx2 = QueryFuctions.Capturar("area", "idArea",
                             "Nombre_Area", mod.getNombre_Area());
                     QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
                     frm.txt_area.setSelectedIndex(Integer.parseInt(idx2) - 1);
-                    
+
                     String idx = QueryFuctions.Capturar("area", "idArea",
                             "Nombre_Area", frm.txt_area.getSelectedItem().toString());
                     QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
                             idx, "Nombre_Puesto", frm.txt_puesto);
-                    
+
                     String puesto = mod.getNombre_Puesto();
                     frm.txt_puesto.setSelectedItem(puesto);
-                    
+
                     String idx3 = QueryFuctions.Capturar("turno", "idTurno",
                             "nombre_turno", mod.getNombre_Turno());
                     QueryFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
                     frm.txt_turno.setSelectedIndex(Integer.parseInt(idx3) - 1);
-                    
+
                     frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
-                    
+
                     if (mod.getFecha_Cumpleaños() != null) {
                         frm.dt_Cumpleaños.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
                     }
-                    
+
                     frm.txt_Email.setText(mod.getEmail_Trabajador());
                     frm.txt_tel.setText(mod.getTel_Trabajador());
                     frm.txtA_Com.setText(mod.getComentario());
@@ -70,7 +73,7 @@ public class ButtonFunctions {
                 }
         }
     }
-    
+
     public static void TxtBtnArea(String texto, int folio, IFrmEditarArea frm, Area mod, ConsultasArea modC) throws SQLException, ParseException {
         switch (texto) {
             case "Guardar":
@@ -87,7 +90,7 @@ public class ButtonFunctions {
                 }
         }
     }
-    
+
     public static void TxtBtnPuesto(String texto, int folio, IFrmEditarPuesto frm, Puesto mod, ConsultasPuesto modC) throws SQLException, ParseException {
         switch (texto) {
             case "Guardar":
@@ -114,13 +117,37 @@ public class ButtonFunctions {
                 }
         }
     }
-    
+
+    public static void TxtBtnCapacitacion(String texto, String folio, IFrmEditarCapacitacion frm, Capacitacion mod, ConsultasCapacitacion modC) throws SQLException, ParseException {
+        switch (texto) {
+            case "Guardar":
+                frm.btn_guardar.setText(texto);
+                frm.repaint();
+                break;
+            case "Actualizar":
+                frm.btn_guardar.setText(texto);
+                mod.setIdcapacitacion(Integer.parseInt(folio));
+                if (modC.buscar(mod)) {
+                    frm.txt_Capacitacion.setText(mod.getNombre_capacitacion());
+                    frm.txt_Descripcion.setText(mod.getDescripcion());
+                    frm.dt_Inicio.setDate(DateTools.StringtoDatePDF(mod.getFecha_inicio()));
+                    frm.dt_Cierre.setDate(DateTools.StringtoDatePDF(mod.getFecha_cierre()));
+                    frm.txt_HorasC.setText(String.valueOf(mod.getNum_horas()));
+                    frm.txt_HorasH.setText(String.valueOf(mod.getHoras_persona()));
+                    frm.txt_PersonalE.setText(String.valueOf(mod.getNum_personas()));
+                    frm.txt_PersonalA.setText(String.valueOf(mod.getAsistencia()));
+                    frm.repaint();
+                    break;
+                }
+        }
+    }
+
     private static void llenarComboBoxesTrabajador(IFrmEditarTrabajador frm) {
         QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
         QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
         QueryFuctions.Llenar("turno", "Nombre_Turno", frm.txt_turno);
     }
-    
+
     private static void llenarComboBoxesPuesto(IFrmEditarPuesto frm) {
         QueryFuctions.Llenar("area", "Nombre_Area", frm.cb_AreaPuesto);
     }

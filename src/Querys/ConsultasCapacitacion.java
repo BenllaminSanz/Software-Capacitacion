@@ -1,0 +1,122 @@
+package Querys;
+
+import Funtions.DateTools;
+import Model.Capacitacion;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.ParseException;
+
+public class ConsultasCapacitacion extends Conexion {
+
+    public boolean buscar(Capacitacion mod) throws ParseException {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Connection con = getConnection();
+
+        String sql = "SELECT * FROM capacitacion WHERE idcapacitacion = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, mod.getIdcapacitacion());
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                mod.setNombre_capacitacion(rs.getString("nombre_capacitacion"));
+                mod.setDescripcion(rs.getString("descripcion"));
+                mod.setFecha_inicio(DateTools.MySQLtoString(rs.getDate("fecha_inicio")));
+                mod.setFecha_cierre(DateTools.MySQLtoString(rs.getDate("fecha_cierre")));
+                mod.setNum_horas(rs.getDouble("num_horas"));
+                mod.setNum_personas(rs.getInt("num_personas"));
+                mod.setHoras_persona(rs.getDouble("horas_persona"));
+                mod.setAsistencia(rs.getInt("asistencia"));
+                return true;
+            }
+            return false;
+        } catch (SQLException e) {
+            System.err.println("Error en Query buscar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
+
+    public boolean modificar(Capacitacion tbr, String folio) throws ParseException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "UPDATE `sistema_capacitacion`.`capacitacion`\n"
+                + "SET\n"
+                + "`nombre_capacitacion` = ?,\n"
+                + "`descripcion` = ?,\n"
+                + "`fecha_inicio` = ?,\n"
+                + "`fecha_cierre` = ?,\n"
+                + "`num_horas` = ?,\n"
+                + "`num_personas` = ?\n"
+                + "WHERE `idcapacitacion` = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getNombre_capacitacion());
+            ps.setString(2, tbr.getDescripcion());
+            ps.setString(3, DateTools.StringtoMySQL(tbr.getFecha_inicio()));
+            ps.setString(4, DateTools.StringtoMySQL(tbr.getFecha_cierre()));
+            ps.setDouble(5, tbr.getNum_horas());
+            ps.setInt(6, tbr.getNum_personas());
+            ps.setString(7, folio);
+            ps.execute();
+            return true;
+        } catch (SQLException e) {
+            System.err.println("Error en Query modificar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
+
+    public boolean registrar(Capacitacion tbr) throws ParseException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "INSERT INTO `sistema_capacitacion`.`capacitacion`\n"
+                + "(`nombre_capacitacion`,\n"
+                + "`descripcion`,\n"
+                + "`fecha_inicio`,\n"
+                + "`fecha_cierre`,\n"
+                + "`num_horas`,\n"
+                + "`num_personas`)\n"
+                + "VALUES\n"
+                + "(?,?,?,?,?,?);";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getNombre_capacitacion());
+            ps.setString(2, tbr.getDescripcion());
+            ps.setString(3, DateTools.StringtoMySQL(tbr.getFecha_inicio()));
+            ps.setString(4, DateTools.StringtoMySQL(tbr.getFecha_cierre()));
+            ps.setDouble(5, tbr.getNum_horas());
+            ps.setInt(6, tbr.getNum_personas());
+            ps.execute();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("Error en Query registro: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
+}

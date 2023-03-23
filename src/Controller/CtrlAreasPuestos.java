@@ -58,9 +58,6 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         DesingTabla.disignAreas(frame_AreaPuestos);
     }
 
-    public void actualizar() throws ParseException {
-        DesingTabla.disignAreas(frame_AreaPuestos);
-    }
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -107,7 +104,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 if (option == JOptionPane.OK_OPTION) {
                     if (consultas_Area.eliminar(modelo_Area)) {
                         JOptionPane.showMessageDialog(null, "Área eliminada");
-                        actualizar();
+                        DesingTabla.disignAreas(frame_AreaPuestos);
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al eliminar área");
                     }
@@ -172,7 +169,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         List<Object> validSourcesActualizar = Arrays.asList(frame_AreaPuestos.btn_act1);
         if (validSourcesActualizar.contains(e.getSource())) {
             try {
-                actualizar();
+                DesingTabla.disignAreas(frame_AreaPuestos);
             } catch (ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -201,6 +198,5 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                         .getName()).log(Level.SEVERE, null, ex);
             }
         }
-
     }
 }

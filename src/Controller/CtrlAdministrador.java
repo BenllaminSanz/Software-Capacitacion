@@ -133,11 +133,15 @@ public class CtrlAdministrador implements ActionListener {
             String x = IFrmCapacitaciones.x;
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
-                ContextoCapacitaciones contextoCapacitaciones = new ContextoCapacitaciones(frame);
-                CtrlCapacitacion ctrl = new CtrlCapacitacion(contextoCapacitaciones);
-                ctrl.iniciar();
-                ViewTools.Centrar(frame, contextoCapacitaciones.frmL);
-                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                try {
+                    ContextoCapacitaciones contextoCapacitaciones = new ContextoCapacitaciones(frame);
+                    CtrlCapacitacion ctrl = new CtrlCapacitacion(contextoCapacitaciones);
+                    ctrl.iniciar();
+                    ViewTools.Centrar(frame, contextoCapacitaciones.frmL);
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                } catch (ParseException ex) {
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+                }
             } else {
                 frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
@@ -231,7 +235,7 @@ public class CtrlAdministrador implements ActionListener {
     //Metodo para definir las propiedades generales de la vista
     private void setWindowProperties() {
         frame.setTitle("Vista Administrador");
-        frame.setSize(1000, 750);
+        frame.setSize(1200, 750);
         frame.setExtendedState(MAXIMIZED_BOTH);
         frame.setLocationRelativeTo(null);
     }

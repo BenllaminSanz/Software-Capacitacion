@@ -7,8 +7,8 @@ import javax.swing.table.AbstractTableModel;
 
 public class TableCapacitacion extends AbstractTableModel{
     private List<Capacitacion> cap = new ArrayList<>();
-    private final String[] columnas = {"Nombre", "Descripcion", "Fecha de Inicio", "Fecha de Cierre", 
-        "Duración","Trabajadores Esperados"};
+    private final String[] columnas = {"Nombre", "Descripcion", "Inicio", "Cierre", 
+        "Duración","Asistentes"};
 
     public TableCapacitacion(List<Capacitacion> cap) {
         this.cap = cap;

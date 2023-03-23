@@ -401,7 +401,36 @@ public class CargarTabla {
         }
         return area;
     }
-    
+
+    public static List<Trabajador> cargarTablaTrabajadorCapacitacion(int id_Capacitacion) {
+        List<Trabajador> tbr = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM view_trabajador_capacitacion where idcapacitacion= ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, id_Capacitacion);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Trabajador a = new Trabajador();
+                a.setFolio_Trabajador(rs.getString("Folio_Trabajador"));
+                a.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
+                tbr.add(a);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al cargar la tabla Área: " + e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return tbr;
+    }
+
     public static List<Capacitacion> cargarTablaCapacitacion() throws ParseException {
         List<Capacitacion> cap = new ArrayList<>();
         Connection con = conn.getConnection();

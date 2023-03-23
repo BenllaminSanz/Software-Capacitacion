@@ -8,7 +8,9 @@ public class Capacitacion {
     private String fecha_inicio;
     private String fecha_cierre;
     private double num_horas;
+    private double horas_persona;
     private int num_personas;
+    private int asistencia;
 
     public int getIdcapacitacion() {
         return idcapacitacion;
@@ -65,5 +67,23 @@ public class Capacitacion {
     public void setNum_personas(int num_personas) {
         this.num_personas = num_personas;
     }
+
+    public double getHoras_persona() {
+        return horas_persona;
+    }
+
+    public void setHoras_persona(double horas_persona) {
+        this.horas_persona = horas_persona;
+    }
+
+    public int getAsistencia() {
+        return asistencia;
+    }
+
+    public void setAsistencia(int asistencia) {
+        this.asistencia = asistencia;
+    }
+    
+    
 
 }
