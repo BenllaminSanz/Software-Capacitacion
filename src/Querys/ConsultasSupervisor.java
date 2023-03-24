@@ -235,10 +235,10 @@ public class ConsultasSupervisor extends Conexion {
                         break;
                 }
             }
+            return true;
         } catch (SQLException e) {
             System.out.println("Error al asignar turnos: " + e);
         }
-
         return false;
     }
 

@@ -1,6 +1,7 @@
 package Tables;
 
 import Model.LBU;
+import Subviews.IFrmTrabajadorCapacitacion;
 import Subviews.SubMenuItem;
 import View.IFrmAreasPuestos;
 import View.IFrmCapacitaciones;
@@ -344,6 +345,45 @@ public class DesingTabla {
         colum.getColumn(1).setPreferredWidth(200);
 
         frm.jTable_TrabajadoresCapacitacion.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        frm.jTable_TrabajadoresCapacitacion.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
+    }
+
+    public static void desingTrabajadorCapacitacionAgregar(IFrmTrabajadorCapacitacion frm, int idCapacitacion) throws ParseException {
+        TableTrabajadorCapacitacion Ttbr = new TableTrabajadorCapacitacion(
+                CargarTabla.cargarTablaTrabajadorCapacitacionAgregar(idCapacitacion));
+        frm.jTable_Trabajadores.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Trabajadores.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(200);
+
+        frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
+    }
+
+    public static void desingTrabajadorCapacitacionAgregarB(IFrmTrabajadorCapacitacion frm, int idCapacitacion, String texto) throws ParseException {
+        TableTrabajadorCapacitacion Ttbr = new TableTrabajadorCapacitacion(
+                CargarTabla.buscarTablaTrabajadorCapacitacionAgregar(idCapacitacion, texto));
+        frm.jTable_Trabajadores.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Trabajadores.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(200);
+
+        frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
     }
 
     public static DefaultTableCellRenderer createTooltipRenderer() {
@@ -360,5 +400,4 @@ public class DesingTabla {
             }
         };
     }
-
 }

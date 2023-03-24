@@ -2,11 +2,14 @@ package Querys;
 
 import Funtions.DateTools;
 import Model.Capacitacion;
+import Model.Trabajador;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class ConsultasCapacitacion extends Conexion {
 
@@ -144,6 +147,48 @@ public class ConsultasCapacitacion extends Conexion {
             } catch (SQLException e) {
                 System.err.println(e);
             }
+        }
+    }
+
+    public boolean registrarTrabajador(Capacitacion modC, Trabajador modT) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "INSERT INTO `sistema_capacitacion`.`capacitacion_trabajador`\n"
+                + "(`capacitacion_idcapacitacion`,\n"
+                + "`trabajador_Folio_Trabajador`)\n"
+                + "VALUES\n"
+                + "(?,?);";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, modC.getIdcapacitacion());
+            System.out.print(modC.getIdcapacitacion());
+            ps.setString(2, modT.getFolio_Trabajador());
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
+        }
+    }
+
+    public boolean eliminarTrabajador(Capacitacion modC, Trabajador modT) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "DELETE FROM `sistema_capacitacion`.`capacitacion_trabajador`\n"
+                + "WHERE capacitacion_idcapacitacion = ? AND trabajador_Folio_Trabajador = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, modC.getIdcapacitacion());
+            ps.setString(2, modT.getFolio_Trabajador());
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+            return false;
         }
     }
 }

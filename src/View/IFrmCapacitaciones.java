@@ -21,6 +21,9 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         AgregarCapacitacion = new javax.swing.JMenuItem();
         ModificarCapacitacion = new javax.swing.JMenuItem();
         EliminarCapacitacion = new javax.swing.JMenuItem();
+        PopMenu_TrabajadorCapacitacion = new javax.swing.JPopupMenu();
+        item_AgregarTrabajadorCapacitacion = new javax.swing.JMenuItem();
+        item_EliminarTrabajadorCapacitacion = new javax.swing.JMenuItem();
         jTabbedPane2 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
@@ -46,6 +49,14 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         EliminarCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
         EliminarCapacitacion.setText("Eliminar");
         PopMenu_Capacitacion.add(EliminarCapacitacion);
+
+        item_AgregarTrabajadorCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
+        item_AgregarTrabajadorCapacitacion.setText("Agregar");
+        PopMenu_TrabajadorCapacitacion.add(item_AgregarTrabajadorCapacitacion);
+
+        item_EliminarTrabajadorCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
+        item_EliminarTrabajadorCapacitacion.setText("Eliminar");
+        PopMenu_TrabajadorCapacitacion.add(item_EliminarTrabajadorCapacitacion);
 
         setClosable(true);
         setIconifiable(true);
@@ -95,7 +106,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 540, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 563, Short.MAX_VALUE)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addComponent(btn_agregarArea)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -124,7 +135,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         ));
         jScrollPane2.setViewportView(jTable_TrabajadoresCapacitacion);
 
-        btn_agregarPuesto.setText("Agregar Trabajador");
+        btn_agregarPuesto.setText("Agregar Trabajador(es)");
 
         btn_act2.setText("Actualizar Tablas");
 
@@ -135,10 +146,10 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 401, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                         .addComponent(btn_agregarPuesto)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 152, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 110, Short.MAX_VALUE)
                         .addComponent(btn_act2)))
                 .addContainerGap())
         );
@@ -212,10 +223,13 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem EliminarCapacitacion;
     public javax.swing.JMenuItem ModificarCapacitacion;
     public javax.swing.JPopupMenu PopMenu_Capacitacion;
+    public javax.swing.JPopupMenu PopMenu_TrabajadorCapacitacion;
     public javax.swing.JButton btn_act1;
     public javax.swing.JButton btn_act2;
     public javax.swing.JButton btn_agregarArea;
     public javax.swing.JButton btn_agregarPuesto;
+    public javax.swing.JMenuItem item_AgregarTrabajadorCapacitacion;
+    public javax.swing.JMenuItem item_EliminarTrabajadorCapacitacion;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

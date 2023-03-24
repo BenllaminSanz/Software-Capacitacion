@@ -352,6 +352,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                 try {
                     if (consultas_Supervisor.insertar(modelo_Supervisor, obtenerTurnosSeleccionados())) {
                         JOptionPane.showMessageDialog(null, "Registro de Supervisor Existoso");
+                        limpiarSupervisor();
                     }
                 } catch (SQLException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
@@ -365,6 +366,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                 try {
                     if (consultas_Supervisor.modificar(modelo_Supervisor, obtenerTurnosSeleccionados())) {
                         JOptionPane.showMessageDialog(null, "Registro de Supervisor Existoso");
+                        limpiarSupervisor();
                     }
                 } catch (SQLException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
@@ -427,18 +429,6 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
         }
     }
 
-//    @Override
-//    public void itemStateChanged(ItemEvent e) {
-//        if (e.getStateChange() == ItemEvent.SELECTED) {
-//            if (frame_Trabajador.cb_Area.getSelectedIndex() >= 0) {
-//                try {
-//                    DesingTabla.disignPuestoSupervisorEdit(frame_Trabajador);
-//                } catch (ParseException | SQLException ex) {
-//                    Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-//                }
-//            }
-//        }
-//    }
     // Método que devuelve una lista con los turnos seleccionados
     public List<Turno> obtenerTurnosSeleccionados() {
         List<Turno> turnos = new ArrayList<>();

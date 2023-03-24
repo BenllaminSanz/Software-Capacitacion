@@ -465,6 +465,63 @@ public class CargarTabla {
         return cap;
     }
 
+    public static List<Trabajador> cargarTablaTrabajadorCapacitacionAgregar(int id_Capacitacion) throws ParseException {
+        List<Trabajador> trabajador = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql1 = "SET @id_capacitacion:=?";
+        String sql = "SELECT * FROM `view_capacitacion_trabajadores`";
+
+        try {
+            ps = con.prepareStatement(sql1);
+            ps.setInt(1, id_Capacitacion);
+            ps.executeUpdate();
+
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Trabajador tbr = new Trabajador();
+                tbr.setFolio_Trabajador(rs.getString("Folio_Trabajador"));
+                tbr.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
+                trabajador.add(tbr);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al cargar tabla trabajador: " + e);
+        }
+        return trabajador;
+    }
+
+    public static List<Trabajador> buscarTablaTrabajadorCapacitacionAgregar(int id_Capacitacion, String texto) throws ParseException {
+        List<Trabajador> trabajador = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql1 = "SET @id_capacitacion:=?";
+        String sql = "SELECT * FROM `view_capacitacion_trabajadores`"
+                + "WHERE Folio_Trabajador LIKE '%" + texto + "%'"
+                + "OR Nombre_Trabajador LIKE '%" + texto + "%'"
+                + "ORDER BY Folio_Trabajador ASC";
+
+        try {
+            ps = con.prepareStatement(sql1);
+            ps.setInt(1, id_Capacitacion);
+            ps.executeUpdate();
+
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Trabajador tbr = new Trabajador();
+                tbr.setFolio_Trabajador(rs.getString("Folio_Trabajador"));
+                tbr.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
+                trabajador.add(tbr);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al cargar tabla trabajador: " + e);
+        }
+        return trabajador;
+    }
+
     public static List<Trabajador> buscarTablaTrabajador(String texto) throws ParseException {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();

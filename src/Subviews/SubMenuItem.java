@@ -50,9 +50,9 @@ public class SubMenuItem extends javax.swing.JPanel {
         if (act != null) {
             this.act = act;
         }
-        this.setSize(new Dimension(Integer.MAX_VALUE, 49));
-        this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 47));
-        this.setMinimumSize(new Dimension(Integer.MAX_VALUE, 47));
+        this.setSize(new Dimension(Integer.MAX_VALUE, 50));
+        this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
+        this.setMinimumSize(new Dimension(Integer.MAX_VALUE, 50));
     }
 
     @SuppressWarnings("unchecked")
@@ -220,7 +220,7 @@ public class SubMenuItem extends javax.swing.JPanel {
     private void formMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMousePressed
         if (showing) {
             hideMenu();
-            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 49));
+            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
         } else {
             this.setMaximumSize(new Dimension(Integer.MAX_VALUE, jTable_Trabajadores_Supervisor.getHeight() + 95));
             showMenu();

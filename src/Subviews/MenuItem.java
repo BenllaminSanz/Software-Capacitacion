@@ -47,11 +47,11 @@ public class MenuItem extends javax.swing.JPanel {
         setLabel(lbDiferencia, String.valueOf(diferencia));
         setDiferenciaColor(lbDiferencia, diferencia);
         setLabel(lbPlantilla, String.valueOf(plantilla));
-        setLabel(lbA, String.valueOf(A));
-        setLabel(lbB, String.valueOf(B));
-        setLabel(lbC, String.valueOf(C));
-        setLabel(lbD, String.valueOf(D));
-        setLabel(lbLV, String.valueOf(LV));
+        setNegrita(lbA, A);
+        setNegrita(lbB, B);
+        setNegrita(lbC, C);
+        setNegrita(lbD, D);
+        setNegrita(lbLV, LV);
         if (act != null) {
             this.act = act;
         }
@@ -221,6 +221,7 @@ public class MenuItem extends javax.swing.JPanel {
         new Thread(() -> {
             for (int i = 0; i < subMenu.size(); i++) {
                 sleep();
+                setBackground(new Color(113, 159, 113));
                 subMenu.get(i).setVisible(true);
                 Icon.setIcon(iconDown);
             }
@@ -234,6 +235,7 @@ public class MenuItem extends javax.swing.JPanel {
         new Thread(() -> {
             for (int i = subMenu.size() - 1; i >= 0; i--) {
                 sleep();
+                setBackground(new Color(242, 242, 242));
                 subMenu.get(i).setVisible(false);
                 subMenu.get(i).hideMenu();
                 Icon.setIcon(iconRigth);
@@ -261,10 +263,20 @@ public class MenuItem extends javax.swing.JPanel {
             label.setFont(label.getFont().deriveFont(Font.BOLD));
         } else if (diferencia < 0) {
             label.setFont(label.getFont().deriveFont(Font.BOLD));
-            label.setForeground(Color.RED);;
+            label.setForeground(Color.RED);
         } else {
             label.setFont(label.getFont().deriveFont(Font.BOLD));
             label.setForeground(new Color(0, 153, 0));
+        }
+    }
+
+    private void setNegrita(JLabel label, int turno) {
+        if (turno > 0) {
+            label.setText(String.valueOf(turno));
+            label.setFont(label.getFont().deriveFont(Font.BOLD));
+            label.setHorizontalAlignment(SwingConstants.CENTER);
+        } else {
+            setLabel(label, String.valueOf(turno));
         }
     }
 
