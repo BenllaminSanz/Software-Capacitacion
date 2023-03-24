@@ -83,7 +83,4 @@ public class Capacitacion {
     public void setAsistencia(int asistencia) {
         this.asistencia = asistencia;
     }
-    
-    
-
 }

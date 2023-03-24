@@ -118,7 +118,7 @@ public class Generator_PDF extends Conexion {
             PdfWriter.getInstance(doc,
                     new FileOutputStream("//sum-yec-san/Publico/Capacitacion/ListaBajasTrabajadores_" + fecha + ".pdf"));
             doc.setPageSize(PageSize.LETTER.rotate());
-            doc.setMargins(65, 50, 50, 50);
+            doc.setMargins(50, 50, 50, 50);
             doc.open();
 
             float[] relativeWidths = {1F, 2F, 0.8F, 1F, 1F, 1F, 1F, 1F, 1F, 1F, 1F};
@@ -155,7 +155,7 @@ public class Generator_PDF extends Conexion {
         SimpleDateFormat formatFecha = new SimpleDateFormat("dd-MM-yyyy");
         String FechaS = formatFecha.format(fecha);
         try (Connection con = conn.getConnection()) {
-            PdfWriter writer = PdfWriter.getInstance(doc, new FileOutputStream("//sum-yec-san/Publico/Capacitacion/LBU_Operativo" + FechaS + ".pdf"));
+            PdfWriter writer = PdfWriter.getInstance(doc, new FileOutputStream("//sum-yec-san/Publico/Capacitacion/LBU_Operativo_" + FechaS + ".pdf"));
             doc.setPageSize(PageSize.LETTER.rotate());
             doc.setMargins(20, 20, 20, 20);
             doc.open();
@@ -596,7 +596,7 @@ public class Generator_PDF extends Conexion {
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {
-                doc.add(new Phrase("Área: "+rs.getString("Nombre_Area")+"Turno: " + rs.getString("Nombre_Turno"), font));
+                doc.add(new Phrase("Área: "+rs.getString("Nombre_Area")+", Turno: " + rs.getString("Nombre_Turno"), font));
 
                 PreparedStatement psV = con.prepareStatement("SET @id_turno:=?");
                 psV.setInt(1, rs.getInt("idTurno"));

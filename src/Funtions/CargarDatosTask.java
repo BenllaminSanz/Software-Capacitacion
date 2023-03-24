@@ -66,6 +66,7 @@ public class CargarDatosTask extends SwingWorker<Void, MenuItem> {
 
     protected SubMenuItem createSubMenuItem(Puesto puesto, int supervisorId) {
         return new SubMenuItem(puesto.getNombre_Puesto(),
+                puesto.getNombre_Puesto_Ingles(),
                 puesto.getPropuesto_Turno(),
                 puesto.getDiferencia_Trabajadores(),
                 puesto.getPlantilla_Trabajadores(),

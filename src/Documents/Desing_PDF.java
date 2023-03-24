@@ -129,7 +129,7 @@ public class Desing_PDF {
         font1.setSize(10);
 
         // Agregar celda de encabezado
-        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto"), font1, color, 2);
+        PdfPCell headerCell = createHeaderCell(rs1.getString("Nombre_Puesto")+"\n"+rs1.getString("Nombre_Puesto_Ingles"), font1, color, 2);
         tablaPuesto.addCell(headerCell);
         tablaPuesto.addCell(createHeaderCell("Propuesto", font1, color, 1));
         tablaPuesto.addCell(createHeaderCell("Diferencia", font1, color, 1));
@@ -204,7 +204,7 @@ public class Desing_PDF {
         font1.setSize(10);
 
         // Agregar celda de encabezado
-        PdfPCell headerCell = createHeaderCell(rs1.getString("Puesto"), font1, color, 2);
+        PdfPCell headerCell = createHeaderCell(rs1.getString("Puesto")+" / "+rs1.getString("Puesto_Ingles"), font1, color, 2);
         tablaPuesto.addCell(headerCell);
         return tablaPuesto;
     }

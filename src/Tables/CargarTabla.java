@@ -353,6 +353,7 @@ public class CargarTabla {
                 Puesto tbr = new Puesto();
                 tbr.setIdPuesto(rs.getInt("idPuesto"));
                 tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
                 tbr.setPropuesto_Turno(rs.getInt("Propuesto"));
                 tbr.setDiferencia_Trabajadores(rs.getInt("Diferencia"));
                 tbr.setPlantilla_Trabajadores(rs.getInt("Plantilla"));

@@ -119,4 +119,31 @@ public class ConsultasCapacitacion extends Conexion {
             }
         }
     }
+
+    public boolean eliminar(Capacitacion mod) throws ParseException {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "DELETE FROM `sistema_capacitacion`.`capacitacion`\n"
+                + "WHERE idcapacitacion = ? and fecha_inicio = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, mod.getIdcapacitacion());
+            ps.setString(2, DateTools.StringtoMySQL(mod.getFecha_inicio()));
+            System.out.print(ps);
+            ps.execute();
+            return true;
+
+        } catch (SQLException e) {
+            System.err.println("Error en Query eliminar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+    }
 }

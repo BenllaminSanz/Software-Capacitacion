@@ -20,6 +20,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         PopMenu_Capacitacion = new javax.swing.JPopupMenu();
         AgregarCapacitacion = new javax.swing.JMenuItem();
         ModificarCapacitacion = new javax.swing.JMenuItem();
+        EliminarCapacitacion = new javax.swing.JMenuItem();
         jTabbedPane2 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
@@ -34,11 +35,17 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         btn_act2 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
 
+        AgregarCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         AgregarCapacitacion.setText("Agregar");
         PopMenu_Capacitacion.add(AgregarCapacitacion);
 
+        ModificarCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
         ModificarCapacitacion.setText("Modificar");
         PopMenu_Capacitacion.add(ModificarCapacitacion);
+
+        EliminarCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
+        EliminarCapacitacion.setText("Eliminar");
+        PopMenu_Capacitacion.add(EliminarCapacitacion);
 
         setClosable(true);
         setIconifiable(true);
@@ -202,6 +209,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JMenuItem AgregarCapacitacion;
+    public javax.swing.JMenuItem EliminarCapacitacion;
     public javax.swing.JMenuItem ModificarCapacitacion;
     public javax.swing.JPopupMenu PopMenu_Capacitacion;
     public javax.swing.JButton btn_act1;

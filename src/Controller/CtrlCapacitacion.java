@@ -5,6 +5,7 @@ import ContextController.ContextoEditarCapacitacion;
 import Funtions.QueryFuctions;
 import Funtions.ViewTools;
 import Model.Capacitacion;
+import Querys.ConsultasCapacitacion;
 import Tables.DesingTabla;
 import View.FrmAdministrador;
 import View.IFrmCapacitaciones;
@@ -18,12 +19,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
-
+    
     private final Capacitacion mod;
+    private final ConsultasCapacitacion modC;
     private final IFrmCapacitaciones frm;
     public static PreparedStatement ps = null;
     public static ResultSet rs = null;
@@ -32,20 +35,22 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
     //Relacionamos el controlador con la vista
     public CtrlCapacitacion(ContextoCapacitaciones contexto) {
         this.mod = contexto.modL;
+        this.modC = contexto.modC;
         this.frm = contexto.frmL;
         this.frmA = contexto.frame;
         this.frm.AgregarCapacitacion.addActionListener(this);
         this.frm.ModificarCapacitacion.addActionListener(this);
+        this.frm.EliminarCapacitacion.addActionListener(this);
         this.frm.jTable_Capacitaciones.getSelectionModel().addListSelectionListener(this);
         this.frm.btn_agregarArea.addActionListener(this);
         this.frm.btn_agregarPuesto.addActionListener(this);
         this.frm.btn_act1.addActionListener(this);
     }
-
+    
     void iniciar() throws ParseException {
         DesingTablas();
     }
-
+    
     @Override
     public void actionPerformed(ActionEvent e) {
         List<Object> validSourcesAgregarCapacitacion = Arrays.asList(frm.AgregarCapacitacion, frm.btn_agregarArea);
@@ -60,7 +65,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                 Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-
+        
         List<Object> validSourcesModificarCapacitacion = Arrays.asList(frm.ModificarCapacitacion);
         if (validSourcesModificarCapacitacion.contains(e.getSource())) {
             try {
@@ -77,6 +82,26 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
             }
         }
         
+        if (e.getSource() == frm.EliminarCapacitacion) {
+            try {
+                String cap = frm.jTable_Capacitaciones.getValueAt(
+                        frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
+                String fi = frm.jTable_Capacitaciones.getValueAt(
+                        frm.jTable_Capacitaciones.getSelectedRow(), 2).toString();
+                String folio = QueryFuctions.Capturar("capacitacion", "idcapacitacion", "nombre_capacitacion", cap);
+                mod.setIdcapacitacion(Integer.parseInt(folio));
+                mod.setFecha_inicio(fi);
+                int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Capacitacion?");
+                if (option == JOptionPane.OK_OPTION) {
+                    if (modC.eliminar(mod)) {
+                        JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
+                    }
+                }
+            } catch (SQLException | ParseException ex) {
+                Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        
         List<Object> validSourcesActualizar = Arrays.asList(frm.btn_act1);
         if (validSourcesActualizar.contains(e.getSource())) {
             try {
@@ -86,18 +111,18 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
             }
         }
     }
-
+    
     public void DesingTablas() throws ParseException {
-            DesingTabla.disignCapacitacion(frm);
+        DesingTabla.disignCapacitacion(frm);
     }
-
+    
     @Override
     public void valueChanged(ListSelectionEvent e) {
         if (frm.jTable_Capacitaciones.getSelectedRow() >= 0
                 && frm.jTable_Capacitaciones.getSelectedRow() < frm.jTable_Capacitaciones.getRowCount()) {
             String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                     frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-
+            
             try {
                 int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
                 DesingTabla.disignTrabajadorCapacitacion(frm, idCapacitacion);
