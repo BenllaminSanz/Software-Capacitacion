@@ -1,3 +1,5 @@
+//Contexto de las clases que se instancian para el controlado la ventana 
+//Capacitacion Trabajador, que agrega a los trabajadores en un Capacitación
 package ContextController;
 
 import Model.Capacitacion;

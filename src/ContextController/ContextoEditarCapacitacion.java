@@ -1,3 +1,4 @@
+//Contexto de las clases que se instancian para el controlado la ventana Editar Capacitacion
 package ContextController;
 
 import Model.Capacitacion;

@@ -34,21 +34,21 @@ public class DesingTabla {
 
         TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
         colum.getColumn(0).setPreferredWidth(60);
-        colum.getColumn(1).setCellRenderer(createTooltipRenderer());
         colum.getColumn(1).setPreferredWidth(200);
-        colum.getColumn(2).setCellRenderer(createTooltipRenderer());
         colum.getColumn(2).setPreferredWidth(170);
-        colum.getColumn(3).setCellRenderer(createTooltipRenderer());
         colum.getColumn(3).setPreferredWidth(170);
         colum.getColumn(4).setPreferredWidth(100);
-        colum.getColumn(5).setCellRenderer(createTooltipRenderer());
         colum.getColumn(5).setPreferredWidth(200);
-        colum.getColumn(6).setCellRenderer(createTooltipRenderer());
         colum.getColumn(6).setPreferredWidth(100);
         colum.getColumn(7).setPreferredWidth(70);
-        colum.getColumn(8).setCellRenderer(createTooltipRenderer());
         colum.getColumn(8).setPreferredWidth(200);
         colum.getColumn(9).setPreferredWidth(60);
+
+//        // Establece el renderizador personalizado en todas las columnas
+//        for (int i = 0; i < frm.jTable_Trabajadores.getColumnCount(); i++) {
+//            colum.getColumn(i).setCellRenderer(
+//                    new TrabajadorTableCellRenderer());
+//        }
 
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
         frm.jTable_Trabajadores.setRowSorter(sorter);

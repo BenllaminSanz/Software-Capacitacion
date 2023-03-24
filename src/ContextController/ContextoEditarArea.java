@@ -1,3 +1,4 @@
+//Contexto de las clases que se instancian para el controlado la ventana EditarArea
 package ContextController;
 
 import Model.Area;

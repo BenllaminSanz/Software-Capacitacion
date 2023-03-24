@@ -151,7 +151,7 @@ public class CtrlLBUGeneral implements ActionListener {
                 frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
-        
+
         if (e.getSource() == frm.itemRptSup_PDF) {
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
@@ -203,9 +203,11 @@ public class CtrlLBUGeneral implements ActionListener {
                     frm.lbDiferencia.setFont(new Font(null, Font.BOLD, 12));
                 } else if (rs.getInt("Total_D") < 0) {
                     frm.lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
+                    frm.lbDiferencia.setFont(new Font(null, Font.BOLD, 12));
                     frm.lbDiferencia.setForeground(Color.red);
                 } else {
                     frm.lbDiferencia.setText(String.valueOf(rs.getInt("Total_D")));
+                    frm.lbDiferencia.setFont(new Font(null, Font.BOLD, 12));
                     frm.lbDiferencia.setForeground(new Color(0, 153, 0));
                 }
                 frm.lbPlantilla.setText(String.valueOf(rs.getInt("Total_Pl")));

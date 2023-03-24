@@ -55,13 +55,14 @@ public class CtrlAdministrador implements ActionListener {
         this.frame.itm_AreasPuestos.addActionListener(this);
     }
 
+    //Metodo de Arranque
     public void iniciar() {
-        //Metodos de UI
+        //Metodos para gestionar la UI (Interfaz de Usuario)
         setLookAndFeel();
         setLogo();
         setWindowProperties();
 
-        //Funciones de arranque
+        //Funciones que se ejecutan al inicar la ventana
         cambioTurnoFecha();
     }
 
@@ -111,23 +112,28 @@ public class CtrlAdministrador implements ActionListener {
             }
         }
 
-        //Accion para los botones que abren la ventana LBU
+        //Accion para los botones que abren la ventana LBU Operativo
         List<Object> validSourcesLBU = Arrays.asList(frame.btn_LBU, frame.itm_LBU);
         if (validSourcesLBU.contains(e.getSource())) {
             String x = IFrmLBU.x;
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
-                ContextoLBU contextoLBU = new ContextoLBU(frame);
-                CtrlLBUGeneral ctrl = new CtrlLBUGeneral(contextoLBU);
-                ctrl.iniciar();
-                ViewTools.Centrar(frame, contextoLBU.frmL);
-                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                try {
+                    ContextoLBU contextoLBU = new ContextoLBU(frame);
+                    CtrlLBUGeneral ctrl = new CtrlLBUGeneral(contextoLBU);
+                    ctrl.iniciar();
+                    ViewTools.Centrar(frame, contextoLBU.frmL);
+                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+                } catch (Exception ex) {
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
+                            "Error al llamar al controlador LBU: ", ex);
+                }
             } else {
                 frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
 
-        //Accion para los botones que abren la ventana LBU
+        //Accion para los botones que abren la ventana Capacitaciones
         List<Object> validSourcesCapacitaciones = Arrays.asList(frame.btn_Capacitaciones);
         if (validSourcesCapacitaciones.contains(e.getSource())) {
             String x = IFrmCapacitaciones.x;
@@ -140,14 +146,15 @@ public class CtrlAdministrador implements ActionListener {
                     ViewTools.Centrar(frame, contextoCapacitaciones.frmL);
                     frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
-                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
+                            "Error al llamar al controlador Capacitaciones", ex);
                 }
             } else {
                 frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
 
-        //Botón para inicar el cambio de turno
+        //Botón para inicar funcion del cambio de turno
         if (e.getSource() == frame.itm_CmbTurnos) {
             try {
                 cambioTurnoManual();
@@ -177,7 +184,7 @@ public class CtrlAdministrador implements ActionListener {
         }
     }
 
-    //Metodo par ael cambio de turno de forma manual
+    //Metodo par el cambio de turno de forma manual
     private void cambioTurnoManual() throws SQLException {
         LocalDateTime fechaActual = LocalDateTime.now();
         int mesActual = fechaActual.getMonthValue();
@@ -191,14 +198,15 @@ public class CtrlAdministrador implements ActionListener {
         if (opcion == JOptionPane.YES_OPTION) {
             cambiarTurnos();
         }
-
     }
 
-    //Metodo paraa cambiar los turnos de los trabajadores en la base de datos
+    //Metodo para cambiar los turnos de los trabajadores en la base de datos
+    //Este llama a la funcion cambiar_turnos creada en la base de datos
     private void cambiarTurnos() {
-        try (Connection conn = new Conexion().getConnection(); PreparedStatement stmt = conn.prepareStatement(
-                "{CALL sistema_capacitacion.cambiar_turnos()}")) {
-            stmt.execute();
+        try {
+            Connection conn = new Conexion().getConnection();
+            PreparedStatement ps = conn.prepareStatement("{CALL sistema_capacitacion.cambiar_turnos()}");
+            ps.execute();
             JOptionPane.showMessageDialog(frame, "Cambio exitoso de turno", "Información",
                     JOptionPane.INFORMATION_MESSAGE);
             Logger.getLogger(getClass().getName()).log(Level.INFO, "Cambio Exitoso de Turno");
@@ -221,7 +229,7 @@ public class CtrlAdministrador implements ActionListener {
         }
     }
 
-    //Metodo para proporcionarle el logo a la vista
+    //Metodo para proporcionarle el logo al label
     private void setLogo() {
         ImageIcon logo = new ImageIcon(ClassLoader.getSystemResource("Images/LogoParkdale.png"));
         Icon icon = new ImageIcon(logo.getImage().getScaledInstance(

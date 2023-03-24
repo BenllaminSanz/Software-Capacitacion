@@ -40,11 +40,11 @@ public class SubMenuItem extends javax.swing.JPanel {
         setLabel(lbDiferencia, String.valueOf(diferencia));
         setDiferenciaColor(lbDiferencia, diferencia);
         setLabel(lbPlantilla, String.valueOf(plantilla));
-        setLabel(lbA, String.valueOf(A));
-        setLabel(lbB, String.valueOf(B));
-        setLabel(lbC, String.valueOf(C));
-        setLabel(lbD, String.valueOf(D));
-        setLabel(lbLV, String.valueOf(LV));
+        setNegrita(lbA, A);
+        setNegrita(lbB, B);
+        setNegrita(lbC, C);
+        setNegrita(lbD, D);
+        setNegrita(lbLV, LV);
 
         DesingTabla.disignLBUTrabajadorArea(this, Sup, Pt);
         if (act != null) {
@@ -278,7 +278,16 @@ public class SubMenuItem extends javax.swing.JPanel {
             label.setForeground(new Color(0, 153, 0));
         }
     }
-
+    
+    private void setNegrita(JLabel label, int turno) {
+        if (turno > 0) {
+            label.setText(String.valueOf(turno));
+            label.setFont(label.getFont().deriveFont(Font.BOLD));
+            label.setHorizontalAlignment(SwingConstants.CENTER);
+        } else {
+            setLabel(label, String.valueOf(turno));
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JLabel Icon;

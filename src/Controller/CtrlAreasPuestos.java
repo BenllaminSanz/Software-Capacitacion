@@ -1,3 +1,7 @@
+//Controlador de la ventana Areas y Puestos
+//Recibe la estructura grafica de Frame AreasPuestos
+/*Esta vista permite gestionar las Areas que existen en la empresa, asi 
+tambien adminitrar los puestos asignados a cada uno de ellas*/
 package Controller;
 
 import ContextController.ContextoAreasPuestos;
@@ -33,6 +37,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
     private final IFrmAreasPuestos frame_AreaPuestos;
     private final FrmAdministrador frmA;
 
+    //Relación Controlador-Vista
     public CtrlAreasPuestos(ContextoAreasPuestos contexto) {
         this.modelo_Area = contexto.mod;
         this.consultas_Area = contexto.modC;
@@ -53,16 +58,19 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         this.frame_AreaPuestos.jTable_Areas.getSelectionModel().addListSelectionListener(this);
     }
 
+    //Metodo de Arranque
     public void iniciar() throws ParseException {
+        //Metodos para gestionar la UI (Interfaz de Usuario)
         setWindowProperties();
+
+        //Modelos para las Tablas
         DesingTabla.disignAreas(frame_AreaPuestos);
     }
 
-
     @Override
     public void actionPerformed(ActionEvent e) {
+        //Accion para los botones que abren la ventana de agregar Area
         List<Object> validSourcesAgregarArea = Arrays.asList(frame_AreaPuestos.btn_agregarArea, frame_AreaPuestos.ItemAgregarA);
-        //Abre la ventana para modificar el trabajador seleccionado
         if (validSourcesAgregarArea.contains(e.getSource())) {
             try {
                 String txtBoton = "Guardar";
@@ -76,7 +84,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             }
         }
 
-        //Abre la ventana para modificar el trabajador seleccionado
+        //Accion para los botones que abren la ventana de modificar Area
         if (e.getSource() == frame_AreaPuestos.ItemModificarA) {
             try {
                 String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
@@ -93,7 +101,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             }
         }
 
-        //Abre la ventana para modificar el trabajador seleccionado
+        //Accion para los botones que eliminan un Area
         if (e.getSource() == frame_AreaPuestos.ItemEliminarA) {
             try {
                 String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
@@ -110,12 +118,13 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                     }
                 }
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE,
+                        "Error al ejecutar la eliminacion del Area", ex);
             }
         }
 
+        //Accion para los botones que abren la ventana agregar Puesto
         List<Object> validSourcesAgregarPuesto = Arrays.asList(frame_AreaPuestos.btn_agregarPuesto, frame_AreaPuestos.ItemAgregarP);
-        //Abre la ventana para modificar el trabajador seleccionado
         if (validSourcesAgregarPuesto.contains(e.getSource())) {
             try {
                 String txtBoton = "Guardar";
@@ -129,7 +138,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             }
         }
 
-        //Abre la ventana para modificar el trabajador seleccionado
+        //Accion para los botones que abren la ventana modificar Puesto
         if (e.getSource() == frame_AreaPuestos.ItemModificarP) {
             try {
                 String Puesto = frame_AreaPuestos.jTable_Puestos.getValueAt(
@@ -146,7 +155,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             }
         }
 
-        //Abre la ventana para modificar el trabajador seleccionado
+        //Accion para los botones que eliminan un Puesto
         if (e.getSource() == frame_AreaPuestos.ItemEliminarP) {
             try {
                 String Puesto = frame_AreaPuestos.jTable_Puestos.getValueAt(
@@ -162,22 +171,36 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                     }
                 }
             } catch (SQLException ex) {
-                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE,
+                        "Error al ejecutar eliminacion del Puesto", ex);
             }
         }
 
-        List<Object> validSourcesActualizar = Arrays.asList(frame_AreaPuestos.btn_act1);
-        if (validSourcesActualizar.contains(e.getSource())) {
+        //Accion para los botones que actualizan la tabla Areas
+        List<Object> validSourcesActualizarArea = Arrays.asList(frame_AreaPuestos.btn_act1);
+        if (validSourcesActualizarArea.contains(e.getSource())) {
             try {
                 DesingTabla.disignAreas(frame_AreaPuestos);
             } catch (ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+
+        //Accion para los botones que actualizan la tabla Puestos
+        List<Object> validSourcesActualizarPuesto = Arrays.asList(frame_AreaPuestos.btn_act2);
+        if (validSourcesActualizarPuesto.contains(e.getSource())) {
+            try {
+                String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
+                        frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
+                int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area));
+                DesingTabla.disignPuestosArea(frame_AreaPuestos, idArea);
+            } catch (ParseException | SQLException ex) {
+                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
     }
 
     private void setWindowProperties() {
-        frame_AreaPuestos.setResizable(false);
         frame_AreaPuestos.setTitle("Área y Puestos");
         frame_AreaPuestos.setSize(710, 615);
     }

@@ -2,7 +2,6 @@
 package Tables;
 
 import Model.Trabajador;
-import java.awt.Color;
 import java.util.List;
 import java.util.ArrayList;
 import javax.swing.table.AbstractTableModel;
@@ -63,17 +62,5 @@ public class TableTrabajador extends AbstractTableModel {
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
         return false;
-    }
-
-    public Color getRowColor(int rowIndex) {
-        String status = trabajador.get(rowIndex).getStatus_Trabajador();
-        switch (status) {
-            case "Activo":
-                return Color.GREEN;
-            case "Inactivo":
-                return Color.RED;
-            default:
-                return Color.WHITE;
-        }
     }
 }
