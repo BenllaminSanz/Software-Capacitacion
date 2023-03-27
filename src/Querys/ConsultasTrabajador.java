@@ -249,7 +249,7 @@ public class ConsultasTrabajador extends Conexion {
                 + "`RFC_Trabajador`,\n"
                 + "`IMSS_Trabajador`,\n"
                 + "`Email_Trabajador`,\n"
-                + "`Teléfono_Trabajador`\n"
+                + "`Teléfono_Trabajador`)\n"
                 + "VALUES (?,?,?,?,?,?,?,?,?,?)";
 
         String consulta = "SELECT `trabajador`.`Folio_Trabajador`"

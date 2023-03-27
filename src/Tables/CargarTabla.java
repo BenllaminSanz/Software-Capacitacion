@@ -10,6 +10,9 @@ import Model.LBU;
 import Model.Puesto;
 import Model.Supervisor;
 import Model.Trabajador;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -19,6 +22,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class CargarTabla {
 
@@ -34,7 +40,6 @@ public class CargarTabla {
         String sql = "SELECT * FROM sistema_capacitacion.view_trabajador ORDER BY Folio_Trabajador";
 
         try {
-
             ps = con.prepareStatement(sql);
             rs = ps.executeQuery();
 
@@ -436,7 +441,7 @@ public class CargarTabla {
         List<Capacitacion> cap = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        String sql = "SELECT * FROM capacitacion";
+        String sql = "SELECT * FROM sistema_capacitacion.capacitacion ORDER BY fecha_inicio DESC";
 
         try {
             ps = con.prepareStatement(sql);
@@ -470,7 +475,9 @@ public class CargarTabla {
         Connection con = conn.getConnection();
 
         String sql1 = "SET @id_capacitacion:=?";
-        String sql = "SELECT * FROM `view_capacitacion_trabajadores`";
+        String sql = "SELECT * FROM trabajador t\n"
+                + "LEFT JOIN capacitacion_trabajador ct ON t.Folio_Trabajador = ct.trabajador_Folio_Trabajador\n"
+                + "WHERE ct.trabajador_Folio_Trabajador IS NULL ORDER BY Folio_Trabajador DESC";
 
         try {
             ps = con.prepareStatement(sql1);
@@ -497,10 +504,11 @@ public class CargarTabla {
         Connection con = conn.getConnection();
 
         String sql1 = "SET @id_capacitacion:=?";
-        String sql = "SELECT * FROM `view_capacitacion_trabajadores`"
+        String sql = "SELECT * FROM trabajador t\n"
+                + "LEFT JOIN capacitacion_trabajador ct ON t.Folio_Trabajador = ct.trabajador_Folio_Trabajador\n"
                 + "WHERE Folio_Trabajador LIKE '%" + texto + "%'"
                 + "OR Nombre_Trabajador LIKE '%" + texto + "%'"
-                + "ORDER BY Folio_Trabajador ASC";
+                + "AND ct.trabajador_Folio_Trabajador IS NULL ORDER BY Folio_Trabajador DESC";
 
         try {
             ps = con.prepareStatement(sql1);
@@ -745,5 +753,32 @@ public class CargarTabla {
             }
         }
         return null;
+    }
+
+    public static void cargar() {
+        String sql = "INSERT INTO `sistema_capacitacion`.`certificado` (`nombre_certificacion`) VALUES(?)";
+        Connection con = conn.getConnection();
+        try {
+            FileInputStream file = new FileInputStream(new File("Y:\\Capacitacion\\Benjamin\\certification.xlsx"));
+            XSSFWorkbook wb = new XSSFWorkbook(file);
+            XSSFSheet hoja = wb.getSheetAt(2);
+
+            int numFilas = hoja.getLastRowNum();
+            System.out.println("Filas: "+numFilas);
+
+            // a inicia en 0 por que no hay encabezados
+            // Nota: si se agregan encabezados el valor de a seria 1
+            for (int a = 0; a <= numFilas; a++) {
+                Row fila = hoja.getRow(a);
+
+                ps = con.prepareStatement(sql);
+                ps.setString(1, fila.getCell(2).getStringCellValue());
+                System.out.println(ps);
+                ps.execute();
+            }
+        } catch (IOException | SQLException ex) {
+            System.err.println(ex);
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+        }
     }
 }

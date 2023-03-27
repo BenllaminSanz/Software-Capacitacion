@@ -363,7 +363,6 @@ public class DesingTabla {
         colum.getColumn(0).setPreferredWidth(60);
         colum.getColumn(1).setPreferredWidth(200);
 
-        frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
     }
 

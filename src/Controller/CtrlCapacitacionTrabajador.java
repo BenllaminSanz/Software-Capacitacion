@@ -13,6 +13,8 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
@@ -54,11 +56,18 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
         }
 
         if (e.getSource() == frm.item_AgregarTrabajadorCapacitacion) {
-            String cap = frm.jTable_Trabajadores.getValueAt(
-                        frm.jTable_Trabajadores.getSelectedRow(), 0).toString();
-            modT.setFolio_Trabajador(cap);
+//            String cap = frm.jTable_Trabajadores.getValueAt(
+//                    frm.jTable_Trabajadores.getSelectedRow(), 0).toString();
+//            modT.setFolio_Trabajador(cap);
+            int[] selectedRows = frm.jTable_Trabajadores.getSelectedRows();
+            List<String> rows = new ArrayList<>();
+
+            for (int i = 0; i < selectedRows.length; i++) {
+                String cap = frm.jTable_Trabajadores.getValueAt(selectedRows[i], 0).toString();
+                rows.add(cap);
+            }
             int id = modC.getIdcapacitacion();
-            if (modCC.registrarTrabajador(modC, modT)) {
+            if (modCC.registrarTrabajador(modC, rows)) {
                 try {
                     DesingTabla.desingTrabajadorCapacitacionAgregar(frm, id);
                 } catch (ParseException ex) {

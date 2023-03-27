@@ -18,38 +18,38 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
-public class CargarExcelTrabajador extends Conexion{
+public class CargarExcelTrabajador {
 
-    public static void main(String[] args) throws IOException, SQLException, ParseException {
-        cargar4();
+    public static PreparedStatement ps = null;
+
+    public static ResultSet rs = null;
+    public static Conexion conn = new Conexion();
+
+    public static void main(String[] args) {
+        cargar();
     }
 
-    public static void cargar() throws IOException, SQLException, ParseException {
-        Conexion con = new Conexion();
-        PreparedStatement ps;
+    public static void cargar() {
+        String sql = "INSERT INTO `certificado` (`nombre_certificado`) VALUES(?)";
+        try(Connection con = conn.getConnection();){
+            
+            FileInputStream file = new FileInputStream(new File("Y:\\Capacitacion\\Benjamin\\certification.xlsx"));
 
-            String sql = "INSERT INTO `certificacion` (`Nombre_Certificacion`) VALUES(?)";
-        try {
-            try (Connection conn = con.getConnection()) {
-                FileInputStream file = new FileInputStream(
-                        new File("Y:\\Capacitacion\\Benjamin\\Treinning.xlsx"));
-                
-                XSSFWorkbook wb = new XSSFWorkbook(file);
-                XSSFSheet hoja = wb.getSheetAt(1);
-                
-                int numFilas = hoja.getLastRowNum();
-                
-                //a inicia en 0 por que no hay encabezados
-                //Nota: si se agregan encabezados el valor de a seria 1
-                for (int a = 0; a <= numFilas; a++) {
-                    Row fila = hoja.getRow(a);
-                    
-                    ps = conn.prepareStatement(sql);
-                    ps.setString(1,fila.getCell(3).getStringCellValue());
-                    ps.execute();
-                }
+            XSSFWorkbook wb = new XSSFWorkbook(file);
+            XSSFSheet hoja = wb.getSheetAt(2);
+
+            int numFilas = hoja.getLastRowNum();
+
+            // a inicia en 0 por que no hay encabezados
+            // Nota: si se agregan encabezados el valor de a seria 1
+            for (int a = 0; a <= numFilas; a++) {
+                Row fila = hoja.getRow(a);
+
+                ps = con.prepareStatement(sql);
+                ps.setString(1, fila.getCell(3).getStringCellValue());
+                ps.execute();
             }
-        } catch (FileNotFoundException ex) {
+        } catch (IOException | SQLException ex) {
             System.err.println(ex);
             Logger.getLogger(CargarExcelTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -174,7 +174,7 @@ public class CargarExcelTrabajador extends Conexion{
             Logger.getLogger(CargarExcelTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
-    
+
     public static void cargar4() throws IOException, SQLException, ParseException {
 
         Conexion con = new Conexion();
@@ -210,6 +210,42 @@ public class CargarExcelTrabajador extends Conexion{
         } catch (FileNotFoundException ex) {
             System.err.println(ex);
             Logger.getLogger(CargarExcelTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
+
+    public static void cargar5() throws IOException, SQLException, ParseException {
+
+        Conexion con = new Conexion();
+        PreparedStatement ps;
+        ResultSet rs = null;
+
+        String sql = "INSERT INTO `certificacion`(`nombre_certificacion`)"
+                + "VALUES (?);";
+
+        try {
+            Connection conn = con.getConnection();
+            FileInputStream file = new FileInputStream(
+                    new File("\\sum-yec-san\\Publico\\Capacitacion\\Benjamin\\certification.xlsx"));
+
+            XSSFWorkbook wb = new XSSFWorkbook(file);
+            XSSFSheet hoja = wb.getSheetAt(2);
+
+            int numFilas = hoja.getLastRowNum();
+
+            //a inicia en 0 por que no hay encabezados
+            //Nota: si se agregan encabezados el valor de a seria 1
+            for (int a = 0; a <= numFilas; a++) {
+                Row fila = hoja.getRow(a);
+
+                ps = conn.prepareStatement(sql);
+                ps.setString(1, fila.getCell(2).getStringCellValue());
+
+                ps.execute();
+            }
+        } catch (FileNotFoundException ex) {
+            System.err.println(ex);
+            Logger.getLogger(CargarExcelTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
         }
     }
 

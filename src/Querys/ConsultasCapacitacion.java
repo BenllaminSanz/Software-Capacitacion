@@ -8,6 +8,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -150,7 +151,7 @@ public class ConsultasCapacitacion extends Conexion {
         }
     }
 
-    public boolean registrarTrabajador(Capacitacion modC, Trabajador modT) {
+    public boolean registrarTrabajador(Capacitacion modC, List<String> tbr) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -161,11 +162,12 @@ public class ConsultasCapacitacion extends Conexion {
                 + "(?,?);";
 
         try {
-            ps = con.prepareStatement(sql);
-            ps.setInt(1, modC.getIdcapacitacion());
-            System.out.print(modC.getIdcapacitacion());
-            ps.setString(2, modT.getFolio_Trabajador());
-            ps.execute();
+            for (String value: tbr) {
+                ps = con.prepareStatement(sql);
+                ps.setInt(1, modC.getIdcapacitacion());
+                ps.setString(2, value);
+                ps.execute();
+            }
             return true;
         } catch (SQLException ex) {
             Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);

@@ -148,6 +148,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
                         frame_Trabajador.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } catch (IOException | SQLException | ParseException | InvalidFormatException ex) {
+                    frame_Trabajador.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
                             "Error en el metodo cargarExcel: ", ex);
                 }
