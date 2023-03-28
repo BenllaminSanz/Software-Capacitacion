@@ -63,7 +63,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
 
         btn_Capacitaciones.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_Capacitaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCertifycate.png"))); // NOI18N
-        btn_Capacitaciones.setText("Capacitaciónes");
+        btn_Capacitaciones.setText("Capacitaciónes ");
         btn_Capacitaciones.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_Capacitaciones.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         Panel_Botones.add(btn_Capacitaciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 15, 150, 45));

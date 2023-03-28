@@ -24,6 +24,10 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         PopMenu_TrabajadorCapacitacion = new javax.swing.JPopupMenu();
         item_AgregarTrabajadorCapacitacion = new javax.swing.JMenuItem();
         item_EliminarTrabajadorCapacitacion = new javax.swing.JMenuItem();
+        PorMenu_Certificado = new javax.swing.JPopupMenu();
+        ItemAgregarCertificado = new javax.swing.JMenuItem();
+        ItemModifcarCertificado = new javax.swing.JMenuItem();
+        Item_EliminarCertificado = new javax.swing.JMenuItem();
         jTabbedPane2 = new javax.swing.JTabbedPane();
         jPanel1 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
@@ -37,7 +41,10 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         btn_agregarPuesto = new javax.swing.JButton();
         btn_act2 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
+        jTabbedPane1 = new javax.swing.JTabbedPane();
         jPanel5 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTable_Certificaciones = new javax.swing.JTable();
 
         AgregarCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         AgregarCapacitacion.setText("Agregar");
@@ -58,6 +65,15 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         item_EliminarTrabajadorCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
         item_EliminarTrabajadorCapacitacion.setText("Eliminar");
         PopMenu_TrabajadorCapacitacion.add(item_EliminarTrabajadorCapacitacion);
+
+        ItemAgregarCertificado.setText("jMenuItem1");
+        PorMenu_Certificado.add(ItemAgregarCertificado);
+
+        ItemModifcarCertificado.setText("jMenuItem1");
+        PorMenu_Certificado.add(ItemModifcarCertificado);
+
+        Item_EliminarCertificado.setText("jMenuItem1");
+        PorMenu_Certificado.add(Item_EliminarCertificado);
 
         setClosable(true);
         setIconifiable(true);
@@ -187,34 +203,47 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
 
         jTabbedPane2.addTab("Capacitaciones", jPanel1);
 
-        jPanel5.setBorder(javax.swing.BorderFactory.createTitledBorder("Capacitaciones"));
+        jTable_Certificaciones.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {},
+                {},
+                {},
+                {}
+            },
+            new String [] {
+
+            }
+        ));
+        jScrollPane3.setViewportView(jTable_Certificaciones);
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
         jPanel5Layout.setHorizontalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 502, Short.MAX_VALUE)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(774, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 508, Short.MAX_VALUE)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 500, Short.MAX_VALUE)
+                .addContainerGap())
         );
+
+        jTabbedPane1.addTab("Certificados", jPanel5);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(485, Short.MAX_VALUE))
+            .addComponent(jTabbedPane1)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jTabbedPane1)
         );
 
         jTabbedPane2.addTab("Certificaciones", jPanel2);
@@ -241,9 +270,13 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JMenuItem AgregarCapacitacion;
     public javax.swing.JMenuItem EliminarCapacitacion;
+    private javax.swing.JMenuItem ItemAgregarCertificado;
+    private javax.swing.JMenuItem ItemModifcarCertificado;
+    private javax.swing.JMenuItem Item_EliminarCertificado;
     public javax.swing.JMenuItem ModificarCapacitacion;
     public javax.swing.JPopupMenu PopMenu_Capacitacion;
     public javax.swing.JPopupMenu PopMenu_TrabajadorCapacitacion;
+    private javax.swing.JPopupMenu PorMenu_Certificado;
     public javax.swing.JButton btn_act1;
     public javax.swing.JButton btn_act2;
     public javax.swing.JButton btn_agregarArea;
@@ -257,8 +290,11 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTabbedPane jTabbedPane2;
     public javax.swing.JTable jTable_Capacitaciones;
+    public javax.swing.JTable jTable_Certificaciones;
     public javax.swing.JTable jTable_TrabajadoresCapacitacion;
     // End of variables declaration//GEN-END:variables
 }

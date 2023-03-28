@@ -1,7 +1,6 @@
 package Controller;
 
 import Documents.Generator_PDF;
-import Model.Bajas;
 import Model.Trabajador;
 import Subviews.IFrmVentanaFecha;
 import com.toedter.calendar.JMonthChooser;
@@ -39,10 +38,10 @@ public class CtrlListaTrabajadores implements ActionListener {
         Calendar date = Calendar.getInstance();
         date.setTime(fecha);
         if (title.equals("Listar Nuevos Trabajadores")) {
-            frm.dc_fecha.setCalendar(date);
+            frm.dc_fecha_Inicio.setCalendar(date);
             frm.dc_Mes.setVisible(false);
         } else if (title.equals("Listar Bajas de Trabajadores")) {
-            frm.dc_fecha.setVisible(false);
+            frm.dc_fecha_Inicio.setVisible(false);
         }
 
         frm.btn_aceptar.addActionListener(this);
@@ -54,7 +53,7 @@ public class CtrlListaTrabajadores implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == frm.btn_aceptar && title.equals("Listar Nuevos Trabajadores")) {
-            String fecha = ((JTextField) frm.dc_fecha.getDateEditor().getUiComponent()).getText();
+            String fecha = ((JTextField) frm.dc_fecha_Inicio.getDateEditor().getUiComponent()).getText();
 
             mod.setFecha_Antiguedad(fecha);
 

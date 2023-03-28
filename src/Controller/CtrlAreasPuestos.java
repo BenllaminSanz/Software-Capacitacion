@@ -13,7 +13,6 @@ import Model.Area;
 import Querys.ConsultasArea;
 import Querys.ConsultasPuesto;
 import Model.Puesto;
-import Tables.CargarTabla;
 import Tables.DesingTabla;
 import View.FrmAdministrador;
 import View.IFrmAreasPuestos;
@@ -66,7 +65,6 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
 
         //Modelos para las Tablas
         DesingTabla.disignAreas(frame_AreaPuestos);
-        CargarTabla.cargar();
     }
 
     @Override

@@ -9,12 +9,29 @@ import org.apache.poi.ss.usermodel.Cell;
 
 public class DateTools {
 
-    //Metodo para adaptar las fechas en el formato de Excel a MySQL
     public static String ExceltoMySQLfromCell(Cell cell) throws ParseException {
-        SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy");
-        SimpleDateFormat formatoSalida = new SimpleDateFormat("yyyy-MM-dd");
-        Date fecha = formatoEntrada.parse(cell.toString());
-        return formatoSalida.format(fecha);
+        if (cell == null) {
+            // Si la celda es nula, se utiliza la fecha actual
+            Calendar cal = Calendar.getInstance();
+            return new SimpleDateFormat("yyyy-MM-dd").format(cal.getTime());
+        } else {
+            SimpleDateFormat formatoEntrada1 = new SimpleDateFormat("dd/MM/yyyy");
+            SimpleDateFormat formatoEntrada2 = new SimpleDateFormat("dd-MMM-yyyy");
+            SimpleDateFormat formatoSalida = new SimpleDateFormat("yyyy-MM-dd");
+            Date fecha = null;
+
+            try {
+                fecha = formatoEntrada1.parse(cell.toString());
+            } catch (ParseException e1) {
+                try {
+                    fecha = formatoEntrada2.parse(cell.toString());
+                } catch (ParseException e2) {
+                    throw new ParseException("Formato de Fecha no soportado: " + e2.getMessage(), e2.getErrorOffset());
+                }
+            }
+
+            return formatoSalida.format(fecha);
+        }
     }
 
     //Metodo para adaptar las fechas en el formato de Excel a MySQL

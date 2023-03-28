@@ -6,8 +6,9 @@ import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 public class TableTrabajadorCapacitacion extends AbstractTableModel {
+
     private List<Trabajador> trabajador = new ArrayList<>();
-    private final String[] columnas = {"Nomina", "Nombre"};
+    private final String[] columnas = {"Nomina", "Nombre", "Estado"};
 
     public TableTrabajadorCapacitacion(List<Trabajador> tbr) {
         this.trabajador = tbr;
@@ -35,6 +36,8 @@ public class TableTrabajadorCapacitacion extends AbstractTableModel {
                 return trabajador.get(rowIndex).getFolio_Trabajador();
             case 1:
                 return trabajador.get(rowIndex).getNombre_Trabajador();
+            case 2:
+                return trabajador.get(rowIndex).getStatus_Trabajador();
         }
         return null;
     }

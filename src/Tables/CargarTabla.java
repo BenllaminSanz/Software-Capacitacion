@@ -2,9 +2,11 @@
 package Tables;
 
 import Funtions.DateTools;
+import Funtions.QueryFuctions;
 import Model.Area;
 import Model.Bajas;
 import Model.Capacitacion;
+import Model.Certificado;
 import Querys.Conexion;
 import Model.LBU;
 import Model.Puesto;
@@ -22,6 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -408,6 +411,33 @@ public class CargarTabla {
         return area;
     }
 
+    public static List<Certificado> cargarTablaCertificado() {
+        List<Certificado> certificado = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM certificado";
+
+        try {
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Certificado a = new Certificado();
+                a.setNombre_certificacion(rs.getString("Nombre_certificacion"));
+                certificado.add(a);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al cargar la tabla Certificado: " + e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return certificado;
+    }
+
     public static List<Trabajador> cargarTablaTrabajadorCapacitacion(int id_Capacitacion) {
         List<Trabajador> tbr = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -423,6 +453,7 @@ public class CargarTabla {
                 Trabajador a = new Trabajador();
                 a.setFolio_Trabajador(rs.getString("Folio_Trabajador"));
                 a.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
+                a.setStatus_Trabajador(rs.getString("status_capacitacion"));
                 tbr.add(a);
             }
         } catch (SQLException e) {
@@ -755,30 +786,53 @@ public class CargarTabla {
         return null;
     }
 
-    public static void cargar() {
-        String sql = "INSERT INTO `sistema_capacitacion`.`certificado` (`nombre_certificacion`) VALUES(?)";
-        Connection con = conn.getConnection();
-        try {
-            FileInputStream file = new FileInputStream(new File("Y:\\Capacitacion\\Benjamin\\certification.xlsx"));
-            XSSFWorkbook wb = new XSSFWorkbook(file);
-            XSSFSheet hoja = wb.getSheetAt(2);
-
-            int numFilas = hoja.getLastRowNum();
-            System.out.println("Filas: "+numFilas);
-
-            // a inicia en 0 por que no hay encabezados
-            // Nota: si se agregan encabezados el valor de a seria 1
-            for (int a = 0; a <= numFilas; a++) {
-                Row fila = hoja.getRow(a);
-
-                ps = con.prepareStatement(sql);
-                ps.setString(1, fila.getCell(2).getStringCellValue());
-                System.out.println(ps);
-                ps.execute();
-            }
-        } catch (IOException | SQLException ex) {
-            System.err.println(ex);
-            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }
+//    public static void cargar() {
+//        System.out.println("Entro");
+//        String sql = "INSERT INTO `sistema_capacitacion`.`capacitacion_trabajador`\n"
+//                + "(`trabajador_Folio_Trabajador`,\n"
+//                + "`certificado_idcertificacion`,\n"
+//                + "`fecha_entrega`,\n"
+//                + "`tipo_certificacion`)\n"
+//                + "VALUES\n"
+//                + "(?,?,?,?)";
+//        try {
+//            Connection con = conn.getConnection();
+//            FileInputStream file = new FileInputStream(new File("Y:\\Capacitacion\\Benjamin\\certification.xlsx"));
+//            XSSFWorkbook wb = new XSSFWorkbook(file);
+//            XSSFSheet hoja = wb.getSheetAt(1);
+//
+//            int numFilas = 0;
+//            for (Row fila : hoja) {
+//                if (fila.getPhysicalNumberOfCells() > 0) {
+//                    numFilas++;
+//                }
+//            }
+//            System.out.println("Filas: " + numFilas);
+//
+//            // a inicia en 0 por que no hay encabezados
+//            // Nota: si se agregan encabezados el valor de a seria 1
+//            for (int a = 249; a <= numFilas; a++) {
+//                Row fila = hoja.getRow(a);
+//                Cell cell = fila.getCell(16);
+//                String nomCer = cell.getStringCellValue();
+//                if (nomCer != null && !nomCer.isEmpty()) {
+//                    ps = con.prepareStatement(sql);
+//                    ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
+//
+//                    int idCer = Integer.parseInt(
+//                            QueryFuctions.Capturar("certificado", "idcertificacion", "nombre_certificacion", nomCer));
+//                    ps.setInt(2, (int) idCer);
+//                    Cell cell2 = fila.getCell(15);
+//                    ps.setString(3, DateTools.ExceltoMySQLfromCell(cell2));
+//                    ps.setString(4, fila.getCell(17).getStringCellValue());
+//                    System.out.println(ps);
+//                    ps.execute();
+//                }
+//            }
+//
+//        } catch (IOException | SQLException | ParseException ex) {
+//            System.err.println(ex);
+//            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+//        }
+//    }
 }

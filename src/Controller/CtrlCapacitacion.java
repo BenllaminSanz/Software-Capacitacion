@@ -176,6 +176,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
 
     public void DesingTablas() throws ParseException {
         DesingTabla.disignCapacitacion(frm);
+        DesingTabla.disignCertificado(frm);
     }
 
     @Override

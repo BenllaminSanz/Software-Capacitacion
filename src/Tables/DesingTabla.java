@@ -311,6 +311,20 @@ public class DesingTabla {
         frm.jTable_Capacitaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         frm.jTable_Capacitaciones.setComponentPopupMenu(frm.PopMenu_Capacitacion);
     }
+    
+    public static void disignCertificado(IFrmCapacitaciones frm) throws ParseException {
+        TableCertificacion Ttbr = new TableCertificacion(CargarTabla.cargarTablaCertificado());
+        frm.jTable_Certificaciones.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Certificaciones.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas
+
+        frm.jTable_Certificaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    }
 
     public static void disignPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {
         TablePuestoArea Ttbr = new TablePuestoArea(CargarTabla.cargarTablaPuestoArea(idArea));
@@ -341,8 +355,9 @@ public class DesingTabla {
 
         //Difino diseño de la columnas 
         TableColumnModel colum = frm.jTable_TrabajadoresCapacitacion.getColumnModel();
-        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(0).setPreferredWidth(30);
         colum.getColumn(1).setPreferredWidth(200);
+        colum.getColumn(2).setPreferredWidth(60);
 
         frm.jTable_TrabajadoresCapacitacion.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         frm.jTable_TrabajadoresCapacitacion.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);

@@ -13,6 +13,7 @@ import ContextController.ContextoTrabajador;
 import Funtions.DateTools;
 import Funtions.ViewTools;
 import Querys.Conexion;
+import Tables.CargarTabla;
 import View.FrmAdministrador;
 import View.IFrmAreasPuestos;
 import View.IFrmCapacitaciones;
@@ -64,6 +65,7 @@ public class CtrlAdministrador implements ActionListener {
 
         //Funciones que se ejecutan al inicar la ventana
         cambioTurnoFecha();
+//        CargarTabla.cargar();
     }
 
     @Override

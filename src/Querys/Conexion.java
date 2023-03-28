@@ -27,6 +27,7 @@ public class Conexion {
             //Intento de conexion a la base de datos
             Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(url, user, password);
+//            System.out.println("Conexion Exitosa");
             return conn;
         } catch (SQLException | ClassNotFoundException ex) {
             JOptionPane.showMessageDialog(null,
