@@ -32,26 +32,31 @@ public class DesingTabla {
         ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
                 JLabel.CENTER);
 
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        frm.jTable_Trabajadores.setDefaultRenderer(String.class, centerRenderer);
+
         TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
         colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setCellRenderer(createTooltipRenderer());
         colum.getColumn(1).setPreferredWidth(200);
+        colum.getColumn(2).setCellRenderer(createTooltipRenderer());
         colum.getColumn(2).setPreferredWidth(170);
+        colum.getColumn(3).setCellRenderer(createTooltipRenderer());
         colum.getColumn(3).setPreferredWidth(170);
         colum.getColumn(4).setPreferredWidth(100);
+        colum.getColumn(5).setCellRenderer(createTooltipRenderer());
         colum.getColumn(5).setPreferredWidth(200);
+        colum.getColumn(6).setCellRenderer(createTooltipRenderer());
         colum.getColumn(6).setPreferredWidth(100);
         colum.getColumn(7).setPreferredWidth(70);
+        colum.getColumn(8).setCellRenderer(createTooltipRenderer());
         colum.getColumn(8).setPreferredWidth(200);
         colum.getColumn(9).setPreferredWidth(60);
 
-//        // Establece el renderizador personalizado en todas las columnas
-//        for (int i = 0; i < frm.jTable_Trabajadores.getColumnCount(); i++) {
-//            colum.getColumn(i).setCellRenderer(
-//                    new TrabajadorTableCellRenderer());
-//        }
-
         TableRowSorter<AbstractTableModel> sorter = new TableRowSorter<AbstractTableModel>(Ttbr);
         frm.jTable_Trabajadores.setRowSorter(sorter);
+
         frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         //Asignamos un MenuPop en la tabla
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_Trabajador);
@@ -311,7 +316,7 @@ public class DesingTabla {
         frm.jTable_Capacitaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         frm.jTable_Capacitaciones.setComponentPopupMenu(frm.PopMenu_Capacitacion);
     }
-    
+
     public static void disignCertificado(IFrmCapacitaciones frm) throws ParseException {
         TableCertificacion Ttbr = new TableCertificacion(CargarTabla.cargarTablaCertificado());
         frm.jTable_Certificaciones.setModel(Ttbr);
@@ -322,7 +327,6 @@ public class DesingTabla {
                 JLabel.CENTER);
 
         //Difino diseño de la columnas
-
         frm.jTable_Certificaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
 
@@ -363,7 +367,7 @@ public class DesingTabla {
         frm.jTable_TrabajadoresCapacitacion.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
     }
 
-    public static void desingTrabajadorCapacitacionAgregar(IFrmTrabajadorCapacitacion frm, int idCapacitacion) throws ParseException {
+    public static void disignTrabajadorCapacitacionAgregar(IFrmTrabajadorCapacitacion frm, int idCapacitacion) throws ParseException {
         TableTrabajadorCapacitacion Ttbr = new TableTrabajadorCapacitacion(
                 CargarTabla.cargarTablaTrabajadorCapacitacionAgregar(idCapacitacion));
         frm.jTable_Trabajadores.setModel(Ttbr);
@@ -381,7 +385,7 @@ public class DesingTabla {
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
     }
 
-    public static void desingTrabajadorCapacitacionAgregarB(IFrmTrabajadorCapacitacion frm, int idCapacitacion, String texto) throws ParseException {
+    public static void disignTrabajadorCapacitacionAgregarB(IFrmTrabajadorCapacitacion frm, int idCapacitacion, String texto) throws ParseException {
         TableTrabajadorCapacitacion Ttbr = new TableTrabajadorCapacitacion(
                 CargarTabla.buscarTablaTrabajadorCapacitacionAgregar(idCapacitacion, texto));
         frm.jTable_Trabajadores.setModel(Ttbr);
@@ -398,6 +402,22 @@ public class DesingTabla {
 
         frm.jTable_Trabajadores.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
+    }
+
+    public static void disignCertificacion(IFrmCapacitaciones frm, int idCertificado) throws ParseException {
+        TableTrabajadorCertificado Ttbr = new TableTrabajadorCertificado(
+                CargarTabla.cargarTablaCertificacion(idCertificado));
+        frm.jTable_Trabajadores_Certificados.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Trabajadores_Certificados.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_Trabajadores_Certificados.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(200);
     }
 
     public static DefaultTableCellRenderer createTooltipRenderer() {

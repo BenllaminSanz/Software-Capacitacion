@@ -33,7 +33,7 @@ public class QueryFuctions {
 
     //Metodo para capturar el item seleccionado en el ComboBox
     public static String Capturar(String tabla, String colum, String refe, String valor) throws SQLException {
-        String sql = "SELECT " + colum + " FROM " + tabla + " WHERE " + refe + " = '" + valor + "'";
+        String sql = "SELECT " + colum + " FROM " + tabla + " WHERE " + refe + " = ?";
 
         PreparedStatement ps = null;
         ResultSet rs = null;
@@ -42,6 +42,7 @@ public class QueryFuctions {
 
         try {
             ps = con.prepareStatement(sql);
+            ps.setString(1, valor);
             rs = ps.executeQuery();
 
             while (rs.next()) {

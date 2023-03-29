@@ -6,6 +6,7 @@ import Funtions.QueryFuctions;
 import Model.Area;
 import Model.Bajas;
 import Model.Capacitacion;
+import Model.Certificacion;
 import Model.Certificado;
 import Querys.Conexion;
 import Model.LBU;
@@ -501,6 +502,46 @@ public class CargarTabla {
         return cap;
     }
 
+    public static List<Certificacion> cargarTablaCertificacion(int idCertificado) throws ParseException {
+        List<Certificacion> cap = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql1 = "SET @id_certificado:=?";
+        String sql = "SELECT * FROM view_certificacion";
+
+        try {
+            ps = con.prepareStatement(sql1);
+            ps.setInt(1, idCertificado);
+            ps.executeUpdate();
+            
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Certificacion a = new Certificacion();
+                a.setFolio_Trabajador(rs.getString("Folio_Trabajador"));
+                a.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
+                a.setFecha_Antiguedad(DateTools.MySQLtoString(rs.getDate("Fecha_Antiguedad")));
+                a.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                a.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
+                a.setStatus_certificacion(rs.getString("status_capacitacion"));
+                a.setFecha_entrega(DateTools.MySQLtoString(rs.getDate("fecha_entrega")));
+                System.out.println(a.getFecha_entrega());
+                cap.add(a);
+            }
+        } catch (SQLException e) {
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE,
+                    "Error al cargar tabla Capacitacion: ", e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return cap;
+    }
+
     public static List<Trabajador> cargarTablaTrabajadorCapacitacionAgregar(int id_Capacitacion) throws ParseException {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -786,53 +827,57 @@ public class CargarTabla {
         return null;
     }
 
-//    public static void cargar() {
-//        System.out.println("Entro");
-//        String sql = "INSERT INTO `sistema_capacitacion`.`capacitacion_trabajador`\n"
-//                + "(`trabajador_Folio_Trabajador`,\n"
-//                + "`certificado_idcertificacion`,\n"
-//                + "`fecha_entrega`,\n"
-//                + "`tipo_certificacion`)\n"
-//                + "VALUES\n"
-//                + "(?,?,?,?)";
-//        try {
-//            Connection con = conn.getConnection();
-//            FileInputStream file = new FileInputStream(new File("Y:\\Capacitacion\\Benjamin\\certification.xlsx"));
-//            XSSFWorkbook wb = new XSSFWorkbook(file);
-//            XSSFSheet hoja = wb.getSheetAt(1);
-//
-//            int numFilas = 0;
-//            for (Row fila : hoja) {
-//                if (fila.getPhysicalNumberOfCells() > 0) {
-//                    numFilas++;
-//                }
-//            }
-//            System.out.println("Filas: " + numFilas);
-//
-//            // a inicia en 0 por que no hay encabezados
-//            // Nota: si se agregan encabezados el valor de a seria 1
-//            for (int a = 249; a <= numFilas; a++) {
-//                Row fila = hoja.getRow(a);
-//                Cell cell = fila.getCell(16);
-//                String nomCer = cell.getStringCellValue();
-//                if (nomCer != null && !nomCer.isEmpty()) {
-//                    ps = con.prepareStatement(sql);
-//                    ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
-//
-//                    int idCer = Integer.parseInt(
-//                            QueryFuctions.Capturar("certificado", "idcertificacion", "nombre_certificacion", nomCer));
-//                    ps.setInt(2, (int) idCer);
-//                    Cell cell2 = fila.getCell(15);
-//                    ps.setString(3, DateTools.ExceltoMySQLfromCell(cell2));
-//                    ps.setString(4, fila.getCell(17).getStringCellValue());
-//                    System.out.println(ps);
-//                    ps.execute();
-//                }
-//            }
-//
-//        } catch (IOException | SQLException | ParseException ex) {
-//            System.err.println(ex);
-//            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
-//        }
-//    }
+    public static void cargar() {
+        System.out.println("Entro");
+        String sql = "INSERT INTO `sistema_capacitacion`.`capacitacion_trabajador`\n"
+                + "(`trabajador_Folio_Trabajador`,\n"
+                + "`certificado_idcertificacion`,\n"
+                + "`fecha_entrega`,\n"
+                + "`tipo_certificacion`)\n"
+                + "VALUES\n"
+                + "(?,?,?,?)";
+        try {
+            Connection con = conn.getConnection();
+            FileInputStream file = new FileInputStream(new File("Y:\\Capacitacion\\Benjamin\\certification.xlsx"));
+            XSSFWorkbook wb = new XSSFWorkbook(file);
+            //Hoja donde estan los datos
+            XSSFSheet hoja = wb.getSheetAt(0);
+            int numFilas = 0;
+
+            for (Row fila : hoja) {
+                if (fila.getPhysicalNumberOfCells() > 0) {
+                    numFilas++;
+                }
+            }
+            System.out.println("Filas: " + numFilas);
+
+            // a inicia en 0 por que no hay encabezados
+            // Nota: si se agregan encabezados el valor de a seria 1
+            for (int a = 1; a <= numFilas; a++) {
+                Row fila = hoja.getRow(a);
+                //Fila con el nombre certificado
+                Cell cell = fila.getCell(16);
+                String nomCer = cell.getStringCellValue();
+                if (nomCer != null && !nomCer.isEmpty()) {
+                    ps = con.prepareStatement(sql);
+                    //Folio del trabajador
+                    ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
+                    int idCer = Integer.parseInt(
+                            QueryFuctions.Capturar("certificado", "idcertificacion", "nombre_certificacion", nomCer));
+                    ps.setInt(2, (int) idCer);
+                    //Fecha de certificacion
+                    Cell cell2 = fila.getCell(15);
+                    ps.setString(3, DateTools.ExceltoMySQLfromCell(cell2));
+                    //Tipo de la certificacion
+                    ps.setString(4, fila.getCell(17).getStringCellValue());
+                    System.out.println(ps);
+                    ps.execute();
+                }
+            }
+
+        } catch (IOException | SQLException | ParseException ex) {
+            System.err.println(ex);
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }
 }

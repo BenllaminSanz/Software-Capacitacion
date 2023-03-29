@@ -49,6 +49,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
         this.frm.ModificarCapacitacion.addActionListener(this);
         this.frm.EliminarCapacitacion.addActionListener(this);
         this.frm.jTable_Capacitaciones.getSelectionModel().addListSelectionListener(this);
+        this.frm.jTable_Certificaciones.getSelectionModel().addListSelectionListener(this);
         this.frm.btn_agregarArea.addActionListener(this);
         this.frm.item_AgregarTrabajadorCapacitacion.addActionListener(this);
         this.frm.item_EliminarTrabajadorCapacitacion.addActionListener(this);
@@ -139,11 +140,11 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                 modT.setFolio_Trabajador(tbr);
                 modC.setIdcapacitacion(idCapacitacion);
                 if (modCC.eliminarTrabajador(modC, modT)) {
-                    
+
                     String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                             frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
                     DesingTabla.disignTrabajadorCapacitacion(frm, idCapacitacion);
-                    
+
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al guardar");
                 }
@@ -188,6 +189,19 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
             try {
                 int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
                 DesingTabla.disignTrabajadorCapacitacion(frm, idCapacitacion);
+            } catch (SQLException | ParseException ex) {
+                Logger.getLogger(CtrlAreasPuestos.class
+                        .getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+        if (frm.jTable_Certificaciones.getSelectedRow() >= 0
+                && frm.jTable_Certificaciones.getSelectedRow() < frm.jTable_Certificaciones.getRowCount()) {
+            String Certificado = frm.jTable_Certificaciones.getValueAt(
+                    frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
+            try {
+                int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", Certificado));
+                DesingTabla.disignCertificacion(frm, idCapacitacion);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class
                         .getName()).log(Level.SEVERE, null, ex);
