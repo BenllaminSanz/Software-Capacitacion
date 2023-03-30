@@ -82,6 +82,10 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         setMaximizable(true);
         setTitle("Capacitaciones y Certificaciones");
         addInternalFrameListener(new javax.swing.event.InternalFrameListener() {
+            public void internalFrameActivated(javax.swing.event.InternalFrameEvent evt) {
+            }
+            public void internalFrameClosed(javax.swing.event.InternalFrameEvent evt) {
+            }
             public void internalFrameClosing(javax.swing.event.InternalFrameEvent evt) {
                 formInternalFrameClosing(evt);
             }
@@ -92,10 +96,6 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
             public void internalFrameIconified(javax.swing.event.InternalFrameEvent evt) {
             }
             public void internalFrameOpened(javax.swing.event.InternalFrameEvent evt) {
-            }
-            public void internalFrameActivated(javax.swing.event.InternalFrameEvent evt) {
-            }
-            public void internalFrameClosed(javax.swing.event.InternalFrameEvent evt) {
             }
         });
 
@@ -295,7 +295,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem ModificarCapacitacion;
     public javax.swing.JPopupMenu PopMenu_Capacitacion;
     public javax.swing.JPopupMenu PopMenu_TrabajadorCapacitacion;
-    private javax.swing.JPopupMenu PorMenu_Certificado;
+    public javax.swing.JPopupMenu PorMenu_Certificado;
     public javax.swing.JButton btn_act1;
     public javax.swing.JButton btn_act2;
     public javax.swing.JButton btn_agregarArea;

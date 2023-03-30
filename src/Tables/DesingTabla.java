@@ -9,7 +9,6 @@ import View.IFrmLBU;
 import View.IFrmTrabajador;
 import java.awt.Color;
 import java.awt.Component;
-import java.awt.Font;
 import java.sql.SQLException;
 import java.text.ParseException;
 import javax.swing.JComponent;
@@ -337,6 +336,7 @@ public class DesingTabla {
 
         //Difino diseño de la columnas
         frm.jTable_Certificaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        frm.jTable_Certificaciones.setComponentPopupMenu(frm.PorMenu_Certificado);
     }
 
     public static void designPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {
