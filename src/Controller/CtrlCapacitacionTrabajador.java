@@ -41,7 +41,7 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
     //Funcion de inicio
     public void iniciar() throws ParseException {
         int id = modC.getIdcapacitacion();
-        DesingTabla.disignTrabajadorCapacitacionAgregar(frm, id);
+        DesingTabla.designTrabajadorCapacitacionAgregar(frm, id);
     }
 
     @Override
@@ -49,7 +49,7 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
         if (e.getSource() == frm.btn_RefreshTabla) {
             try {
                 int id = modC.getIdcapacitacion();
-                DesingTabla.disignTrabajadorCapacitacionAgregar(frm, id);
+                DesingTabla.designTrabajadorCapacitacionAgregar(frm, id);
             } catch (ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -69,7 +69,7 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
             int id = modC.getIdcapacitacion();
             if (modCC.registrarTrabajador(modC, rows)) {
                 try {
-                    DesingTabla.disignTrabajadorCapacitacionAgregar(frm, id);
+                    DesingTabla.designTrabajadorCapacitacionAgregar(frm, id);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlCapacitacionTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
@@ -90,13 +90,13 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
             String texto = frm.txt_buscar_Tbr.getText();
             if (texto.equals("")) {
                 try {
-                    DesingTabla.disignTrabajadorCapacitacionAgregar(frm, id);
+                    DesingTabla.designTrabajadorCapacitacionAgregar(frm, id);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlCapacitacionTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
                 try {
-                    DesingTabla.disignTrabajadorCapacitacionAgregarB(frm, id, texto);
+                    DesingTabla.designTrabajadorCapacitacionAgregarB(frm, id, texto);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlCapacitacionTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }

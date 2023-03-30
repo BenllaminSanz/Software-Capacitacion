@@ -143,7 +143,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
 
                     String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                             frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-                    DesingTabla.disignTrabajadorCapacitacion(frm, idCapacitacion);
+                    DesingTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
 
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al guardar");
@@ -156,7 +156,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
         List<Object> validSourcesActualizar1 = Arrays.asList(frm.btn_act1);
         if (validSourcesActualizar1.contains(e.getSource())) {
             try {
-                DesingTabla.disignCapacitacion(frm);
+                DesingTabla.designCapacitacion(frm);
             } catch (ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -168,7 +168,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                 String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                         frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
                 int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-                DesingTabla.disignTrabajadorCapacitacion(frm, idCapacitacion);
+                DesingTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
             } catch (ParseException | SQLException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -176,8 +176,8 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
     }
 
     public void DesingTablas() throws ParseException {
-        DesingTabla.disignCapacitacion(frm);
-        DesingTabla.disignCertificado(frm);
+        DesingTabla.designCapacitacion(frm);
+        DesingTabla.designCertificado(frm);
     }
 
     @Override
@@ -188,7 +188,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                     frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
             try {
                 int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-                DesingTabla.disignTrabajadorCapacitacion(frm, idCapacitacion);
+                DesingTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class
                         .getName()).log(Level.SEVERE, null, ex);
@@ -201,7 +201,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                     frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
             try {
                 int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", Certificado));
-                DesingTabla.disignCertificacion(frm, idCapacitacion);
+                DesingTabla.designCertificacion(frm, idCapacitacion);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class
                         .getName()).log(Level.SEVERE, null, ex);

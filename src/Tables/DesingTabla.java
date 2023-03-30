@@ -7,7 +7,9 @@ import View.IFrmAreasPuestos;
 import View.IFrmCapacitaciones;
 import View.IFrmLBU;
 import View.IFrmTrabajador;
+import java.awt.Color;
 import java.awt.Component;
+import java.awt.Font;
 import java.sql.SQLException;
 import java.text.ParseException;
 import javax.swing.JComponent;
@@ -23,7 +25,7 @@ import javax.swing.table.TableRowSorter;
 
 public class DesingTabla {
 
-    public static void disignTrabajador(IFrmTrabajador frm) throws ParseException {
+    public static void designTrabajador(IFrmTrabajador frm) throws ParseException {
         //Modelo de la tabla personaliza de trabajador
         TableTrabajador Ttbr = new TableTrabajador(CargarTabla.cargarTablaTrabajador());
         frm.jTable_Trabajadores.setModel(Ttbr);
@@ -62,7 +64,7 @@ public class DesingTabla {
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_Trabajador);
     }
 
-    public static void disignTrabajadorB(IFrmTrabajador frm, String texto) throws ParseException {
+    public static void designTrabajadorB(IFrmTrabajador frm, String texto) throws ParseException {
         //Modelo de la tabla personaliza de trabajador
         TableTrabajador Ttbr = new TableTrabajador(CargarTabla.buscarTablaTrabajador(texto));
         frm.jTable_Trabajadores.setModel(Ttbr);
@@ -96,7 +98,7 @@ public class DesingTabla {
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_Trabajador);
     }
 
-    public static void disignBajas(IFrmTrabajador frm) throws ParseException {
+    public static void designBajas(IFrmTrabajador frm) throws ParseException {
         //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
         //por el metodo cargarTablaBajas
         TableBajas Ttbr = new TableBajas(CargarTabla.cargarTablaBajas());
@@ -131,7 +133,7 @@ public class DesingTabla {
         frm.jTable_Bajas.setComponentPopupMenu(frm.PopMenu_Baja);
     }
 
-    public static void disignBajasB(IFrmTrabajador frm, String texto) throws ParseException {
+    public static void designBajasB(IFrmTrabajador frm, String texto) throws ParseException {
         //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
         //por el metodo cargarTablaBajas
         TableBajas Ttbr = new TableBajas(CargarTabla.buscarTablaBajas(texto));
@@ -166,7 +168,7 @@ public class DesingTabla {
         frm.jTable_Bajas.setComponentPopupMenu(frm.PopMenu_Baja);
     }
 
-    public static void disignLBU(IFrmLBU frm, LBU mod) {
+    public static void designLBU(IFrmLBU frm, LBU mod) {
         //Modelo de la tabla personaliza de trabajador
         TableLBU Tlbu = new TableLBU(CargarTabla.cargarTablaLBU());
         frm.jTable_LBU.setModel(Tlbu);
@@ -189,7 +191,7 @@ public class DesingTabla {
         frm.jTable_LBU.setRowSorter(sorter);
     }
 
-    public static void disignLBUB(IFrmLBU frm, LBU mod, int i) {
+    public static void designLBUB(IFrmLBU frm, LBU mod, int i) {
         //Modelo de la tabla personaliza de trabajador
         TableLBU Tlbu = new TableLBU(CargarTabla.buscarTablaLBU(mod, i));
         frm.jTable_LBU.setModel(Tlbu);
@@ -212,7 +214,7 @@ public class DesingTabla {
         frm.jTable_LBU.setRowSorter(sorter);
     }
 
-    public static void disignLBUTrabajadorArea(SubMenuItem frm, int a, int b) {
+    public static void designLBUTrabajadorArea(SubMenuItem frm, int a, int b) {
         //Modelo de la tabla personaliza de trabajador
         TableLBUTbr Tlbu = new TableLBUTbr(CargarTabla.cargarTablaLBUResumenTrabajador(a, b));
         frm.jTable_Trabajadores_Supervisor.setModel(Tlbu);
@@ -231,7 +233,7 @@ public class DesingTabla {
         frm.jTable_Trabajadores_Supervisor.setRowSorter(sorter);
     }
 
-    public static void disignSupervisor(IFrmLBU frm) throws ParseException {
+    public static void designSupervisor(IFrmLBU frm) throws ParseException {
         //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
         //por el metodo cargarTablaBajas
         TableSupervisor Ttbr = new TableSupervisor(CargarTabla.cargarTablaSupervisor());
@@ -257,7 +259,7 @@ public class DesingTabla {
         frm.jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
 
-    public static void disignSupervisorEdit(IFrmTrabajador frm) throws ParseException {
+    public static void designSupervisorEdit(IFrmTrabajador frm) throws ParseException {
         //Modelo de la tabla abstracta de bajas, llenado por una lista generada 
         //por el metodo cargarTablaBajas
         TableSupervisorEdit Ttbr = new TableSupervisorEdit(CargarTabla.cargarTablaSupervisorEdit());
@@ -278,24 +280,31 @@ public class DesingTabla {
         frm.jTable_Supervisores.setComponentPopupMenu(frm.PopMenu_Supervisor);
     }
 
-    public static void disignAreas(IFrmAreasPuestos frm) throws ParseException {
-        TableAreas Ttbr = new TableAreas(CargarTabla.cargarTablaArea());
-        frm.jTable_Areas.setModel(Ttbr);
+    public static void designAreas(IFrmAreasPuestos frm) throws ParseException {
+        // Cargar los datos de la tabla de áreas
+        TableAreas tableModel = new TableAreas(CargarTabla.cargarTablaArea());
+        JTable table = frm.jTable_Areas;
+        table.setModel(tableModel);
 
-        //Defino un diseño para el encabezado de la tabla
-        JTableHeader header = frm.jTable_Areas.getTableHeader();
-        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
-                JLabel.CENTER);
+        // Alinear el texto del encabezado al centro
+        JTableHeader header = table.getTableHeader();
+        header.setDefaultRenderer(new DefaultTableCellRenderer() {
+            {
+                setBackground(new Color(175, 196, 174));
+                setHorizontalAlignment(JLabel.CENTER);
+            }
+        });
 
-        //Difino diseño de la columnas 
-        TableColumnModel colum = frm.jTable_Areas.getColumnModel();
-        colum.getColumn(0).setPreferredWidth(300);
+        // Establecer el ancho preferido de cada columna
+        TableColumnModel columnModel = table.getColumnModel();
+        columnModel.getColumn(0).setPreferredWidth(300);
 
-        frm.jTable_Areas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        frm.jTable_Areas.setComponentPopupMenu(frm.PopMenu_Area);
+        // Establecer la selección de una sola fila y el menú emergente
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        table.setComponentPopupMenu(frm.PopMenu_Area);
     }
 
-    public static void disignCapacitacion(IFrmCapacitaciones frm) throws ParseException {
+    public static void designCapacitacion(IFrmCapacitaciones frm) throws ParseException {
         TableCapacitacion Ttbr = new TableCapacitacion(CargarTabla.cargarTablaCapacitacion());
         frm.jTable_Capacitaciones.setModel(Ttbr);
 
@@ -317,7 +326,7 @@ public class DesingTabla {
         frm.jTable_Capacitaciones.setComponentPopupMenu(frm.PopMenu_Capacitacion);
     }
 
-    public static void disignCertificado(IFrmCapacitaciones frm) throws ParseException {
+    public static void designCertificado(IFrmCapacitaciones frm) throws ParseException {
         TableCertificacion Ttbr = new TableCertificacion(CargarTabla.cargarTablaCertificado());
         frm.jTable_Certificaciones.setModel(Ttbr);
 
@@ -330,7 +339,7 @@ public class DesingTabla {
         frm.jTable_Certificaciones.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
 
-    public static void disignPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {
+    public static void designPuestosArea(IFrmAreasPuestos frm, int idArea) throws ParseException, SQLException {
         TablePuestoArea Ttbr = new TablePuestoArea(CargarTabla.cargarTablaPuestoArea(idArea));
         frm.jTable_Puestos.setModel(Ttbr);
 
@@ -348,7 +357,7 @@ public class DesingTabla {
         frm.jTable_Puestos.setComponentPopupMenu(frm.PopMenu_Puesto);
     }
 
-    public static void disignTrabajadorCapacitacion(IFrmCapacitaciones frm, int idCapacitacion) throws ParseException, SQLException {
+    public static void designTrabajadorCapacitacion(IFrmCapacitaciones frm, int idCapacitacion) throws ParseException, SQLException {
         TableTrabajadorCapacitacion Ttbr = new TableTrabajadorCapacitacion(CargarTabla.cargarTablaTrabajadorCapacitacion(idCapacitacion));
         frm.jTable_TrabajadoresCapacitacion.setModel(Ttbr);
 
@@ -367,7 +376,7 @@ public class DesingTabla {
         frm.jTable_TrabajadoresCapacitacion.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
     }
 
-    public static void disignTrabajadorCapacitacionAgregar(IFrmTrabajadorCapacitacion frm, int idCapacitacion) throws ParseException {
+    public static void designTrabajadorCapacitacionAgregar(IFrmTrabajadorCapacitacion frm, int idCapacitacion) throws ParseException {
         TableTrabajadorCapacitacion Ttbr = new TableTrabajadorCapacitacion(
                 CargarTabla.cargarTablaTrabajadorCapacitacionAgregar(idCapacitacion));
         frm.jTable_Trabajadores.setModel(Ttbr);
@@ -385,7 +394,7 @@ public class DesingTabla {
         frm.jTable_Trabajadores.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
     }
 
-    public static void disignTrabajadorCapacitacionAgregarB(IFrmTrabajadorCapacitacion frm, int idCapacitacion, String texto) throws ParseException {
+    public static void designTrabajadorCapacitacionAgregarB(IFrmTrabajadorCapacitacion frm, int idCapacitacion, String texto) throws ParseException {
         TableTrabajadorCapacitacion Ttbr = new TableTrabajadorCapacitacion(
                 CargarTabla.buscarTablaTrabajadorCapacitacionAgregar(idCapacitacion, texto));
         frm.jTable_Trabajadores.setModel(Ttbr);
@@ -404,7 +413,7 @@ public class DesingTabla {
 
     }
 
-    public static void disignCertificacion(IFrmCapacitaciones frm, int idCertificado) throws ParseException {
+    public static void designCertificacion(IFrmCapacitaciones frm, int idCertificado) throws ParseException {
         TableTrabajadorCertificado Ttbr = new TableTrabajadorCertificado(
                 CargarTabla.cargarTablaCertificacion(idCertificado));
         frm.jTable_Trabajadores_Certificados.setModel(Ttbr);

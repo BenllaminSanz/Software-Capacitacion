@@ -46,7 +46,7 @@ public class SubMenuItem extends javax.swing.JPanel {
         setNegrita(lbD, D);
         setNegrita(lbLV, LV);
 
-        DesingTabla.disignLBUTrabajadorArea(this, Sup, Pt);
+        DesingTabla.designLBUTrabajadorArea(this, Sup, Pt);
         if (act != null) {
             this.act = act;
         }

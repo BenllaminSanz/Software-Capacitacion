@@ -103,14 +103,14 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
-                    DesingTabla.disignLBUB(frm, mod, 1);
+                    DesingTabla.designLBUB(frm, mod, 1);
                 } else if (puesto.equals("Todos...")) {
                     mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
                     mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
                             "turno", "idturno", "nombre_turno", turno)));
-                    DesingTabla.disignLBUB(frm, mod, 2);
+                    DesingTabla.designLBUB(frm, mod, 2);
                 } else if (turno.equals("Todos...")) {
                     mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
@@ -118,7 +118,7 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
                             "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
-                    DesingTabla.disignLBUB(frm, mod, 3);
+                    DesingTabla.designLBUB(frm, mod, 3);
                 } else {
                     mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
@@ -129,7 +129,7 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
                             "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
-                    DesingTabla.disignLBUB(frm, mod, 4);
+                    DesingTabla.designLBUB(frm, mod, 4);
                 }
             } catch (SQLException ex) {
                 Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
@@ -182,7 +182,7 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.cb_area.setSelectedIndex(0);
         frm.cb_puesto.setSelectedIndex(0);
         frm.cb_turno.setSelectedIndex(0);
-        DesingTabla.disignLBU(frm, mod);
+        DesingTabla.designLBU(frm, mod);
     }
 
     public void CargarLBU_Total() {
@@ -231,8 +231,8 @@ public class CtrlLBUGeneral implements ActionListener {
 
     public void DesingTablas() {
         try {
-            DesingTabla.disignLBU(frm, mod);
-            DesingTabla.disignSupervisor(frm);
+            DesingTabla.designLBU(frm, mod);
+            DesingTabla.designSupervisor(frm);
             CargarLBU();
             CargarLBU_Total();
         } catch (ParseException ex) {

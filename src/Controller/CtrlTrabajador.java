@@ -399,13 +399,13 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             String texto = frame_Trabajador.txt_buscar_Tbr.getText();
             if (texto.equals("")) {
                 try {
-                    DesingTabla.disignTrabajador(frame_Trabajador);
+                    DesingTabla.designTrabajador(frame_Trabajador);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
                 try {
-                    DesingTabla.disignTrabajadorB(frame_Trabajador, texto);
+                    DesingTabla.designTrabajadorB(frame_Trabajador, texto);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
@@ -416,13 +416,13 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             String texto = frame_Trabajador.txt_buscar_bajas.getText();
             if (texto.equals("")) {
                 try {
-                    DesingTabla.disignBajas(frame_Trabajador);
+                    DesingTabla.designBajas(frame_Trabajador);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
                 try {
-                    DesingTabla.disignBajasB(frame_Trabajador, texto);
+                    DesingTabla.designBajasB(frame_Trabajador, texto);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
@@ -499,26 +499,26 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
     }
 
     public void actualizar() throws ParseException {
-        DesingTabla.disignTrabajador(frame_Trabajador);
+        DesingTabla.designTrabajador(frame_Trabajador);
         frame_Trabajador.txt_total.setText(String.valueOf(frame_Trabajador.jTable_Trabajadores.getRowCount()));
         limpiar();
     }
 
     public void actualizar_bajas() throws ParseException {
-        DesingTabla.disignBajas(frame_Trabajador);
+        DesingTabla.designBajas(frame_Trabajador);
     }
 
     public void DesingTrabajador() throws ParseException {
-        DesingTabla.disignTrabajador(frame_Trabajador);
+        DesingTabla.designTrabajador(frame_Trabajador);
         setPlaceholderText();
     }
 
     public void DesingBajas() throws ParseException {
-        DesingTabla.disignBajas(frame_Trabajador);
+        DesingTabla.designBajas(frame_Trabajador);
     }
 
     public void DesingSupervisor() throws ParseException {
-        DesingTabla.disignSupervisorEdit(frame_Trabajador);
+        DesingTabla.designSupervisorEdit(frame_Trabajador);
         QueryFuctions.Llenar("area", "Nombre_Area", frame_Trabajador.cb_Area);
     }
 
