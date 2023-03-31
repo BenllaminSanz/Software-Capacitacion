@@ -38,8 +38,6 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel1 = new javax.swing.JPanel();
         View_LBU = new javax.swing.JPanel();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        jTable_LBU = new javax.swing.JTable();
         TbLBU = new javax.swing.JPanel();
         cb_area = new javax.swing.JComboBox<>();
         cb_puesto = new javax.swing.JComboBox<>();
@@ -50,6 +48,8 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        jTable_LBU = new javax.swing.JTable();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
@@ -194,27 +194,18 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         View_ResúmenLayout.setHorizontalGroup(
             View_ResúmenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jScrollPane1)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 830, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         View_ResúmenLayout.setVerticalGroup(
             View_ResúmenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(View_ResúmenLayout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 442, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 442, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         View_Entregable.addTab("Resúmen", View_Resúmen);
-
-        jTable_LBU.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-
-            }
-        ));
-        jScrollPane3.setViewportView(jTable_LBU);
 
         TbLBU.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -230,22 +221,32 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         TbLBU.add(cb_turno, new org.netbeans.lib.awtextra.AbsoluteConstraints(415, 25, 110, -1));
 
         btn_Consultar.setText("Consultar");
-        TbLBU.add(btn_Consultar, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 25, 100, -1));
+        TbLBU.add(btn_Consultar, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 25, 100, 21));
 
         btn_RefreshTabla.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconRefresh.png"))); // NOI18N
-        TbLBU.add(btn_RefreshTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 20, 30, 30));
+        TbLBU.add(btn_RefreshTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 20, 30, 30));
 
         btn_Imprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPrint.png"))); // NOI18N
-        TbLBU.add(btn_Imprimir, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 20, 30, 30));
+        TbLBU.add(btn_Imprimir, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 20, 30, 30));
 
         jLabel10.setText("Turno:");
-        TbLBU.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 10, -1, -1));
+        TbLBU.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(414, 10, 40, -1));
 
         jLabel11.setText("Área:");
         TbLBU.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         jLabel12.setText("Puesto:");
         TbLBU.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, -1, -1));
+
+        jTable_LBU.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+
+            }
+        ));
+        jScrollPane3.setViewportView(jTable_LBU);
 
         javax.swing.GroupLayout View_LBULayout = new javax.swing.GroupLayout(View_LBU);
         View_LBU.setLayout(View_LBULayout);
@@ -262,7 +263,7 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
             .addGroup(View_LBULayout.createSequentialGroup()
                 .addComponent(TbLBU, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 414, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         View_Entregable.addTab("LBU Operativo", View_LBU);
@@ -284,16 +285,13 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane2)
-                .addContainerGap())
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 830, Short.MAX_VALUE)
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane2))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 481, Short.MAX_VALUE))
         );
 
         View_Entregable.addTab("Supervisores", jPanel3);

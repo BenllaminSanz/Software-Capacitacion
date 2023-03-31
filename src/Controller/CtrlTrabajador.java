@@ -533,7 +533,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
     private void setWindowProperties() {
         frame_Trabajador.setResizable(false);
         frame_Trabajador.setTitle("Trabajadores en Nomina");
-        frame_Trabajador.setSize(925, 630);
+        frame_Trabajador.setSize(930, 615);
         frame_Trabajador.txt_total.setText(String.valueOf(frame_Trabajador.jTable_Trabajadores.getRowCount()));
     }
 
