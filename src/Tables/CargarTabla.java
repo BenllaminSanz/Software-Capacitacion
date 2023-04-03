@@ -513,7 +513,7 @@ public class CargarTabla {
             ps = con.prepareStatement(sql1);
             ps.setInt(1, idCertificado);
             ps.executeUpdate();
-            
+
             ps = con.prepareStatement(sql);
             rs = ps.executeQuery();
 
@@ -526,7 +526,6 @@ public class CargarTabla {
                 a.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
                 a.setStatus_certificacion(rs.getString("status_capacitacion"));
                 a.setFecha_entrega(DateTools.MySQLtoString(rs.getDate("fecha_entrega")));
-                System.out.println(a.getFecha_entrega());
                 cap.add(a);
             }
         } catch (SQLException e) {
@@ -546,23 +545,112 @@ public class CargarTabla {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        String sql1 = "SET @id_capacitacion:=?";
         String sql = "SELECT * FROM trabajador t\n"
                 + "LEFT JOIN capacitacion_trabajador ct ON t.Folio_Trabajador = ct.trabajador_Folio_Trabajador\n"
+                + "AND ct.capacitacion_idCapacitacion = ?\n"
                 + "WHERE ct.trabajador_Folio_Trabajador IS NULL ORDER BY Folio_Trabajador DESC";
 
         try {
-            ps = con.prepareStatement(sql1);
-            ps.setInt(1, id_Capacitacion);
-            ps.executeUpdate();
-
             ps = con.prepareStatement(sql);
+            ps.setInt(1, id_Capacitacion);
             rs = ps.executeQuery();
 
             while (rs.next()) {
                 Trabajador tbr = new Trabajador();
                 tbr.setFolio_Trabajador(rs.getString("Folio_Trabajador"));
                 tbr.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
+                trabajador.add(tbr);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al cargar tabla trabajador: " + e);
+        }
+        return trabajador;
+    }
+
+    public static List<Puesto> cargarTablaPuestoCertificado(int idCertificado) {
+        List<Puesto> lbu = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql1 = "SET @id_puesto:=?";
+        String sql = "SELECT * FROM sistema_capacitacion.view_puesto_certificado;";
+
+        try {
+            ps = con.prepareStatement(sql1);
+            ps.setInt(1, idCertificado);
+            System.out.println(idCertificado);
+            ps.executeUpdate();
+
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+
+                Puesto tbr = new Puesto();
+                tbr.setArea_NombreArea(rs.getString("Nombre_Area"));
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
+                lbu.add(tbr);
+            }
+        } catch (SQLException e) {
+            System.err.println("2: " + e);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return lbu;
+    }
+
+    public static List<Puesto> cargarTablaPuestoCertificadoAgregar(int idCertificado) {
+        List<Puesto> trabajador = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM puesto p\n"
+                + "LEFT JOIN certificacion_puesto cp ON p.idPuesto = cp.puesto_idPuesto\n"
+                + "AND cp.puesto_idPuesto = ? "
+                + "INNER JOIN area a ON p.area_idArea=a.idArea\n"
+                + "WHERE cp.puesto_idPuesto IS NULL ORDER BY p.area_idArea DESC";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, idCertificado);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Puesto tbr = new Puesto();
+                tbr.setArea_NombreArea(rs.getString("Nombre_Area"));
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
+                trabajador.add(tbr);
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al cargar tabla trabajador: " + e);
+        }
+        return trabajador;
+    }
+
+    public static List<Puesto> cargarTablaPuestoCertificadoAgregarFiltrar(int idcertificacion, int area) {
+        List<Puesto> trabajador = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM puesto p\n"
+                + "LEFT JOIN certificacion_puesto cp ON p.idPuesto = cp.puesto_idPuesto\n"
+                + "AND cp.puesto_idPuesto = ? "
+                + "INNER JOIN area a ON p.area_idArea=a.idArea\n"
+                + "WHERE cp.puesto_idPuesto IS NULL AND a.idArea=? ORDER BY p.area_idArea DESC";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, idcertificacion);
+            ps.setInt(2, area);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+                Puesto tbr = new Puesto();
+                tbr.setArea_NombreArea(rs.getString("Nombre_Area"));
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
                 trabajador.add(tbr);
             }
         } catch (SQLException e) {
@@ -880,4 +968,5 @@ public class CargarTabla {
             Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
+
 }

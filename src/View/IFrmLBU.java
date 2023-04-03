@@ -75,8 +75,10 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         itemReporte = new javax.swing.JMenu();
         itemLBU = new javax.swing.JMenu();
         itemRptLBU_PDF = new javax.swing.JMenuItem();
+        itemRptLBU_Excel = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
         itemRptSup_PDF = new javax.swing.JMenuItem();
+        itemRptSup_Excel = new javax.swing.JMenuItem();
 
         setClosable(true);
         setIconifiable(true);
@@ -371,6 +373,10 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         itemRptLBU_PDF.setText("Via PDF");
         itemLBU.add(itemRptLBU_PDF);
 
+        itemRptLBU_Excel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconExcel.png"))); // NOI18N
+        itemRptLBU_Excel.setText("Via Excel");
+        itemLBU.add(itemRptLBU_Excel);
+
         itemReporte.add(itemLBU);
 
         jMenu1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCottonx16.png"))); // NOI18N
@@ -379,6 +385,10 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         itemRptSup_PDF.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPDF.png"))); // NOI18N
         itemRptSup_PDF.setText("Via PDF");
         jMenu1.add(itemRptSup_PDF);
+
+        itemRptSup_Excel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconExcel.png"))); // NOI18N
+        itemRptSup_Excel.setText("Via Excel");
+        jMenu1.add(itemRptSup_Excel);
 
         itemReporte.add(jMenu1);
 
@@ -439,7 +449,9 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     public javax.swing.JComboBox<String> cb_turno;
     public javax.swing.JMenu itemLBU;
     private javax.swing.JMenu itemReporte;
+    public javax.swing.JMenuItem itemRptLBU_Excel;
     public javax.swing.JMenuItem itemRptLBU_PDF;
+    public javax.swing.JMenuItem itemRptSup_Excel;
     public javax.swing.JMenuItem itemRptSup_PDF;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;

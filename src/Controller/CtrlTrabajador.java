@@ -21,7 +21,7 @@ import Model.Trabajador;
 import Model.Turno;
 import View.FrmAdministrador;
 import Subviews.IFrmVentanaFecha;
-import Tables.DesingTabla;
+import Tables.DesignTabla;
 import View.IFrmTrabajador;
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
@@ -399,13 +399,13 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             String texto = frame_Trabajador.txt_buscar_Tbr.getText();
             if (texto.equals("")) {
                 try {
-                    DesingTabla.designTrabajador(frame_Trabajador);
+                    DesignTabla.designTrabajador(frame_Trabajador);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
                 try {
-                    DesingTabla.designTrabajadorB(frame_Trabajador, texto);
+                    DesignTabla.designTrabajadorB(frame_Trabajador, texto);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
@@ -416,13 +416,13 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
             String texto = frame_Trabajador.txt_buscar_bajas.getText();
             if (texto.equals("")) {
                 try {
-                    DesingTabla.designBajas(frame_Trabajador);
+                    DesignTabla.designBajas(frame_Trabajador);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             } else {
                 try {
-                    DesingTabla.designBajasB(frame_Trabajador, texto);
+                    DesignTabla.designBajasB(frame_Trabajador, texto);
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
@@ -499,26 +499,26 @@ public class CtrlTrabajador implements ActionListener, KeyListener {
     }
 
     public void actualizar() throws ParseException {
-        DesingTabla.designTrabajador(frame_Trabajador);
+        DesignTabla.designTrabajador(frame_Trabajador);
         frame_Trabajador.txt_total.setText(String.valueOf(frame_Trabajador.jTable_Trabajadores.getRowCount()));
         limpiar();
     }
 
     public void actualizar_bajas() throws ParseException {
-        DesingTabla.designBajas(frame_Trabajador);
+        DesignTabla.designBajas(frame_Trabajador);
     }
 
     public void DesingTrabajador() throws ParseException {
-        DesingTabla.designTrabajador(frame_Trabajador);
+        DesignTabla.designTrabajador(frame_Trabajador);
         setPlaceholderText();
     }
 
     public void DesingBajas() throws ParseException {
-        DesingTabla.designBajas(frame_Trabajador);
+        DesignTabla.designBajas(frame_Trabajador);
     }
 
     public void DesingSupervisor() throws ParseException {
-        DesingTabla.designSupervisorEdit(frame_Trabajador);
+        DesignTabla.designSupervisorEdit(frame_Trabajador);
         QueryFuctions.Llenar("area", "Nombre_Area", frame_Trabajador.cb_Area);
     }
 

@@ -1,6 +1,6 @@
 package Controller;
 
-import Documents.Generator_PDF;
+import Documents.GeneratorPDF;
 import Model.Trabajador;
 import Subviews.IFrmVentanaFecha;
 import com.toedter.calendar.JMonthChooser;
@@ -58,7 +58,7 @@ public class CtrlListaTrabajadores implements ActionListener {
             mod.setFecha_Antiguedad(fecha);
 
             try {
-                if (Generator_PDF.Nuevos_Trabajadores(mod)) {
+                if (GeneratorPDF.Nuevos_Trabajadores(mod)) {
 
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al generar");
@@ -69,7 +69,7 @@ public class CtrlListaTrabajadores implements ActionListener {
         } else if (e.getSource() == frm.btn_aceptar && title.equals("Listar Bajas de Trabajadores")) {
             LocalDate fecha = obtenerFechaDesdeJMonthChooser(frm.dc_Mes);
             try {
-                if (Generator_PDF.Bajas_Trabajadores(fecha)) {
+                if (GeneratorPDF.Bajas_Trabajadores(fecha)) {
                     JOptionPane.showMessageDialog(null, "Archivo Bajas generado correctamente");
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al generar");

@@ -5,7 +5,7 @@
  */
 package Subviews;
 
-import Tables.DesingTabla;
+import Tables.DesignTabla;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -46,7 +46,7 @@ public class SubMenuItem extends javax.swing.JPanel {
         setNegrita(lbD, D);
         setNegrita(lbLV, LV);
 
-        DesingTabla.designLBUTrabajadorArea(this, Sup, Pt);
+        DesignTabla.designLBUTrabajadorArea(this, Sup, Pt);
         if (act != null) {
             this.act = act;
         }

@@ -36,6 +36,7 @@ public class CtrlEditarCapacitacion implements ActionListener {
 
     void iniciar() throws SQLException, ParseException {
         ButtonFunctions.TxtBtnCapacitacion(texto, folio, frm, mod, modC);
+        frm.setTitle("Modificar Curso");
         frm.txt_PersonalA.setEditable(false);
         frm.txt_HorasH.setEditable(false);
     }

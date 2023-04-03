@@ -31,7 +31,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
-public class Generator_PDF extends Conexion {
+public class GeneratorPDF extends Conexion {
 
     private static int cont = 0;
     private static final Conexion conn = new Conexion();
@@ -144,7 +144,7 @@ public class Generator_PDF extends Conexion {
             doc.close();
             return true;
         } catch (DocumentException | FileNotFoundException | SQLException e) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, e);
+            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, e);
         }
         return false;
     }
@@ -215,7 +215,7 @@ public class Generator_PDF extends Conexion {
             JOptionPane.showMessageDialog(null, "Archivo Creado Correctamente");
             return true;
         } catch (DocumentException | FileNotFoundException | SQLException e) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, e);
+            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, e);
             return false;
         }
     }
@@ -280,7 +280,7 @@ public class Generator_PDF extends Conexion {
             System.err.println(e);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -356,7 +356,7 @@ public class Generator_PDF extends Conexion {
             System.err.println(e);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -429,7 +429,7 @@ public class Generator_PDF extends Conexion {
             System.err.println(ex);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -562,7 +562,7 @@ public class Generator_PDF extends Conexion {
             System.err.println(e);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -645,7 +645,7 @@ public class Generator_PDF extends Conexion {
             JOptionPane.showMessageDialog(null, "Archivo Creado");
             return true;
         } catch (DocumentException | FileNotFoundException | SQLException ex) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -700,7 +700,7 @@ public class Generator_PDF extends Conexion {
             System.err.println(ex);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(Generator_PDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }

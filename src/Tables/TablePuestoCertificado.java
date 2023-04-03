@@ -1,22 +1,22 @@
 package Tables;
 
-import Model.LBU;
+import Model.Puesto;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-public class TableLBUTbr extends AbstractTableModel {
+public class TablePuestoCertificado extends AbstractTableModel {
 
-    private List<LBU> LBU = new ArrayList<>();
-    private final String[] columnas = {"Turno", "Nómina", "Nombre"};
+    private List<Puesto> puesto = new ArrayList<>();
+    private final String[] columnas = {"Area", "Puesto", "Position"};
 
-    public TableLBUTbr(List<LBU> lbu) {
-        this.LBU = lbu;
+    public TablePuestoCertificado(List<Puesto> tbr) {
+        this.puesto = tbr;
     }
 
     @Override
     public int getRowCount() {
-        return LBU.size();
+        return puesto.size();
     }
 
     @Override
@@ -33,11 +33,11 @@ public class TableLBUTbr extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         switch (columnIndex) {
             case 0:
-                return LBU.get(rowIndex).getNombre_Turno();
+                return puesto.get(rowIndex).getArea_NombreArea();
             case 1:
-                return LBU.get(rowIndex).getFolio_Trabajador();
+                return puesto.get(rowIndex).getNombre_Puesto();
             case 2:
-                return LBU.get(rowIndex).getNombre_Trabajador();
+                return puesto.get(rowIndex).getNombre_Puesto_Ingles();
         }
         return null;
     }

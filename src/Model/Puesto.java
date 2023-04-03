@@ -13,6 +13,7 @@ public class Puesto {
     private int Diferencia_Trabajadores;
     private int Plantilla_Trabajadores;
     private int area_idArea;
+    private String area_NombreArea;
     private int TurnoA;
     private int TurnoB;
     private int TurnoC;
@@ -99,6 +100,14 @@ public class Puesto {
         this.area_idArea = area_idArea;
     }
 
+    public String getArea_NombreArea() {
+        return area_NombreArea;
+    }
+
+    public void setArea_NombreArea(String area_NombreArea) {
+        this.area_NombreArea = area_NombreArea;
+    }
+    
     public int getTurnoA() {
         return TurnoA;
     }

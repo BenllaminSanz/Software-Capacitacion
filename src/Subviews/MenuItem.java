@@ -6,7 +6,7 @@
 package Subviews;
 
 import Controller.CtrlEditarTrabajador;
-import Documents.Generator_PDF;
+import Documents.GeneratorPDF;
 import Model.LBU;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -209,7 +209,7 @@ public class MenuItem extends javax.swing.JPanel {
         LBU mod = new LBU();
         mod.setNombre_Supervisor(Supervisor);
         try {
-            Generator_PDF.LBUOperativoSupervisor(mod);
+            GeneratorPDF.LBUOperativoSupervisor(mod);
         } catch (Exception ex) {
             Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE,
                     "Error para la funcion Generator_PDF: ", ex);

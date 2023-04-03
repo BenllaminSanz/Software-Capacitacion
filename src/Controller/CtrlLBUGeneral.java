@@ -1,12 +1,13 @@
 package Controller;
 
 import ContextController.ContextoLBU;
-import Documents.Generator_PDF;
+import Documents.GeneratorExcel;
+import Documents.GeneratorPDF;
 import Funtions.CargarDatosTask;
 import Funtions.QueryFuctions;
 import Querys.Conexion;
 import Model.LBU;
-import Tables.DesingTabla;
+import Tables.DesignTabla;
 import View.IFrmLBU;
 import java.awt.Color;
 import java.awt.Cursor;
@@ -38,7 +39,10 @@ public class CtrlLBUGeneral implements ActionListener {
         this.frm.btn_RefreshTabla.addActionListener(this);
         this.frm.btn_Imprimir.addActionListener(this);
         this.frm.itemRptLBU_PDF.addActionListener(this);
+        this.frm.itemRptLBU_Excel.addActionListener(this);
         this.frm.itemRptSup_PDF.addActionListener(this);
+        this.frm.itemRptSup_Excel.addActionListener(this);
+         
     }
 
     //Funcion de inicio
@@ -59,31 +63,31 @@ public class CtrlLBUGeneral implements ActionListener {
 
             try {
                 if (area.equals("Todas las áreas...") && puesto.equals("Todos...") && turno.equals("Todos...")) {
-                    if (Generator_PDF.LBUGeneral()) {
+                    if (GeneratorPDF.LBUGeneral()) {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } else if (puesto.equals("Todos...") && turno.equals("Todos...")) {
                     mod.setNombre_Area(area);
-                    if (Generator_PDF.LBUOperativoArea(mod)) {
+                    if (GeneratorPDF.LBUOperativoArea(mod)) {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } else if (turno.equals("Todos...")) {
                     mod.setNombre_Area(area);
                     mod.setNombre_Puesto(puesto);
-                    if (Generator_PDF.LBUOperativoPuesto(mod)) {
+                    if (GeneratorPDF.LBUOperativoPuesto(mod)) {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } else if (puesto.equals("Todos...")) {
                     mod.setNombre_Area(area);
                     mod.setNombre_Turno(turno);
-                    if (Generator_PDF.LBUOperativoTurno(mod)) {
+                    if (GeneratorPDF.LBUOperativoTurno(mod)) {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 } else {
                     mod.setNombre_Area(area);
                     mod.setNombre_Puesto(puesto);
                     mod.setNombre_Turno(turno);
-                    if (Generator_PDF.LBUOperativoSelecto(mod)) {
+                    if (GeneratorPDF.LBUOperativoSelecto(mod)) {
                         frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                     }
                 }
@@ -103,14 +107,14 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
-                    DesingTabla.designLBUB(frm, mod, 1);
+                    DesignTabla.designLBUB(frm, mod, 1);
                 } else if (puesto.equals("Todos...")) {
                     mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
 
                     mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
                             "turno", "idturno", "nombre_turno", turno)));
-                    DesingTabla.designLBUB(frm, mod, 2);
+                    DesignTabla.designLBUB(frm, mod, 2);
                 } else if (turno.equals("Todos...")) {
                     mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
@@ -118,7 +122,7 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
                             "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
-                    DesingTabla.designLBUB(frm, mod, 3);
+                    DesignTabla.designLBUB(frm, mod, 3);
                 } else {
                     mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                             "area", "idArea", "Nombre_Area", area)));
@@ -129,7 +133,7 @@ public class CtrlLBUGeneral implements ActionListener {
                     mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
                             "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
-                    DesingTabla.designLBUB(frm, mod, 4);
+                    DesignTabla.designLBUB(frm, mod, 4);
                 }
             } catch (SQLException ex) {
                 Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
@@ -144,7 +148,18 @@ public class CtrlLBUGeneral implements ActionListener {
         if (e.getSource() == frm.itemRptLBU_PDF) {
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
-                Generator_PDF.LBUGeneral();
+                GeneratorPDF.LBUGeneral();
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            } catch (Exception ex) {
+                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            }
+        }
+        
+        if (e.getSource() == frm.itemRptLBU_Excel) {
+            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            try {
+                GeneratorExcel.LBUGeneral();
                 frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             } catch (Exception ex) {
                 Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
@@ -155,7 +170,18 @@ public class CtrlLBUGeneral implements ActionListener {
         if (e.getSource() == frm.itemRptSup_PDF) {
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
-                Generator_PDF.LBUResumenSupervisor(mod);
+                GeneratorPDF.LBUResumenSupervisor(mod);
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            } catch (Exception ex) {
+                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
+            }
+        }
+        
+        if (e.getSource() == frm.itemRptSup_Excel) {
+            frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+            try {
+                GeneratorExcel.LBUResumenSupervisor();
                 frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             } catch (Exception ex) {
                 Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
@@ -182,7 +208,7 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.cb_area.setSelectedIndex(0);
         frm.cb_puesto.setSelectedIndex(0);
         frm.cb_turno.setSelectedIndex(0);
-        DesingTabla.designLBU(frm, mod);
+        DesignTabla.designLBU(frm, mod);
     }
 
     public void CargarLBU_Total() {
@@ -231,8 +257,8 @@ public class CtrlLBUGeneral implements ActionListener {
 
     public void DesingTablas() {
         try {
-            DesingTabla.designLBU(frm, mod);
-            DesingTabla.designSupervisor(frm);
+            DesignTabla.designLBU(frm, mod);
+            DesignTabla.designSupervisor(frm);
             CargarLBU();
             CargarLBU_Total();
         } catch (ParseException ex) {

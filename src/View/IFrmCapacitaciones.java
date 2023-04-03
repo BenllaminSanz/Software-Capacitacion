@@ -38,7 +38,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         jTable_TrabajadoresCapacitacion = new javax.swing.JTable();
         btn_agregarArea = new javax.swing.JButton();
         btn_act1 = new javax.swing.JButton();
-        btn_agregarPuesto = new javax.swing.JButton();
+        btn_agregarParticipante = new javax.swing.JButton();
         btn_act2 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jTabbedPane1 = new javax.swing.JTabbedPane();
@@ -49,8 +49,9 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         jTable_Trabajadores_Certificados = new javax.swing.JTable();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        btn_agregarCertificado = new javax.swing.JButton();
+        jPanel6 = new javax.swing.JPanel();
+        jPanel7 = new javax.swing.JPanel();
 
         AgregarCapacitacion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         AgregarCapacitacion.setText("Agregar");
@@ -72,13 +73,16 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         item_EliminarTrabajadorCapacitacion.setText("Eliminar");
         PopMenu_TrabajadorCapacitacion.add(item_EliminarTrabajadorCapacitacion);
 
-        ItemAgregarCertificado.setText("jMenuItem1");
+        ItemAgregarCertificado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
+        ItemAgregarCertificado.setText("Agregar Certificado");
         PorMenu_Certificado.add(ItemAgregarCertificado);
 
-        ItemModifcarCertificado.setText("jMenuItem1");
+        ItemModifcarCertificado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconEdit.png"))); // NOI18N
+        ItemModifcarCertificado.setText("Modificar Certificado");
         PorMenu_Certificado.add(ItemModifcarCertificado);
 
-        Item_EliminarCertificado.setText("jMenuItem1");
+        Item_EliminarCertificado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
+        Item_EliminarCertificado.setText("Eliminar Certificado");
         PorMenu_Certificado.add(Item_EliminarCertificado);
 
         setClosable(true);
@@ -152,11 +156,11 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
             .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 464, Short.MAX_VALUE)
         );
 
-        btn_agregarArea.setText("Agregar Capacitación");
+        btn_agregarArea.setText("Agregar Curso");
 
         btn_act1.setText("Actualizar Tablas");
 
-        btn_agregarPuesto.setText("Agregar Participantes");
+        btn_agregarParticipante.setText("Agregar Participantes");
 
         btn_act2.setText("Actualizar Tablas");
 
@@ -175,7 +179,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(btn_agregarPuesto)
+                        .addComponent(btn_agregarParticipante)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btn_act2))
                     .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -186,18 +190,18 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btn_agregarArea)
                     .addComponent(btn_act1)
-                    .addComponent(btn_agregarPuesto)
+                    .addComponent(btn_agregarParticipante)
                     .addComponent(btn_act2))
                 .addGap(14, 14, 14))
         );
 
-        jTabbedPane2.addTab("Capacitaciones", jPanel1);
+        jTabbedPane2.addTab("Cursos de Capacitación", jPanel1);
 
         jTable_Certificaciones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -225,13 +229,11 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         ));
         jScrollPane4.setViewportView(jTable_Trabajadores_Certificados);
 
-        jButton1.setText("jButton1");
+        jButton1.setText("Agregar Personal Certificado");
 
-        jButton2.setText("jButton2");
+        jButton2.setText("Actualizar Tablas");
 
-        jButton3.setText("jButton3");
-
-        jButton4.setText("jButton4");
+        btn_agregarCertificado.setText("Agregar Certificado");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -239,19 +241,16 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jButton1)
-                        .addGap(73, 73, 73)
-                        .addComponent(jButton2))
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_agregarCertificado))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 735, Short.MAX_VALUE)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 677, Short.MAX_VALUE)
                     .addGroup(jPanel5Layout.createSequentialGroup()
-                        .addComponent(jButton4)
+                        .addComponent(jButton1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton3)))
+                        .addComponent(jButton2)))
                 .addContainerGap())
         );
         jPanel5Layout.setVerticalGroup(
@@ -265,18 +264,43 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1)
                     .addComponent(jButton2)
-                    .addComponent(jButton3)
-                    .addComponent(jButton4))
+                    .addComponent(btn_agregarCertificado))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Certificados", jPanel5);
+        jTabbedPane1.addTab("Por Certificado", jPanel5);
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 988, Short.MAX_VALUE)
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 510, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Por Puesto", jPanel6);
+
+        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
+        jPanel7.setLayout(jPanel7Layout);
+        jPanel7Layout.setHorizontalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 988, Short.MAX_VALUE)
+        );
+        jPanel7Layout.setVerticalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 510, Short.MAX_VALUE)
+        );
+
+        jTabbedPane1.addTab("Por Persona", jPanel7);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTabbedPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 988, Short.MAX_VALUE)
+            .addComponent(jTabbedPane1)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -289,7 +313,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jTabbedPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 988, Short.MAX_VALUE)
+            .addComponent(jTabbedPane2)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -307,9 +331,9 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JMenuItem AgregarCapacitacion;
     public javax.swing.JMenuItem EliminarCapacitacion;
-    private javax.swing.JMenuItem ItemAgregarCertificado;
-    private javax.swing.JMenuItem ItemModifcarCertificado;
-    private javax.swing.JMenuItem Item_EliminarCertificado;
+    public javax.swing.JMenuItem ItemAgregarCertificado;
+    public javax.swing.JMenuItem ItemModifcarCertificado;
+    public javax.swing.JMenuItem Item_EliminarCertificado;
     public javax.swing.JMenuItem ModificarCapacitacion;
     public javax.swing.JPopupMenu PopMenu_Capacitacion;
     public javax.swing.JPopupMenu PopMenu_TrabajadorCapacitacion;
@@ -317,18 +341,19 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
     public javax.swing.JButton btn_act1;
     public javax.swing.JButton btn_act2;
     public javax.swing.JButton btn_agregarArea;
-    public javax.swing.JButton btn_agregarPuesto;
+    public javax.swing.JButton btn_agregarCertificado;
+    public javax.swing.JButton btn_agregarParticipante;
     public javax.swing.JMenuItem item_AgregarTrabajadorCapacitacion;
     public javax.swing.JMenuItem item_EliminarTrabajadorCapacitacion;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
+    public javax.swing.JButton jButton1;
+    public javax.swing.JButton jButton2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;

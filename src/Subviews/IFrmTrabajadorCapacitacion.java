@@ -1,20 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JInternalFrame.java to edit this template
- */
 package Subviews;
 
-/**
- *
- * @author jesanchez
- */
+import javax.swing.ImageIcon;
+
 public class IFrmTrabajadorCapacitacion extends javax.swing.JInternalFrame {
 
-    /**
-     * Creates new form IFrmTrabjadorCapacitacion
-     */
+    public static String x;
+    ImageIcon icon = new ImageIcon(ClassLoader.getSystemResource("Images/IconParkdale.png"));
+
     public IFrmTrabajadorCapacitacion() {
         initComponents();
+        this.setFrameIcon(icon);
     }
 
     /**

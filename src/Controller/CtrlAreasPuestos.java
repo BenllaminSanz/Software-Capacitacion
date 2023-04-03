@@ -13,7 +13,7 @@ import Model.Area;
 import Querys.ConsultasArea;
 import Querys.ConsultasPuesto;
 import Model.Puesto;
-import Tables.DesingTabla;
+import Tables.DesignTabla;
 import View.FrmAdministrador;
 import View.IFrmAreasPuestos;
 import java.awt.event.ActionEvent;
@@ -64,7 +64,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         setWindowProperties();
 
         //Modelos para las Tablas
-        DesingTabla.designAreas(frame_AreaPuestos);
+        DesignTabla.designAreas(frame_AreaPuestos);
     }
 
     @Override
@@ -112,7 +112,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 if (option == JOptionPane.OK_OPTION) {
                     if (consultas_Area.eliminar(modelo_Area)) {
                         JOptionPane.showMessageDialog(null, "Área eliminada");
-                        DesingTabla.designAreas(frame_AreaPuestos);
+                        DesignTabla.designAreas(frame_AreaPuestos);
                     } else {
                         JOptionPane.showMessageDialog(null, "Error al eliminar área");
                     }
@@ -180,7 +180,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         List<Object> validSourcesActualizarArea = Arrays.asList(frame_AreaPuestos.btn_act1);
         if (validSourcesActualizarArea.contains(e.getSource())) {
             try {
-                DesingTabla.designAreas(frame_AreaPuestos);
+                DesignTabla.designAreas(frame_AreaPuestos);
             } catch (ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -193,7 +193,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
                         frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
                 int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area));
-                DesingTabla.designPuestosArea(frame_AreaPuestos, idArea);
+                DesignTabla.designPuestosArea(frame_AreaPuestos, idArea);
             } catch (ParseException | SQLException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -214,7 +214,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
 
             try {
                 int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area));
-                DesingTabla.designPuestosArea(frame_AreaPuestos, idArea);
+                DesignTabla.designPuestosArea(frame_AreaPuestos, idArea);
 
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class

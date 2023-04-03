@@ -5,16 +5,20 @@ package Funtions;
 
 import Model.Area;
 import Model.Capacitacion;
+import Model.Certificado;
 import Querys.ConsultasArea;
 import Querys.ConsultasPuesto;
 import Querys.ConsultasTrabajador;
 import Model.Puesto;
 import Model.Trabajador;
 import Querys.ConsultasCapacitacion;
+import Querys.ConsultasCertificado;
 import Subviews.IFrmEditarArea;
 import Subviews.IFrmEditarCapacitacion;
+import Subviews.IFrmEditarCertificado;
 import Subviews.IFrmEditarPuesto;
 import Subviews.IFrmEditarTrabajador;
+import Tables.DesignTabla;
 import java.sql.SQLException;
 import java.text.ParseException;
 
@@ -139,6 +143,26 @@ public class ButtonFunctions {
                     frm.repaint();
                     break;
                 }
+        }
+    }
+
+    public static void TxtBtnCertificado(String texto, IFrmEditarCertificado frm, Certificado mod, ConsultasCertificado modC) {
+        switch (texto) {
+            case "Guardar":
+                frm.setTitle("Agregar Certificado");
+                frm.btn_guardar.setText(texto);
+                frm.repaint();
+                break;
+
+            case "Actualizar":
+                frm.btn_guardar.setText(texto);
+                if (modC.buscar(mod)) {
+                    frm.txt_Capacitacion.setText(mod.getNombre_certificacion());
+                    frm.txtA_Desc.setText(mod.getDescripcion_certificado());
+                    DesignTabla.designPuestoCertificado(frm, mod.getIdcertificacion());
+                    frm.repaint();
+                }
+                break;
         }
     }
 

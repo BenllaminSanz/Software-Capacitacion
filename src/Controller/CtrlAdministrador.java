@@ -7,7 +7,7 @@ del sistema*/
 package Controller;
 
 import ContextController.ContextoAreasPuestos;
-import ContextController.ContextoCapacitaciones;
+import ContextController.ContextoCapacitacionesCertificaciones;
 import ContextController.ContextoLBU;
 import ContextController.ContextoTrabajador;
 import Funtions.DateTools;
@@ -142,8 +142,8 @@ public class CtrlAdministrador implements ActionListener {
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
                 try {
-                    ContextoCapacitaciones contextoCapacitaciones = new ContextoCapacitaciones(frame);
-                    CtrlCapacitacion ctrl = new CtrlCapacitacion(contextoCapacitaciones);
+                    ContextoCapacitacionesCertificaciones contextoCapacitaciones = new ContextoCapacitacionesCertificaciones(frame);
+                    CtrlCapacitacionCertificados ctrl = new CtrlCapacitacionCertificados(contextoCapacitaciones);
                     ctrl.iniciar();
                     ViewTools.Centrar(frame, contextoCapacitaciones.frmL);
                     frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));

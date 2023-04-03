@@ -1,21 +1,21 @@
 package Controller;
 
 import ContextController.ContextoCapacitacionTrabajador;
-import ContextController.ContextoCapacitaciones;
+import ContextController.ContextoCapacitacionesCertificaciones;
+import ContextController.ContextoEditarCertificaciones;
 import ContextController.ContextoEditarCapacitacion;
 import Funtions.QueryFuctions;
 import Funtions.ViewTools;
 import Model.Capacitacion;
+import Model.Certificado;
 import Model.Trabajador;
 import Querys.ConsultasCapacitacion;
-import Querys.ConsultasTrabajador;
-import Tables.DesingTabla;
+import Querys.ConsultasCertificado;
+import Tables.DesignTabla;
 import View.FrmAdministrador;
 import View.IFrmCapacitaciones;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.Arrays;
@@ -26,36 +26,40 @@ import javax.swing.JOptionPane;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
+public class CtrlCapacitacionCertificados implements ActionListener, ListSelectionListener {
 
+    private final Trabajador modT;
     private final Capacitacion modC;
     private final ConsultasCapacitacion modCC;
-    public Trabajador modT;
-    public ConsultasTrabajador modTC;
+    private final Certificado modCt;
+    private final ConsultasCertificado modCCt;
     private final IFrmCapacitaciones frm;
-    public static PreparedStatement ps = null;
-    public static ResultSet rs = null;
     private final FrmAdministrador frmA;
 
     //Relacionamos el controlador con la vista
-    public CtrlCapacitacion(ContextoCapacitaciones contexto) {
+    public CtrlCapacitacionCertificados(ContextoCapacitacionesCertificaciones contexto) {
         this.modC = contexto.modC;
         this.modCC = contexto.modCC;
         this.modT = contexto.modT;
-        this.modTC = contexto.modTC;
+        this.modCt = contexto.modCt;
+        this.modCCt = contexto.modCCt;
         this.frm = contexto.frmL;
         this.frmA = contexto.frame;
         this.frm.AgregarCapacitacion.addActionListener(this);
         this.frm.ModificarCapacitacion.addActionListener(this);
         this.frm.EliminarCapacitacion.addActionListener(this);
+        this.frm.btn_agregarCertificado.addActionListener(this);
         this.frm.jTable_Capacitaciones.getSelectionModel().addListSelectionListener(this);
         this.frm.jTable_Certificaciones.getSelectionModel().addListSelectionListener(this);
         this.frm.btn_agregarArea.addActionListener(this);
         this.frm.item_AgregarTrabajadorCapacitacion.addActionListener(this);
         this.frm.item_EliminarTrabajadorCapacitacion.addActionListener(this);
-        this.frm.btn_agregarPuesto.addActionListener(this);
+        this.frm.btn_agregarParticipante.addActionListener(this);
         this.frm.btn_act1.addActionListener(this);
         this.frm.btn_act2.addActionListener(this);
+        this.frm.ItemAgregarCertificado.addActionListener(this);
+        this.frm.ItemModifcarCertificado.addActionListener(this);
+        this.frm.Item_EliminarCertificado.addActionListener(this);
     }
 
     void iniciar() throws ParseException {
@@ -73,7 +77,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.frm);
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
@@ -89,7 +93,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.frm);
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
@@ -109,11 +113,11 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                     }
                 }
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
-        List<Object> validSourcesAgregarTrabajador = Arrays.asList(frm.btn_agregarPuesto, frm.item_AgregarTrabajadorCapacitacion);
+        List<Object> validSourcesAgregarTrabajador = Arrays.asList(frm.btn_agregarParticipante, frm.item_AgregarTrabajadorCapacitacion);
         if (validSourcesAgregarTrabajador.contains(e.getSource())) {
             try {
                 String cap = frm.jTable_Capacitaciones.getValueAt(
@@ -125,7 +129,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.frm);
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
@@ -140,23 +144,66 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                 modT.setFolio_Trabajador(tbr);
                 modC.setIdcapacitacion(idCapacitacion);
                 if (modCC.eliminarTrabajador(modC, modT)) {
-
                     String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                             frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-                    DesingTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
+                    DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
 
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al guardar");
                 }
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+        List<Object> validSourcesAgregarCertificado = Arrays.asList(frm.btn_agregarCertificado, frm.ItemAgregarCertificado);
+        if (validSourcesAgregarCertificado.contains(e.getSource())) {
+            String txtBoton = "Guardar";
+            ContextoEditarCertificaciones contexto = new ContextoEditarCertificaciones(txtBoton, modCt, frmA);
+            CtrlEditarCertificados ctrl = new CtrlEditarCertificados(contexto);
+            ctrl.iniciar();
+            ViewTools.Centrar(frmA, contexto.frm);
+        }
+
+        if (e.getSource() == frm.ItemModifcarCertificado) {
+            try {
+                String cer = frm.jTable_Certificaciones.getValueAt(
+                        frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
+                int idCertificacion = Integer.parseInt(
+                        QueryFuctions.Capturar("certificado", "idcertificacion", "nombre_certificacion", cer));
+                modCt.setIdcertificacion(idCertificacion);
+                String txtBoton = "Actualizar";
+                ContextoEditarCertificaciones contexto = new ContextoEditarCertificaciones(txtBoton, modCt, frmA);
+                CtrlEditarCertificados ctrl = new CtrlEditarCertificados(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.frm);
+            } catch (SQLException ex) {
+                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+        if (e.getSource() == frm.Item_EliminarCertificado) {
+            try {
+                String tbr = frm.jTable_Certificaciones.getValueAt(
+                        frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
+                int idCertificado = Integer.parseInt(
+                        QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", tbr));
+                modCt.setIdcertificacion(idCertificado);
+                int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este Certificado?");
+                if (option == JOptionPane.OK_OPTION) {
+                    if (modCCt.eliminar(modCt)) {
+                        JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
+                    }
+                }
+            } catch (SQLException ex) {
+                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
         List<Object> validSourcesActualizar1 = Arrays.asList(frm.btn_act1);
         if (validSourcesActualizar1.contains(e.getSource())) {
             try {
-                DesingTabla.designCapacitacion(frm);
+                DesignTabla.designCapacitacion(frm);
             } catch (ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -168,7 +215,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                 String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                         frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
                 int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-                DesingTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
+                DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
             } catch (ParseException | SQLException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -176,8 +223,8 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
     }
 
     public void DesingTablas() throws ParseException {
-        DesingTabla.designCapacitacion(frm);
-        DesingTabla.designCertificado(frm);
+        DesignTabla.designCapacitacion(frm);
+        DesignTabla.designCertificado(frm);
     }
 
     @Override
@@ -188,7 +235,7 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                     frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
             try {
                 int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-                DesingTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
+                DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlAreasPuestos.class
                         .getName()).log(Level.SEVERE, null, ex);
@@ -201,10 +248,9 @@ public class CtrlCapacitacion implements ActionListener, ListSelectionListener {
                     frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
             try {
                 int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", Certificado));
-                DesingTabla.designCertificacion(frm, idCapacitacion);
+                DesignTabla.designCertificacion(frm, idCapacitacion);
             } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlAreasPuestos.class
-                        .getName()).log(Level.SEVERE, null, ex);
+                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
     }

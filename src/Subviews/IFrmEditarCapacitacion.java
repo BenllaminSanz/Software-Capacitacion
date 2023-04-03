@@ -1,11 +1,5 @@
 package Subviews;
 
-import Funtions.QueryFuctions;
-import java.awt.Toolkit;
-import java.awt.event.ItemEvent;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.ImageIcon;
 
 public class IFrmEditarCapacitacion extends javax.swing.JInternalFrame {

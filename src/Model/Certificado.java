@@ -4,6 +4,7 @@ public class Certificado {
 
     private int idcertificacion;
     private String nombre_certificacion;
+    private String descripcion_certificado;
 
     public int getIdcertificacion() {
         return idcertificacion;
@@ -21,4 +22,11 @@ public class Certificado {
         this.nombre_certificacion = nombre_certificacion;
     }
 
+    public String getDescripcion_certificado() {
+        return descripcion_certificado;
+    }
+
+    public void setDescripcion_certificado(String descripcion_certificado) {
+        this.descripcion_certificado = descripcion_certificado;
+    }
 }

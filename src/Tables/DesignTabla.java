@@ -1,6 +1,8 @@
 package Tables;
 
 import Model.LBU;
+import Subviews.IFrmEditarCertificado;
+import Subviews.IFrmPuestoCertificado;
 import Subviews.IFrmTrabajadorCapacitacion;
 import Subviews.SubMenuItem;
 import View.IFrmAreasPuestos;
@@ -22,7 +24,7 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableRowSorter;
 
-public class DesingTabla {
+public class DesignTabla {
 
     public static void designTrabajador(IFrmTrabajador frm) throws ParseException {
         //Modelo de la tabla personaliza de trabajador
@@ -215,7 +217,7 @@ public class DesingTabla {
 
     public static void designLBUTrabajadorArea(SubMenuItem frm, int a, int b) {
         //Modelo de la tabla personaliza de trabajador
-        TableLBUTbr Tlbu = new TableLBUTbr(CargarTabla.cargarTablaLBUResumenTrabajador(a, b));
+        TableLBUTrabajador Tlbu = new TableLBUTrabajador(CargarTabla.cargarTablaLBUResumenTrabajador(a, b));
         frm.jTable_Trabajadores_Supervisor.setModel(Tlbu);
 
         JTableHeader header = frm.jTable_Trabajadores_Supervisor.getTableHeader();
@@ -429,6 +431,54 @@ public class DesingTabla {
         colum.getColumn(1).setPreferredWidth(200);
     }
 
+    public static void designPuestoCertificado(IFrmEditarCertificado frm, int idCertificado) {
+        TablePuestoCertificado Ttbr = new TablePuestoCertificado(
+                CargarTabla.cargarTablaPuestoCertificado(idCertificado));
+        frm.jTable_PuestosCertificado.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_PuestosCertificado.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_PuestosCertificado.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(200);
+    }
+
+    public static void designPuestoCertificadoAgregar(IFrmPuestoCertificado frm, int idPuesto) {
+        TablePuestoCertificado Ttbr = new TablePuestoCertificado(
+                CargarTabla.cargarTablaPuestoCertificadoAgregar(idPuesto));
+        frm.jTable_Trabajadores.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Trabajadores.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(200);
+    }
+
+    public static void designPuestoCertificadoAgregarFiltrado(IFrmPuestoCertificado frm, int idcertificacion, int area) {
+        TablePuestoCertificado Ttbr = new TablePuestoCertificado(
+                CargarTabla.cargarTablaPuestoCertificadoAgregarFiltrar(idcertificacion, area));
+        frm.jTable_Trabajadores.setModel(Ttbr);
+
+        //Defino un diseño para el encabezado de la tabla
+        JTableHeader header = frm.jTable_Trabajadores.getTableHeader();
+        ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(
+                JLabel.CENTER);
+
+        //Difino diseño de la columnas 
+        TableColumnModel colum = frm.jTable_Trabajadores.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(60);
+        colum.getColumn(1).setPreferredWidth(200);
+    }
+
     public static DefaultTableCellRenderer createTooltipRenderer() {
         return new DefaultTableCellRenderer() {
             @Override
@@ -443,4 +493,5 @@ public class DesingTabla {
             }
         };
     }
+
 }
