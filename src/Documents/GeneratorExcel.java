@@ -45,30 +45,30 @@ public class GeneratorExcel extends Conexion {
                     // Escribir los encabezados de cada área en la hoja de cálculo
                     row = sheet.createRow(rowIndex++);
                     row.createCell(0).setCellValue(rs1.getString("Nombre_Puesto"));
-                    row.createCell(1).setCellValue("Propuesta");
-                    row.createCell(2).setCellValue("Diferencia");
-                    row.createCell(3).setCellValue("Plantilla");
-                    row.createCell(4).setCellValue("A");
-                    row.createCell(5).setCellValue("B");
-                    row.createCell(6).setCellValue("C");
-                    row.createCell(7).setCellValue("D");
-                    row.createCell(8).setCellValue("LV");
+                    row.createCell(4).setCellValue("Propuesta");
+                    row.createCell(5).setCellValue("Diferencia");
+                    row.createCell(6).setCellValue("Plantilla");
+                    row.createCell(7).setCellValue("A");
+                    row.createCell(8).setCellValue("B");
+                    row.createCell(9).setCellValue("C");
+                    row.createCell(10).setCellValue("D");
+                    row.createCell(11).setCellValue("LV");
                     row = sheet.createRow(rowIndex++);
                     row.createCell(0).setCellValue(rs1.getString("Nombre_Puesto_Ingles"));
-                    row.createCell(1).setCellValue(rs1.getString("Propuesto"));
-                    row.createCell(2).setCellValue(rs1.getString("Diferencia"));
-                    row.createCell(3).setCellValue(rs1.getString("Plantilla"));
-                    row.createCell(4).setCellValue(rs1.getString("A"));
-                    row.createCell(5).setCellValue(rs1.getString("B"));
-                    row.createCell(6).setCellValue(rs1.getString("C"));
-                    row.createCell(7).setCellValue(rs1.getString("D"));
-                    row.createCell(8).setCellValue(rs1.getString("LV"));
+                    row.createCell(4).setCellValue(rs1.getString("Propuesto"));
+                    row.createCell(5).setCellValue(rs1.getString("Diferencia"));
+                    row.createCell(6).setCellValue(rs1.getString("Plantilla"));
+                    row.createCell(7).setCellValue(rs1.getString("A"));
+                    row.createCell(8).setCellValue(rs1.getString("B"));
+                    row.createCell(9).setCellValue(rs1.getString("C"));
+                    row.createCell(10).setCellValue(rs1.getString("D"));
+                    row.createCell(11).setCellValue(rs1.getString("LV"));
                     if (rs1.getInt("Plantilla") > 0) {
                         // Escribir los encabezados de los trabajadores en la hoja de cálculo
                         row = sheet.createRow(rowIndex++);
                         row.createCell(0).setCellValue("Folio Trabajador");
                         row.createCell(1).setCellValue("Nombre Trabajador");
-                        row.createCell(2).setCellValue("Turno");
+                        row.createCell(6).setCellValue("Turno");
 
                         for (String workerType : Arrays.asList("A", "B", "C", "D", "LV")) {
                             ResultSet datosTrabajadorRs = Desing_PDF.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
@@ -78,7 +78,7 @@ public class GeneratorExcel extends Conexion {
                                 row = sheet.createRow(rowIndex++);
                                 row.createCell(0).setCellValue(datosTrabajadorRs.getString("Folio_Trabajador"));
                                 row.createCell(1).setCellValue(datosTrabajadorRs.getString("Nombre_Trabajador"));
-                                row.createCell(8).setCellValue(workerType);
+                                row.createCell(6).setCellValue(workerType);
                             }
                         }
                         rowIndex++;

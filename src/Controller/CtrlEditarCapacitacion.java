@@ -7,6 +7,8 @@ import Querys.ConsultasCapacitacion;
 import Subviews.IFrmEditarCapacitacion;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
 import java.sql.SQLException;
 import java.text.ParseException;
 import java.util.logging.Level;
@@ -14,7 +16,7 @@ import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
-public class CtrlEditarCapacitacion implements ActionListener {
+public class CtrlEditarCapacitacion implements ActionListener, ItemListener {
 
     private final Capacitacion mod;
     private final ConsultasCapacitacion modC;
@@ -32,6 +34,7 @@ public class CtrlEditarCapacitacion implements ActionListener {
         this.frm.btn_guardar.addActionListener(this);
         this.frm.btn_limpiar.addActionListener(this);
         this.frm.btn_cancelar.addActionListener(this);
+        this.frm.jComboBox1.addItemListener(this);
     }
 
     void iniciar() throws SQLException, ParseException {
@@ -121,5 +124,14 @@ public class CtrlEditarCapacitacion implements ActionListener {
         frm.txt_PersonalE.setText(null);
         frm.txt_PersonalA.setText(null);
 
+    }
+
+    @Override
+    public void itemStateChanged(ItemEvent e) {
+        if (e.getStateChange() == ItemEvent.SELECTED) {
+             String selectedItem = (String) e.getItem();
+            if (selectedItem.equals("Operativo")) {
+            }
+        }
     }
 }

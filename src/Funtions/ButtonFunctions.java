@@ -127,6 +127,7 @@ public class ButtonFunctions {
             case "Guardar":
                 frm.btn_guardar.setText(texto);
                 frm.repaint();
+                frm.setSize(384, 595);
                 break;
             case "Actualizar":
                 frm.btn_guardar.setText(texto);
