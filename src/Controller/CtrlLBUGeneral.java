@@ -33,8 +33,8 @@ public class CtrlLBUGeneral implements ActionListener {
 
     //Relacionamos el controlador con la vista
     public CtrlLBUGeneral(ContextoLBU contexto) {
-        this.mod = contexto.modL;
-        this.frm = contexto.frmL;
+        this.mod = contexto.modeloLBU;
+        this.frm = contexto.ventanaLBU;
         this.frm.btn_Consultar.addActionListener(this);
         this.frm.btn_RefreshTabla.addActionListener(this);
         this.frm.btn_Imprimir.addActionListener(this);

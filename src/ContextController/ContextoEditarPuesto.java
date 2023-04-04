@@ -7,17 +7,17 @@ import Subviews.IFrmEditarPuesto;
 
 public class ContextoEditarPuesto {
 
-    public Puesto mod;
-    public ConsultasPuesto modC;
-    public IFrmEditarPuesto frm;
+    public Puesto modeloPuesto;
+    public ConsultasPuesto consultasPuesto;
+    public IFrmEditarPuesto ventanaEditarPuesto;
     public String texto = null;
     public int folio;
 
-    public ContextoEditarPuesto(String boton, int folioTrabajador) {
-        mod = new Puesto();
-        modC = new ConsultasPuesto();
-        frm = new IFrmEditarPuesto();
-        texto = boton;
+    public ContextoEditarPuesto(String textoBotón, int folioTrabajador) {
+        modeloPuesto = new Puesto();
+        consultasPuesto = new ConsultasPuesto();
+        ventanaEditarPuesto = new IFrmEditarPuesto();
+        texto = textoBotón;
         folio = folioTrabajador;
     }
 }

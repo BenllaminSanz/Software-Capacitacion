@@ -80,7 +80,7 @@ public class CtrlAdministrador implements ActionListener {
                     ContextoAreasPuestos contextoAreasPuestos = new ContextoAreasPuestos(frame);
                     CtrlAreasPuestos ctrl = new CtrlAreasPuestos(contextoAreasPuestos);
                     ctrl.iniciar();
-                    ViewTools.Centrar(frame, contextoAreasPuestos.frmT);
+                    ViewTools.Centrar(frame, contextoAreasPuestos.ventanaAreasPuestos);
                     frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
@@ -103,7 +103,7 @@ public class CtrlAdministrador implements ActionListener {
                     //Llamada al Controlador de trabajador
                     CtrlTrabajador ctrl = new CtrlTrabajador(contextoTrabajador);
                     ctrl.iniciar();
-                    ViewTools.Centrar(frame, contextoTrabajador.frmT);
+                    ViewTools.Centrar(frame, contextoTrabajador.ventanaTrabajador);
                     frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
@@ -124,7 +124,7 @@ public class CtrlAdministrador implements ActionListener {
                     ContextoLBU contextoLBU = new ContextoLBU(frame);
                     CtrlLBUGeneral ctrl = new CtrlLBUGeneral(contextoLBU);
                     ctrl.iniciar();
-                    ViewTools.Centrar(frame, contextoLBU.frmL);
+                    ViewTools.Centrar(frame, contextoLBU.ventanaLBU);
                     frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (Exception ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
@@ -145,7 +145,7 @@ public class CtrlAdministrador implements ActionListener {
                     ContextoCapacitacionesCertificaciones contextoCapacitaciones = new ContextoCapacitacionesCertificaciones(frame);
                     CtrlCapacitacionCertificados ctrl = new CtrlCapacitacionCertificados(contextoCapacitaciones);
                     ctrl.iniciar();
-                    ViewTools.Centrar(frame, contextoCapacitaciones.frmL);
+                    ViewTools.Centrar(frame, contextoCapacitaciones.ventanaCapacitacion);
                     frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
                 } catch (ParseException ex) {
                     Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,

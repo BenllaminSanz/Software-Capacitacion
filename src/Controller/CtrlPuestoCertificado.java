@@ -26,11 +26,11 @@ public class CtrlPuestoCertificado implements ActionListener {
     private final IFrmPuestoCertificado frm;
 
     public CtrlPuestoCertificado(ContextoPuestoCertificado contexto) {
-        this.mod = contexto.modC;
-        this.modP = contexto.mod;
-        this.modC = contexto.modCC;
-        this.frmE = contexto.frmE;
-        this.frm = contexto.frm;
+        this.mod = contexto.modeloCertificado;
+        this.modP = contexto.modeloPuesto;
+        this.modC = contexto.consultasCertificado;
+        this.frmE = contexto.ventanaEditarCertificado;
+        this.frm = contexto.ventanaAdministrador;
         this.frm.btn_AgregarPuesto.addActionListener(this);
         this.frm.btn_RefreshTabla.addActionListener(this);
         this.frm.btn_filtrar.addActionListener(this);

@@ -9,19 +9,19 @@ import View.FrmAdministrador;
 import View.IFrmAreasPuestos;
 
 public class ContextoAreasPuestos {
-    public Area mod;
-    public ConsultasArea modC;
-    public Puesto mod2;
-    public ConsultasPuesto modC2;
-    public IFrmAreasPuestos frmT;
-    public FrmAdministrador frame;
+    public Area modeloArea;
+    public ConsultasArea consultasArea;
+    public Puesto modeloPuesto;
+    public ConsultasPuesto consultasPuesto;
+    public IFrmAreasPuestos ventanaAreasPuestos;
+    public FrmAdministrador ventanaAdministrador;
 
-    public ContextoAreasPuestos(FrmAdministrador frm) {
-        mod = new Area();
-        modC = new ConsultasArea();
-        mod2 = new Puesto();
-        modC2 = new ConsultasPuesto();
-        frmT = new IFrmAreasPuestos();
-        frame = frm;
+    public ContextoAreasPuestos(FrmAdministrador frmAdministrador) {
+        modeloArea = new Area();
+        consultasArea = new ConsultasArea();
+        modeloPuesto = new Puesto();
+        consultasPuesto = new ConsultasPuesto();
+        ventanaAreasPuestos = new IFrmAreasPuestos();
+        ventanaAdministrador = frmAdministrador;
     }
 }

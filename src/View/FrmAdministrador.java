@@ -12,12 +12,12 @@ public class FrmAdministrador extends javax.swing.JFrame {
 
         Desktop_Administrador = new javax.swing.JDesktopPane();
         Panel_Funciones_Administrador = new javax.swing.JPanel();
-        jLabel_Logo = new javax.swing.JLabel();
         Panel_Botones = new javax.swing.JPanel();
         btn_AreasPuestos = new javax.swing.JButton();
         btn_Trabajadores = new javax.swing.JButton();
         btn_LBU = new javax.swing.JButton();
         btn_Capacitaciones = new javax.swing.JButton();
+        jLabel_Logo = new javax.swing.JLabel();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         itm_AreasPuestos = new javax.swing.JMenuItem();
@@ -32,10 +32,6 @@ public class FrmAdministrador extends javax.swing.JFrame {
         Desktop_Administrador.setBackground(new java.awt.Color(175, 196, 174));
 
         Panel_Funciones_Administrador.setBackground(new java.awt.Color(255, 255, 255));
-        Panel_Funciones_Administrador.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel_Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/LogoParkdale.png"))); // NOI18N
-        Panel_Funciones_Administrador.add(jLabel_Logo, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 200, 55));
 
         Panel_Botones.setBackground(new java.awt.Color(255, 255, 255));
         Panel_Botones.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -45,30 +41,49 @@ public class FrmAdministrador extends javax.swing.JFrame {
         btn_AreasPuestos.setText("Áreas y Puestos");
         btn_AreasPuestos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_AreasPuestos.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        Panel_Botones.add(btn_AreasPuestos, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 15, 150, 45));
+        Panel_Botones.add(btn_AreasPuestos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 15, 150, 45));
 
         btn_Trabajadores.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_Trabajadores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconWorker.png"))); // NOI18N
         btn_Trabajadores.setText("Trabajadores");
         btn_Trabajadores.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_Trabajadores.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        Panel_Botones.add(btn_Trabajadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 15, 150, 45));
+        Panel_Botones.add(btn_Trabajadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 15, 150, 45));
 
         btn_LBU.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_LBU.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCotton.png"))); // NOI18N
         btn_LBU.setText("LBU Operativo");
         btn_LBU.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_LBU.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        Panel_Botones.add(btn_LBU, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 15, 150, 45));
+        Panel_Botones.add(btn_LBU, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 15, 150, 45));
 
         btn_Capacitaciones.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_Capacitaciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCertifycate.png"))); // NOI18N
         btn_Capacitaciones.setText("Capacitaciónes ");
         btn_Capacitaciones.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_Capacitaciones.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        Panel_Botones.add(btn_Capacitaciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 15, 150, 45));
+        Panel_Botones.add(btn_Capacitaciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 15, 150, 45));
 
-        Panel_Funciones_Administrador.add(Panel_Botones, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 0, -1, 75));
+        jLabel_Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/LogoParkdale.png"))); // NOI18N
+
+        javax.swing.GroupLayout Panel_Funciones_AdministradorLayout = new javax.swing.GroupLayout(Panel_Funciones_Administrador);
+        Panel_Funciones_Administrador.setLayout(Panel_Funciones_AdministradorLayout);
+        Panel_Funciones_AdministradorLayout.setHorizontalGroup(
+            Panel_Funciones_AdministradorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Panel_Funciones_AdministradorLayout.createSequentialGroup()
+                .addComponent(Panel_Botones, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 130, Short.MAX_VALUE)
+                .addComponent(jLabel_Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
+        );
+        Panel_Funciones_AdministradorLayout.setVerticalGroup(
+            Panel_Funciones_AdministradorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(Panel_Botones, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, Panel_Funciones_AdministradorLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel_Logo, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
 
         jMenu1.setText("Navegar");
 
@@ -106,7 +121,7 @@ public class FrmAdministrador extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(Panel_Funciones_Administrador, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(Panel_Funciones_Administrador, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, 0)
                 .addComponent(Desktop_Administrador, javax.swing.GroupLayout.DEFAULT_SIZE, 502, Short.MAX_VALUE))
         );

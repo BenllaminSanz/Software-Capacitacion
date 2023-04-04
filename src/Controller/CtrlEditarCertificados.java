@@ -27,10 +27,10 @@ public class CtrlEditarCertificados implements ActionListener {
     private String texto = null;
     
     CtrlEditarCertificados(ContextoEditarCertificaciones contexto) {
-        this.mod = contexto.modCt;
-        this.modC = contexto.modCCt;
-        this.frm = contexto.frm;
-        this.frmA = contexto.frame;
+        this.mod = contexto.modeloCertificado;
+        this.modC = contexto.consultasCertificado;
+        this.frm = contexto.ventanaEditarCertificado;
+        this.frmA = contexto.ventanaAdministrador;
         this.texto = contexto.texto;
         this.frm.btn_guardar.addActionListener(this);
         this.frm.btn_eliminarPuesto.addActionListener(this);
@@ -87,7 +87,7 @@ public class CtrlEditarCertificados implements ActionListener {
             ContextoPuestoCertificado contexto = new ContextoPuestoCertificado(mod, frm);
             CtrlPuestoCertificado ctrl = new CtrlPuestoCertificado(contexto);
             ctrl.iniciar();
-            ViewTools.Centrar(frmA, contexto.frm);
+            ViewTools.Centrar(frmA, contexto.ventanaAdministrador);
         }
         
         if (e.getSource() == frm.btn_eliminarPuesto) {

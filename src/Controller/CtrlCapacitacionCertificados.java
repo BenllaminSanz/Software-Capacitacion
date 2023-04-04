@@ -38,13 +38,13 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
 
     //Relacionamos el controlador con la vista
     public CtrlCapacitacionCertificados(ContextoCapacitacionesCertificaciones contexto) {
-        this.modC = contexto.modC;
-        this.modCC = contexto.modCC;
-        this.modT = contexto.modT;
-        this.modCt = contexto.modCt;
-        this.modCCt = contexto.modCCt;
-        this.frm = contexto.frmL;
-        this.frmA = contexto.frame;
+        this.modC = contexto.modeloCapacitacion;
+        this.modCC = contexto.consultasCapacitacion;
+        this.modT = contexto.modeloTrabajador;
+        this.modCt = contexto.modeloCartificado;
+        this.modCCt = contexto.consultasCertificado;
+        this.frm = contexto.ventanaCapacitacion;
+        this.frmA = contexto.ventanaAdministrador;
         this.frm.AgregarCapacitacion.addActionListener(this);
         this.frm.ModificarCapacitacion.addActionListener(this);
         this.frm.EliminarCapacitacion.addActionListener(this);
@@ -75,7 +75,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
                 ContextoEditarCapacitacion contexto = new ContextoEditarCapacitacion(txtBoton, null);
                 CtrlEditarCapacitacion ctrl = new CtrlEditarCapacitacion(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.frm);
+                ViewTools.Centrar(frmA, contexto.ventanaEditarCapacitacion);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -91,7 +91,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
                 ContextoEditarCapacitacion contexto = new ContextoEditarCapacitacion(txtBoton, folio);
                 CtrlEditarCapacitacion ctrl = new CtrlEditarCapacitacion(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.frm);
+                ViewTools.Centrar(frmA, contexto.ventanaEditarCapacitacion);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -127,7 +127,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
                 ContextoCapacitacionTrabajador contexto = new ContextoCapacitacionTrabajador(modC);
                 CtrlCapacitacionTrabajador ctrl = new CtrlCapacitacionTrabajador(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.frm);
+                ViewTools.Centrar(frmA, contexto.ventanaTrabajadorCapacitacion);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -162,7 +162,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
             ContextoEditarCertificaciones contexto = new ContextoEditarCertificaciones(txtBoton, modCt, frmA);
             CtrlEditarCertificados ctrl = new CtrlEditarCertificados(contexto);
             ctrl.iniciar();
-            ViewTools.Centrar(frmA, contexto.frm);
+            ViewTools.Centrar(frmA, contexto.ventanaEditarCertificado);
         }
 
         if (e.getSource() == frm.ItemModifcarCertificado) {
@@ -176,7 +176,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
                 ContextoEditarCertificaciones contexto = new ContextoEditarCertificaciones(txtBoton, modCt, frmA);
                 CtrlEditarCertificados ctrl = new CtrlEditarCertificados(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.frm);
+                ViewTools.Centrar(frmA, contexto.ventanaEditarCertificado);
             } catch (SQLException ex) {
                 Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }

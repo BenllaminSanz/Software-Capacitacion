@@ -39,12 +39,12 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
 
     //Relación Controlador-Vista
     public CtrlAreasPuestos(ContextoAreasPuestos contexto) {
-        this.modelo_Area = contexto.mod;
-        this.consultas_Area = contexto.modC;
-        this.modelo_Puesto = contexto.mod2;
-        this.consultas_Puesto = contexto.modC2;
-        this.frame_AreaPuestos = contexto.frmT;
-        this.frmA = contexto.frame;
+        this.modelo_Area = contexto.modeloArea;
+        this.consultas_Area = contexto.consultasArea;
+        this.modelo_Puesto = contexto.modeloPuesto;
+        this.consultas_Puesto = contexto.consultasPuesto;
+        this.frame_AreaPuestos = contexto.ventanaAreasPuestos;
+        this.frmA = contexto.ventanaAdministrador;
         this.frame_AreaPuestos.ItemModificarA.addActionListener(this);
         this.frame_AreaPuestos.ItemModificarP.addActionListener(this);
         this.frame_AreaPuestos.ItemAgregarA.addActionListener(this);
@@ -77,7 +77,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 ContextoEditarArea contexto = new ContextoEditarArea(txtBoton, 0);
                 CtrlEditarArea ctrl = new CtrlEditarArea(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.frm);
+                ViewTools.Centrar(frmA, contexto.ventanaEditarArea);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
                         "Error al llamar el metodo EditarArea: ", ex);
@@ -94,7 +94,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 ContextoEditarArea contexto = new ContextoEditarArea(txtBoton, folio);
                 CtrlEditarArea ctrl = new CtrlEditarArea(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.frm);
+                ViewTools.Centrar(frmA, contexto.ventanaEditarArea);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
                         "Error al llamar el metodo EditarArea: ", ex);
@@ -131,7 +131,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 ContextoEditarPuesto contexto = new ContextoEditarPuesto(txtBoton, 0);
                 CtrlEditarPuesto ctrl = new CtrlEditarPuesto(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.frm);
+                ViewTools.Centrar(frmA, contexto.ventanaEditarPuesto);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
                         "Error al llamar el metodo EditarArea: ", ex);
@@ -148,7 +148,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 ContextoEditarPuesto contexto = new ContextoEditarPuesto(txtBoton, folio);
                 CtrlEditarPuesto ctrl = new CtrlEditarPuesto(contexto);
                 ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.frm);
+                ViewTools.Centrar(frmA, contexto.ventanaEditarPuesto);
             } catch (SQLException | ParseException ex) {
                 Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
                         "Error al llamar el metodo EditarPuesto: ", ex);

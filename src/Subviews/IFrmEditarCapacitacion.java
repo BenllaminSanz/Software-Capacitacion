@@ -24,7 +24,6 @@ public class IFrmEditarCapacitacion extends javax.swing.JInternalFrame {
         btn_guardar = new javax.swing.JButton();
         btn_limpiar = new javax.swing.JButton();
         btn_cancelar = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         jLabel14 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -45,6 +44,7 @@ public class IFrmEditarCapacitacion extends javax.swing.JInternalFrame {
         jLabel3 = new javax.swing.JLabel();
         dt_Cierre1 = new com.toedter.calendar.JDateChooser();
         jLabel9 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
 
         setClosable(true);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -97,11 +97,6 @@ public class IFrmEditarCapacitacion extends javax.swing.JInternalFrame {
         jPanel2.add(btn_cancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 60, 82, -1));
 
         getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 450, 360, 110));
-
-        jButton1.setBackground(new java.awt.Color(255, 0, 0));
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Concluir Curso");
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 570, 360, -1));
 
         jLabel14.setText("Descripción:");
 
@@ -216,6 +211,11 @@ public class IFrmEditarCapacitacion extends javax.swing.JInternalFrame {
 
         getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 108, 370, 340));
 
+        jButton1.setBackground(new java.awt.Color(255, 0, 0));
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("Concluir Curso");
+        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 570, 360, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -242,7 +242,7 @@ public class IFrmEditarCapacitacion extends javax.swing.JInternalFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
+    public javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTextField1;
     public javax.swing.JTextField txt_Capacitacion;

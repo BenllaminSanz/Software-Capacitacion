@@ -7,17 +7,18 @@ import Subviews.IFrmEditarCertificado;
 import Subviews.IFrmPuestoCertificado;
 
 public class ContextoPuestoCertificado {
-    public Puesto mod;
-    public Certificado modC;
-    public ConsultasCertificado modCC;
-    public IFrmEditarCertificado frmE;
-    public IFrmPuestoCertificado frm;
-    
-    public ContextoPuestoCertificado(Certificado cer, IFrmEditarCertificado frmEC){
-        mod = new Puesto();
-        modC = cer;
-        modCC = new ConsultasCertificado();
-        frmE = frmEC;
-        frm = new IFrmPuestoCertificado();
+
+    public Puesto modeloPuesto;
+    public Certificado modeloCertificado;
+    public ConsultasCertificado consultasCertificado;
+    public IFrmEditarCertificado ventanaEditarCertificado;
+    public IFrmPuestoCertificado ventanaAdministrador;
+
+    public ContextoPuestoCertificado(Certificado modCertificado, IFrmEditarCertificado frmEditarCertificado) {
+        modeloPuesto = new Puesto();
+        modeloCertificado = modCertificado;
+        consultasCertificado = new ConsultasCertificado();
+        ventanaEditarCertificado = frmEditarCertificado;
+        ventanaAdministrador = new IFrmPuestoCertificado();
     }
 }

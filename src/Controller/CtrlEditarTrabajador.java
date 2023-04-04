@@ -28,9 +28,9 @@ public class CtrlEditarTrabajador implements ActionListener {
 
     //Relacionamos el controlador con la vista
     public CtrlEditarTrabajador(ContextoEditarTrabajador contexto) {
-        this.mod = contexto.mod;
-        this.modC = contexto.modC;
-        this.frm = contexto.frm;
+        this.mod = contexto.modeloTrabajador;
+        this.modC = contexto.consultasTrabajador;
+        this.frm = contexto.ventanaEditarTrabajador;
         this.texto = contexto.texto;
         this.folio = contexto.folio;
         this.frm.btn_guardar.addActionListener(this);

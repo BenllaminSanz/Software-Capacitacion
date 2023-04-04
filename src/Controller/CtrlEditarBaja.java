@@ -27,9 +27,9 @@ public class CtrlEditarBaja implements ActionListener {
 
     //Relacionamos el controlador con la vista
     public CtrlEditarBaja(ContextoEditarBaja contexto) {
-        this.mod = contexto.mod;
-        this.modC = contexto.modC;
-        this.frm = contexto.frm;
+        this.mod = contexto.modeloBaja;
+        this.modC = contexto.consultasBaja;
+        this.frm = contexto.ventanaEditarBaja;
         this.folio = contexto.folio;
         this.frm.btn_guardar.addActionListener(this);
         this.frm.btn_limpiar.addActionListener(this);

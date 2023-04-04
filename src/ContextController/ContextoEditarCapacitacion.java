@@ -7,17 +7,17 @@ import Subviews.IFrmEditarCapacitacion;
 
 public class ContextoEditarCapacitacion {
 
-    public Capacitacion mod;
-    public ConsultasCapacitacion modC;
-    public IFrmEditarCapacitacion frm;
+    public Capacitacion modeloCapacitacion;
+    public ConsultasCapacitacion consultasCapacitacion;
+    public IFrmEditarCapacitacion ventanaEditarCapacitacion;
     public String texto = null;
     public String folio = null;
 
-    public ContextoEditarCapacitacion(String boton, String folioCapacitacion) {
-        this.mod = new Capacitacion();
-        this.modC = new ConsultasCapacitacion();
-        this.frm = new IFrmEditarCapacitacion();
-        texto = boton;
+    public ContextoEditarCapacitacion(String textoBotón, String folioCapacitacion) {
+        this.modeloCapacitacion = new Capacitacion();
+        this.consultasCapacitacion = new ConsultasCapacitacion();
+        this.ventanaEditarCapacitacion = new IFrmEditarCapacitacion();
+        texto = textoBotón;
         folio = folioCapacitacion;
     }
 }

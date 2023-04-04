@@ -11,23 +11,23 @@ import View.FrmAdministrador;
 import View.IFrmTrabajador;
 
 public class ContextoTrabajador {
-    public Trabajador modT;
-    public ConsultasTrabajador modC;
-    public Bajas mod2;
-    public ConsultasBaja modC2;
-    public Supervisor mod3;
-    public ConsultasSupervisor modC3;
-    public IFrmTrabajador frmT;
-    public FrmAdministrador frame;
+    public Trabajador modeloTrabajador;
+    public ConsultasTrabajador consultasTrabajador;
+    public Bajas modeloBaja;
+    public ConsultasBaja consultasBaja;
+    public Supervisor modeloSupervisor;
+    public ConsultasSupervisor consultasSupervisor;
+    public IFrmTrabajador ventanaTrabajador;
+    public FrmAdministrador ventanaAdministrador;
 
-    public ContextoTrabajador(FrmAdministrador frm) {
-        modT = new Trabajador();
-        modC = new ConsultasTrabajador();
-        mod2 = new Bajas();
-        modC2 = new ConsultasBaja();
-        mod3 = new Supervisor();
-        modC3 = new ConsultasSupervisor();
-        frmT = new IFrmTrabajador();
-        frame =  frm;
+    public ContextoTrabajador(FrmAdministrador frmAdministrador) {
+        modeloTrabajador = new Trabajador();
+        consultasTrabajador = new ConsultasTrabajador();
+        modeloBaja = new Bajas();
+        consultasBaja = new ConsultasBaja();
+        modeloSupervisor = new Supervisor();
+        consultasSupervisor = new ConsultasSupervisor();
+        ventanaTrabajador = new IFrmTrabajador();
+        ventanaAdministrador =  frmAdministrador;
     }
 }

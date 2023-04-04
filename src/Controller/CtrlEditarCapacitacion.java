@@ -26,9 +26,9 @@ public class CtrlEditarCapacitacion implements ActionListener, ItemListener {
 
     //Relacionamos el controlador con la vista
     public CtrlEditarCapacitacion(ContextoEditarCapacitacion contexto) {
-        this.mod = contexto.mod;
-        this.modC = contexto.modC;
-        this.frm = contexto.frm;
+        this.mod = contexto.modeloCapacitacion;
+        this.modC = contexto.consultasCapacitacion;
+        this.frm = contexto.ventanaEditarCapacitacion;
         this.texto = contexto.texto;
         this.folio = contexto.folio;
         this.frm.btn_guardar.addActionListener(this);
@@ -129,9 +129,7 @@ public class CtrlEditarCapacitacion implements ActionListener, ItemListener {
     @Override
     public void itemStateChanged(ItemEvent e) {
         if (e.getStateChange() == ItemEvent.SELECTED) {
-             String selectedItem = (String) e.getItem();
-            if (selectedItem.equals("Operativo")) {
-            }
+            String selectedItem = (String) e.getItem();
         }
     }
 }

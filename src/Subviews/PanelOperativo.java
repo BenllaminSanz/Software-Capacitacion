@@ -117,7 +117,7 @@ public class PanelOperativo extends javax.swing.JPanel {
                         .addGap(88, 88, 88)
                         .addComponent(jLabel8))
                     .addComponent(jScrollPane1))
-                .addContainerGap(11, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

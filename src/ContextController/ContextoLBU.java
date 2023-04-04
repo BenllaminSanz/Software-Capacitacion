@@ -7,13 +7,13 @@ import View.IFrmLBU;
 
 public class ContextoLBU {
 
-    public LBU modL;
-    public IFrmLBU frmL;
-    public FrmAdministrador frame;
+    public LBU modeloLBU;
+    public IFrmLBU ventanaLBU;
+    public FrmAdministrador ventanaAdministrador;
 
-    public ContextoLBU(FrmAdministrador frm) {
-        modL = new LBU();
-        frmL = new IFrmLBU();
-        frame = frm;
+    public ContextoLBU(FrmAdministrador frmAdministrador) {
+        modeloLBU = new LBU();
+        ventanaLBU = new IFrmLBU();
+        ventanaAdministrador = frmAdministrador;
     }
 }

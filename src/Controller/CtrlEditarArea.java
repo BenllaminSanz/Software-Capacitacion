@@ -27,9 +27,9 @@ public class CtrlEditarArea implements ActionListener {
 
     //Relacionamos el controlador con la vista
     public CtrlEditarArea(ContextoEditarArea contexto) {
-        this.mod = contexto.mod;
-        this.modC = contexto.modC;
-        this.frm = contexto.frm;
+        this.mod = contexto.modeloArea;
+        this.modC = contexto.consultasArea;
+        this.frm = contexto.ventanaEditarArea;
         this.texto = contexto.texto;
         this.folio = contexto.folio;
         this.frm.btn_guardar.addActionListener(this);

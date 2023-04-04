@@ -28,11 +28,11 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
     public IFrmTrabajadorCapacitacion frm;
 
     public CtrlCapacitacionTrabajador(ContextoCapacitacionTrabajador contexto) {
-        this.modC = contexto.modC;
-        this.modCC = contexto.modCC;
-        this.modT = contexto.modT;
-        this.modTC = contexto.modTC;
-        this.frm = contexto.frm;
+        this.modC = contexto.modeloCapacitacion;
+        this.modCC = contexto.consultasCapacitacion;
+        this.modT = contexto.modeloTrabajador;
+        this.modTC = contexto.consultasTrabajador;
+        this.frm = contexto.ventanaTrabajadorCapacitacion;
         this.frm.txt_buscar_Tbr.addKeyListener(this);
         this.frm.btn_RefreshTabla.addActionListener(this);
         this.frm.item_AgregarTrabajadorCapacitacion.addActionListener(this);

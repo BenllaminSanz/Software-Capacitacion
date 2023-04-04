@@ -10,17 +10,17 @@ import Subviews.IFrmTrabajadorCapacitacion;
 
 public class ContextoCapacitacionTrabajador {
 
-    public Trabajador modT;
-    public ConsultasTrabajador modTC;
-    public Capacitacion modC;
-    public ConsultasCapacitacion modCC;
-    public IFrmTrabajadorCapacitacion frm;
+    public Trabajador modeloTrabajador;
+    public ConsultasTrabajador consultasTrabajador;
+    public Capacitacion modeloCapacitacion;
+    public ConsultasCapacitacion consultasCapacitacion;
+    public IFrmTrabajadorCapacitacion ventanaTrabajadorCapacitacion;
 
-    public ContextoCapacitacionTrabajador(Capacitacion modC) {
-        this.modT = new Trabajador();
-        this.modTC = new ConsultasTrabajador();
-        this.modC = modC;
-        this.modCC = new ConsultasCapacitacion();
-        this.frm = new IFrmTrabajadorCapacitacion();
+    public ContextoCapacitacionTrabajador(Capacitacion modCapacitacion) {
+        this.modeloTrabajador = new Trabajador();
+        this.consultasTrabajador = new ConsultasTrabajador();
+        this.modeloCapacitacion = modCapacitacion;
+        this.consultasCapacitacion = new ConsultasCapacitacion();
+        this.ventanaTrabajadorCapacitacion = new IFrmTrabajadorCapacitacion();
     }
 }

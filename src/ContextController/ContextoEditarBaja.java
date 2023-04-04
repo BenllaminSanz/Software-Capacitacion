@@ -7,16 +7,15 @@ import Subviews.IFrmEditarBaja;
 
 public class ContextoEditarBaja {
 
-    public Bajas mod;
-    public ConsultasBaja modC;
-    public IFrmEditarBaja frm;
+    public Bajas modeloBaja;
+    public ConsultasBaja consultasBaja;
+    public IFrmEditarBaja ventanaEditarBaja;
     public String folio = null;
     
     public ContextoEditarBaja(String folio){
-        this.mod = new Bajas();
-        this.modC = new ConsultasBaja();
-        this.frm = new IFrmEditarBaja();
+        this.modeloBaja = new Bajas();
+        this.consultasBaja = new ConsultasBaja();
+        this.ventanaEditarBaja = new IFrmEditarBaja();
         this.folio = folio;
-        mod.setFolio_Trabajador(folio);
     }
 }
