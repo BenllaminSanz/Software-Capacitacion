@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 
 public class ConsultasCertificado extends Conexion {
 
-    public boolean registrar(Certificado tbr) throws ParseException {
+    public boolean registrar(Certificado tbr) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 

@@ -5,12 +5,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.text.ParseException;
 
 public class ConsultasArea extends Conexion{
 
     //Funcion de Registro para Area
-    public boolean registrar(Area tbr) throws ParseException {
+    public boolean registrar(Area tbr) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -37,7 +36,7 @@ public class ConsultasArea extends Conexion{
     }
     
     //Funcion de Moficar para Trabajadores
-    public boolean modificar(Area tbr, int folio) throws ParseException {
+    public boolean modificar(Area tbr, int folio) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -91,7 +90,7 @@ public class ConsultasArea extends Conexion{
     }
     
     //Funcion de Registro para Trabajadores
-    public boolean buscar(Area tbr) throws ParseException {
+    public boolean buscar(Area tbr) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection con = getConnection();

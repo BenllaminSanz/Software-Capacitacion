@@ -14,7 +14,7 @@ import java.util.logging.Logger;
 
 public class ConsultasCapacitacion extends Conexion {
 
-    public boolean buscar(Capacitacion mod) throws ParseException {
+    public boolean buscar(Capacitacion mod) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection con = getConnection();
@@ -38,9 +38,8 @@ public class ConsultasCapacitacion extends Conexion {
                 return true;
             }
             return false;
-        } catch (SQLException e) {
-            System.err.println("Error en Query buscar: " + e);
-            return false;
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
@@ -48,9 +47,10 @@ public class ConsultasCapacitacion extends Conexion {
                 System.err.println(e);
             }
         }
+        return false;
     }
 
-    public boolean modificar(Capacitacion tbr, String folio) throws ParseException {
+    public boolean modificar(Capacitacion tbr, String folio) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -75,19 +75,19 @@ public class ConsultasCapacitacion extends Conexion {
             ps.setString(7, folio);
             ps.execute();
             return true;
-        } catch (SQLException e) {
-            System.err.println("Error en Query modificar: " + e);
-            return false;
-        } finally {
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+        }  finally {
             try {
                 con.close();
             } catch (SQLException e) {
                 System.err.println(e);
             }
         }
+        return false;
     }
 
-    public boolean registrar(Capacitacion tbr) throws ParseException {
+    public boolean registrar(Capacitacion tbr) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -112,9 +112,8 @@ public class ConsultasCapacitacion extends Conexion {
             ps.execute();
             return true;
 
-        } catch (SQLException e) {
-            System.err.println("Error en Query registro: " + e);
-            return false;
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
@@ -122,9 +121,10 @@ public class ConsultasCapacitacion extends Conexion {
                 System.err.println(e);
             }
         }
+        return false;
     }
 
-    public boolean eliminar(Capacitacion mod) throws ParseException {
+    public boolean eliminar(Capacitacion mod) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -139,9 +139,8 @@ public class ConsultasCapacitacion extends Conexion {
             ps.execute();
             return true;
 
-        } catch (SQLException e) {
-            System.err.println("Error en Query eliminar: " + e);
-            return false;
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
@@ -149,6 +148,7 @@ public class ConsultasCapacitacion extends Conexion {
                 System.err.println(e);
             }
         }
+        return false;
     }
 
     public boolean registrarTrabajador(Capacitacion modC, List<String> tbr) {

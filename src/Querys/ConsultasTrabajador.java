@@ -15,6 +15,7 @@ import java.text.ParseException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import org.apache.poi.EncryptedDocumentException;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.ss.usermodel.Cell;
@@ -302,7 +303,7 @@ public class ConsultasTrabajador extends Conexion {
                 }
             }
             return true;
-        } catch (IOException | InvalidFormatException | SQLException | ParseException ex) {
+        } catch (SQLException | ParseException ex) {
             Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
@@ -379,22 +380,27 @@ public class ConsultasTrabajador extends Conexion {
         return a;
     }
 
-    public static Sheet getWorkbook(String fileName) throws IOException, InvalidFormatException {
-        File file = new File(fileName);
-        String name = file.toString();
-        Workbook workbook = WorkbookFactory.create(file);
-
-        Sheet hoja = null;
-        try (FileInputStream inputStream = new FileInputStream(name)) {
-            if (fileName.toLowerCase().endsWith(".xlsx")) {
-                workbook = new XSSFWorkbook(inputStream);
-                hoja = workbook.getSheetAt(0);
-            } else if (fileName.toLowerCase().endsWith(".xls")) {
-                workbook = new HSSFWorkbook(inputStream);
-                hoja = workbook.getSheetAt(0);
+    public static Sheet getWorkbook(String fileName) {
+        try {
+            File file = new File(fileName);
+            String name = file.toString();
+            Workbook workbook = WorkbookFactory.create(file);
+            
+            Sheet hoja = null;
+            try (FileInputStream inputStream = new FileInputStream(name)) {
+                if (fileName.toLowerCase().endsWith(".xlsx")) {
+                    workbook = new XSSFWorkbook(inputStream);
+                    hoja = workbook.getSheetAt(0);
+                } else if (fileName.toLowerCase().endsWith(".xls")) {
+                    workbook = new HSSFWorkbook(inputStream);
+                    hoja = workbook.getSheetAt(0);
+                }
             }
+            return hoja;
+        }   catch (IOException | InvalidFormatException | EncryptedDocumentException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         }
-        return hoja;
+        return null;
     }
 
     public String consultarStatus(String folio) {

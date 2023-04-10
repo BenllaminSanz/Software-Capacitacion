@@ -98,22 +98,18 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
         }
 
         if (e.getSource() == frm.EliminarCapacitacion) {
-            try {
-                String cap = frm.jTable_Capacitaciones.getValueAt(
-                        frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-                String fi = frm.jTable_Capacitaciones.getValueAt(
-                        frm.jTable_Capacitaciones.getSelectedRow(), 2).toString();
-                String folio = QueryFuctions.Capturar("capacitacion", "idcapacitacion", "nombre_capacitacion", cap);
-                modC.setIdcapacitacion(Integer.parseInt(folio));
-                modC.setFecha_inicio(fi);
-                int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Capacitacion?");
-                if (option == JOptionPane.OK_OPTION) {
-                    if (modCC.eliminar(modC)) {
-                        JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
-                    }
+            String cap = frm.jTable_Capacitaciones.getValueAt(
+                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
+            String fi = frm.jTable_Capacitaciones.getValueAt(
+                    frm.jTable_Capacitaciones.getSelectedRow(), 2).toString();
+            String folio = QueryFuctions.Capturar("capacitacion", "idcapacitacion", "nombre_capacitacion", cap);
+            modC.setIdcapacitacion(Integer.parseInt(folio));
+            modC.setFecha_inicio(fi);
+            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Capacitacion?");
+            if (option == JOptionPane.OK_OPTION) {
+                if (modCC.eliminar(modC)) {
+                    JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
                 }
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 

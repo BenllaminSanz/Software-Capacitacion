@@ -7,11 +7,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class ConsultasBaja extends Conexion {
 
     //Funcion de Eliminar para Trabajadores
-    public boolean buscar(Bajas tbr) throws ParseException {
+    public boolean buscar(Bajas tbr) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection con = getConnection();
@@ -41,9 +43,8 @@ public class ConsultasBaja extends Conexion {
                 return true;
             }
             return false;
-        } catch (SQLException e) {
-            System.err.println("Error en el Query buscar baja: "+e);
-            return false;
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasBaja.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
@@ -51,9 +52,10 @@ public class ConsultasBaja extends Conexion {
                 System.err.println(e);
             }
         }
+        return false;
     }
 
-    public boolean modificar(Bajas tbr, String folio) throws ParseException {
+    public boolean modificar(Bajas tbr, String folio) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -96,9 +98,8 @@ public class ConsultasBaja extends Conexion {
             ps.setString(16, folio);
             ps.execute();
             return true;
-        } catch (SQLException e) {
-            System.err.println("Error en Query modificar: " + e);
-            return false;
+        } catch (ParseException | SQLException ex) {
+            Logger.getLogger(ConsultasBaja.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
@@ -106,6 +107,7 @@ public class ConsultasBaja extends Conexion {
                 System.err.println(e);
             }
         }
+        return false;
     }
 
     //Funcion de Eliminar para Trabajadores
@@ -121,15 +123,15 @@ public class ConsultasBaja extends Conexion {
             ps.execute();
             return true;
 
-        } catch (SQLException e) {
-            System.err.println(e);
-            return false;
-        } finally {
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasBaja.class.getName()).log(Level.SEVERE, null, ex);
+        }  finally {
             try {
                 con.close();
             } catch (SQLException e) {
                 System.err.println(e);
             }
         }
+        return false;
     }
 }

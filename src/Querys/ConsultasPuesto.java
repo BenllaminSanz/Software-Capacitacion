@@ -5,7 +5,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.text.ParseException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -118,7 +117,7 @@ public class ConsultasPuesto extends Conexion {
     }
 
     //Funcion de Registro para Trabajadores
-    public boolean buscar(Puesto tbr) throws ParseException {
+    public boolean buscar(Puesto tbr) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection con = getConnection();

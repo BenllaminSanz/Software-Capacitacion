@@ -72,7 +72,7 @@ public class CtrlEditarCapacitacion implements ActionListener, ItemListener {
                         JOptionPane.showMessageDialog(null, "Error al guardar");
                     }
                 }
-            } catch (NumberFormatException | ParseException ex) {
+            } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(null, "No deje espacios en blanco");
                 System.err.println(" Error en la entrada de Datos: " + ex);
             }
@@ -80,25 +80,21 @@ public class CtrlEditarCapacitacion implements ActionListener, ItemListener {
 
         //Función del botón Modificar
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Actualizar")) {
-            try {
-                //Capturamos los datos de la ventana en la instacia del objeto Trabajador
-                mod.setNombre_capacitacion(frm.txt_Capacitacion.getText());
-                mod.setDescripcion(frm.txt_Descripcion.getText());
-                String fecha1 = ((JTextField) frm.dt_Inicio.getDateEditor().getUiComponent()).getText();
-                mod.setFecha_inicio(fecha1);
-                String fecha2 = ((JTextField) frm.dt_Cierre.getDateEditor().getUiComponent()).getText();
-                mod.setFecha_cierre(fecha2);
-                mod.setNum_horas(Double.parseDouble(frm.txt_HorasC.getText()));
-                mod.setNum_personas(Integer.parseInt(frm.txt_PersonalE.getText()));
-                //Llamada a la funcion de modificar enviando los datos guardados en la instacia
-                if (modC.modificar(mod, folio)) {
-                    JOptionPane.showMessageDialog(null, "Registro Modificado");
-                    frm.dispose();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al modificar");
-                }
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlEditarCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+            //Capturamos los datos de la ventana en la instacia del objeto Trabajador
+            mod.setNombre_capacitacion(frm.txt_Capacitacion.getText());
+            mod.setDescripcion(frm.txt_Descripcion.getText());
+            String fecha1 = ((JTextField) frm.dt_Inicio.getDateEditor().getUiComponent()).getText();
+            mod.setFecha_inicio(fecha1);
+            String fecha2 = ((JTextField) frm.dt_Cierre.getDateEditor().getUiComponent()).getText();
+            mod.setFecha_cierre(fecha2);
+            mod.setNum_horas(Double.parseDouble(frm.txt_HorasC.getText()));
+            mod.setNum_personas(Integer.parseInt(frm.txt_PersonalE.getText()));
+            //Llamada a la funcion de modificar enviando los datos guardados en la instacia
+            if (modC.modificar(mod, folio)) {
+                JOptionPane.showMessageDialog(null, "Registro Modificado");
+                frm.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al modificar");
             }
         }
 
