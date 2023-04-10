@@ -6,11 +6,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class ConsultasPuesto extends Conexion {
 
     //Funcion de Registro para Area
-    public boolean registrar(Puesto tbr) throws ParseException {
+    public boolean registrar(Puesto tbr){
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -37,20 +39,20 @@ public class ConsultasPuesto extends Conexion {
             ps.execute();
             return true;
 
-        } catch (SQLException e) {
-            System.err.println("Error en Query registro: " + e);
-            return false;
-        } finally {
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasPuesto.class.getName()).log(Level.SEVERE, null, ex);
+        }finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasPuesto.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
     //Funcion de Moficar para Trabajadores
-    public boolean modificar(Puesto tbr, int folio) throws ParseException {
+    public boolean modificar(Puesto tbr, int folio){
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -77,16 +79,16 @@ public class ConsultasPuesto extends Conexion {
             ps.setInt(8, folio);
             ps.execute();
             return true;
-        } catch (SQLException e) {
-            System.err.println("Error en Query modificar: " + e);
-            return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasPuesto.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasPuesto.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
     //Funcion de Eliminar para Trabajadores

@@ -91,16 +91,12 @@ public class CtrlEditarCertificados implements ActionListener {
         }
         
         if (e.getSource() == frm.btn_eliminarPuesto) {
-            try {
-                String puesto = frm.jTable_PuestosCertificado.getValueAt(
-                        frm.jTable_PuestosCertificado.getSelectedRow(), 1).toString();
-                int idpuesto = Integer.parseInt(QueryFuctions.Capturar("puesto", "idpuesto", "nombre_puesto", puesto));
-                if (modC.eliminarPuestoCertificado(mod, idpuesto)) {
-                    JOptionPane.showMessageDialog(frm, "Puesto Eliminado Correctamente");
-                    DesignTabla.designPuestoCertificado(frm, mod.getIdcertificacion());
-                }
-            } catch (SQLException ex) {
-                Logger.getLogger(CtrlEditarCertificados.class.getName()).log(Level.SEVERE, null, ex);
+            String puesto = frm.jTable_PuestosCertificado.getValueAt(
+                    frm.jTable_PuestosCertificado.getSelectedRow(), 1).toString();
+            int idpuesto = Integer.parseInt(QueryFuctions.Capturar("puesto", "idpuesto", "nombre_puesto", puesto));
+            if (modC.eliminarPuestoCertificado(mod, idpuesto)) {
+                JOptionPane.showMessageDialog(frm, "Puesto Eliminado Correctamente");
+                DesignTabla.designPuestoCertificado(frm, mod.getIdcertificacion());
             }
         }
     }

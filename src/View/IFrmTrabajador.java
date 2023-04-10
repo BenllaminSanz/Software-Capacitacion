@@ -1,16 +1,31 @@
 package View;
 
+import javax.swing.ButtonGroup;
 import javax.swing.ImageIcon;
 
 public class IFrmTrabajador extends javax.swing.JInternalFrame {
 
     public static String x;
     ImageIcon icon = new ImageIcon(ClassLoader.getSystemResource("Images/IconParkdale.png"));
+    public ButtonGroup grupoStatus = new ButtonGroup();
 
     public IFrmTrabajador() {
         initComponents();
         x = "x";
         this.setFrameIcon(icon);
+
+        grupoStatus.add(CheckActivo);
+        CheckActivo.setActionCommand("Activo");
+        grupoStatus.add(CheckIncapacidad);
+        CheckIncapacidad.setActionCommand("Incapacidad");
+        grupoStatus.add(CheckBajaTentativa);
+        CheckBajaTentativa.setActionCommand("Baja Tentativa");
+        grupoStatus.add(CheckMaternidad);
+        CheckMaternidad.setActionCommand("Maternidad");
+        grupoStatus.add(CheckPromoción);
+        CheckPromoción.setActionCommand("Promoción");
+        grupoStatus.add(CheckNoListado);
+        CheckNoListado.setActionCommand("No listado");
     }
 
     @SuppressWarnings("unchecked")
@@ -21,6 +36,13 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         ItemAgregar = new javax.swing.JMenuItem();
         ItemModificar = new javax.swing.JMenuItem();
         ItemEliminar = new javax.swing.JMenuItem();
+        MenuEstado = new javax.swing.JMenu();
+        CheckActivo = new javax.swing.JRadioButtonMenuItem();
+        CheckIncapacidad = new javax.swing.JRadioButtonMenuItem();
+        CheckBajaTentativa = new javax.swing.JRadioButtonMenuItem();
+        CheckMaternidad = new javax.swing.JRadioButtonMenuItem();
+        CheckPromoción = new javax.swing.JRadioButtonMenuItem();
+        CheckNoListado = new javax.swing.JRadioButtonMenuItem();
         PopMenu_Baja = new javax.swing.JPopupMenu();
         ItemRestaurar = new javax.swing.JMenuItem();
         ItemEliminar_Baja = new javax.swing.JMenuItem();
@@ -66,6 +88,10 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         Panel_Atajos = new javax.swing.JPanel();
         txt_panel1 = new javax.swing.JLabel();
         txt_total = new javax.swing.JLabel();
+        txt_panel2 = new javax.swing.JLabel();
+        btn_incapacidad = new javax.swing.JButton();
+        btn_incapacidad2 = new javax.swing.JButton();
+        txt_panel5 = new javax.swing.JLabel();
         Bar_Trabajador = new javax.swing.JMenuBar();
         Menu_NuevoTrabajador = new javax.swing.JMenu();
         Item_NuevoTrabajador = new javax.swing.JMenuItem();
@@ -87,6 +113,30 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         ItemEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
         ItemEliminar.setText("Dar de Baja");
         PopMenu_Trabajador.add(ItemEliminar);
+
+        MenuEstado.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconCheckx16.png"))); // NOI18N
+        MenuEstado.setText("Status");
+
+        CheckActivo.setText("Activo");
+        MenuEstado.add(CheckActivo);
+
+        CheckIncapacidad.setText("Incapacidad");
+        MenuEstado.add(CheckIncapacidad);
+
+        CheckBajaTentativa.setText("Baja Tentativa");
+        MenuEstado.add(CheckBajaTentativa);
+
+        CheckMaternidad.setText("Maternidad");
+        MenuEstado.add(CheckMaternidad);
+
+        CheckPromoción.setText("En Promoción");
+        MenuEstado.add(CheckPromoción);
+
+        CheckNoListado.setSelected(true);
+        CheckNoListado.setText("No listado");
+        MenuEstado.add(CheckNoListado);
+
+        PopMenu_Trabajador.add(MenuEstado);
 
         ItemRestaurar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
         ItemRestaurar.setText("Restaurar");
@@ -184,7 +234,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
                         .addContainerGap()
                         .addComponent(btn_AgregarTrabajador, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(ScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 418, Short.MAX_VALUE))
+                .addComponent(ScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 446, Short.MAX_VALUE))
         );
 
         ScrollPane.getAccessibleContext().setAccessibleName("");
@@ -235,7 +285,7 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
                             .addComponent(label_buscar3, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txt_buscar_bajas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(ScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 418, Short.MAX_VALUE))
+                .addComponent(ScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 446, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Bajas", Panel_Bajas);
@@ -425,6 +475,18 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
         txt_total.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         txt_total.setForeground(new java.awt.Color(255, 255, 255));
 
+        txt_panel2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txt_panel2.setForeground(new java.awt.Color(255, 255, 255));
+        txt_panel2.setText("En Incapacidad: ");
+
+        btn_incapacidad.setBackground(new java.awt.Color(255, 153, 0));
+
+        btn_incapacidad2.setBackground(new java.awt.Color(255, 0, 0));
+
+        txt_panel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        txt_panel5.setForeground(new java.awt.Color(255, 255, 255));
+        txt_panel5.setText("En Baja Tentativa: ");
+
         javax.swing.GroupLayout Panel_AtajosLayout = new javax.swing.GroupLayout(Panel_Atajos);
         Panel_Atajos.setLayout(Panel_AtajosLayout);
         Panel_AtajosLayout.setHorizontalGroup(
@@ -434,16 +496,28 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
                 .addComponent(txt_panel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txt_total, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btn_incapacidad, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txt_panel2)
+                .addGap(18, 18, 18)
+                .addComponent(btn_incapacidad2, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txt_panel5)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         Panel_AtajosLayout.setVerticalGroup(
             Panel_AtajosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(Panel_AtajosLayout.createSequentialGroup()
-                .addContainerGap(17, Short.MAX_VALUE)
-                .addGroup(Panel_AtajosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txt_total, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(txt_panel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addContainerGap()
+                .addGroup(Panel_AtajosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txt_panel5)
+                    .addComponent(btn_incapacidad2, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txt_panel2)
+                    .addComponent(btn_incapacidad, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txt_total, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txt_panel1))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         Menu_NuevoTrabajador.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
@@ -494,8 +568,9 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jTabbedPane1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Panel_Atajos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 0, 0)
+                .addComponent(Panel_Atajos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0))
         );
 
         pack();
@@ -508,6 +583,12 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuBar Bar_Trabajador;
+    public javax.swing.JRadioButtonMenuItem CheckActivo;
+    public javax.swing.JRadioButtonMenuItem CheckBajaTentativa;
+    public javax.swing.JRadioButtonMenuItem CheckIncapacidad;
+    public javax.swing.JRadioButtonMenuItem CheckMaternidad;
+    public javax.swing.JRadioButtonMenuItem CheckNoListado;
+    public javax.swing.JRadioButtonMenuItem CheckPromoción;
     public javax.swing.JMenuItem ItemAgregar;
     public javax.swing.JMenuItem ItemEliminar;
     public javax.swing.JMenuItem ItemEliminarS;
@@ -521,10 +602,12 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem Item_NuevoTrabajador;
     public javax.swing.JMenuItem Item_TrabajadoresExcel;
     public javax.swing.JMenuItem Item_TrabajadoresExcel_NO;
+    public javax.swing.JMenu MenuEstado;
     private javax.swing.JMenu Menu_Bajas;
     public javax.swing.JMenu Menu_NuevoTrabajador;
     private javax.swing.JMenu Menu_NuevosTrabajadores;
     private javax.swing.JPanel Panel_Atajos;
+    private javax.swing.JPanel Panel_Atajos1;
     public javax.swing.JPanel Panel_Bajas;
     private javax.swing.JPanel Panel_Supervisores;
     private javax.swing.JPanel Panel_Trabajador;
@@ -543,6 +626,9 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JButton btn_RefreshTabla;
     public javax.swing.JButton btn_RefreshTabla2;
     public javax.swing.JButton btn_guardar_sup;
+    public javax.swing.JButton btn_incapacidad;
+    public javax.swing.JButton btn_incapacidad1;
+    public javax.swing.JButton btn_incapacidad2;
     public javax.swing.JButton btn_limpiar;
     public javax.swing.JComboBox<String> cb_Area;
     private javax.swing.JLabel jLabel1;
@@ -564,6 +650,11 @@ public class IFrmTrabajador extends javax.swing.JInternalFrame {
     public javax.swing.JTextField txt_buscar_Tbr;
     public javax.swing.JTextField txt_buscar_bajas;
     private javax.swing.JLabel txt_panel1;
+    public javax.swing.JLabel txt_panel2;
+    private javax.swing.JLabel txt_panel3;
+    public javax.swing.JLabel txt_panel4;
+    public javax.swing.JLabel txt_panel5;
     public javax.swing.JLabel txt_total;
+    public javax.swing.JLabel txt_total1;
     // End of variables declaration//GEN-END:variables
 }

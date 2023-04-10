@@ -112,7 +112,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
                         JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
                     }
                 }
-            } catch (SQLException | ParseException ex) {
+            } catch (ParseException ex) {
                 Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
@@ -128,31 +128,27 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
                 CtrlCapacitacionTrabajador ctrl = new CtrlCapacitacionTrabajador(contexto);
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.ventanaTrabajadorCapacitacion);
-            } catch (SQLException | ParseException ex) {
+            } catch (ParseException ex) {
                 Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
         if (e.getSource() == frm.item_EliminarTrabajadorCapacitacion) {
-            try {
-                String tbr = frm.jTable_TrabajadoresCapacitacion.getValueAt(
-                        frm.jTable_TrabajadoresCapacitacion.getSelectedRow(), 0).toString();
-                String cap = frm.jTable_Capacitaciones.getValueAt(
+            String tbr = frm.jTable_TrabajadoresCapacitacion.getValueAt(
+                    frm.jTable_TrabajadoresCapacitacion.getSelectedRow(), 0).toString();
+            String cap = frm.jTable_Capacitaciones.getValueAt(
+                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
+            int idCapacitacion = Integer.parseInt(
+                    QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", cap));
+            modT.setFolio_Trabajador(tbr);
+            modC.setIdcapacitacion(idCapacitacion);
+            if (modCC.eliminarTrabajador(modC, modT)) {
+                String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                         frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-                int idCapacitacion = Integer.parseInt(
-                        QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", cap));
-                modT.setFolio_Trabajador(tbr);
-                modC.setIdcapacitacion(idCapacitacion);
-                if (modCC.eliminarTrabajador(modC, modT)) {
-                    String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
-                            frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-                    DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
-
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al guardar");
-                }
-            } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
+                DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
+                
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al guardar");
             }
         }
 
@@ -166,59 +162,43 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
         }
 
         if (e.getSource() == frm.ItemModifcarCertificado) {
-            try {
-                String cer = frm.jTable_Certificaciones.getValueAt(
-                        frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
-                int idCertificacion = Integer.parseInt(
-                        QueryFuctions.Capturar("certificado", "idcertificacion", "nombre_certificacion", cer));
-                modCt.setIdcertificacion(idCertificacion);
-                String txtBoton = "Actualizar";
-                ContextoEditarCertificaciones contexto = new ContextoEditarCertificaciones(txtBoton, modCt, frmA);
-                CtrlEditarCertificados ctrl = new CtrlEditarCertificados(contexto);
-                ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.ventanaEditarCertificado);
-            } catch (SQLException ex) {
-                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            String cer = frm.jTable_Certificaciones.getValueAt(
+                    frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
+            int idCertificacion = Integer.parseInt(
+                    QueryFuctions.Capturar("certificado", "idcertificacion", "nombre_certificacion", cer));
+            modCt.setIdcertificacion(idCertificacion);
+            String txtBoton = "Actualizar";
+            ContextoEditarCertificaciones contexto = new ContextoEditarCertificaciones(txtBoton, modCt, frmA);
+            CtrlEditarCertificados ctrl = new CtrlEditarCertificados(contexto);
+            ctrl.iniciar();
+            ViewTools.Centrar(frmA, contexto.ventanaEditarCertificado);
         }
 
         if (e.getSource() == frm.Item_EliminarCertificado) {
-            try {
-                String tbr = frm.jTable_Certificaciones.getValueAt(
-                        frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
-                int idCertificado = Integer.parseInt(
-                        QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", tbr));
-                modCt.setIdcertificacion(idCertificado);
-                int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este Certificado?");
-                if (option == JOptionPane.OK_OPTION) {
-                    if (modCCt.eliminar(modCt)) {
-                        JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
-                    }
+            String tbr = frm.jTable_Certificaciones.getValueAt(
+                    frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
+            int idCertificado = Integer.parseInt(
+                    QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", tbr));
+            modCt.setIdcertificacion(idCertificado);
+            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este Certificado?");
+            if (option == JOptionPane.OK_OPTION) {
+                if (modCCt.eliminar(modCt)) {
+                    JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
                 }
-            } catch (SQLException ex) {
-                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
         List<Object> validSourcesActualizar1 = Arrays.asList(frm.btn_act1);
         if (validSourcesActualizar1.contains(e.getSource())) {
-            try {
-                DesignTabla.designCapacitacion(frm);
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            DesignTabla.designCapacitacion(frm);
         }
 
         List<Object> validSourcesActualizar2 = Arrays.asList(frm.btn_act2);
         if (validSourcesActualizar2.contains(e.getSource())) {
-            try {
-                String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
-                        frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-                int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-                DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
-            } catch (ParseException | SQLException ex) {
-                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
+                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
+            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
+            DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
         }
     }
 
@@ -233,25 +213,16 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
                 && frm.jTable_Capacitaciones.getSelectedRow() < frm.jTable_Capacitaciones.getRowCount()) {
             String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                     frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-            try {
-                int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-                DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
-            } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlAreasPuestos.class
-                        .getName()).log(Level.SEVERE, null, ex);
-            }
+            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
+            DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
         }
 
         if (frm.jTable_Certificaciones.getSelectedRow() >= 0
                 && frm.jTable_Certificaciones.getSelectedRow() < frm.jTable_Certificaciones.getRowCount()) {
             String Certificado = frm.jTable_Certificaciones.getValueAt(
                     frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
-            try {
-                int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", Certificado));
-                DesignTabla.designCertificacion(frm, idCapacitacion);
-            } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlAreasPuestos.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", Certificado));
+            DesignTabla.designCertificacion(frm, idCapacitacion);
         }
     }
 }

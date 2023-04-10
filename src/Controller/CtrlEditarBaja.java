@@ -95,7 +95,7 @@ public class CtrlEditarBaja implements ActionListener {
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al modificar");
                 }
-            } catch (SQLException | ParseException ex) {
+            } catch (ParseException ex) {
                 System.err.println("Error en la ejecucion: " + ex);
             }
         }

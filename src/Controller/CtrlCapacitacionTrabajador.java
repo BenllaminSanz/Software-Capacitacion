@@ -48,12 +48,8 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == frm.btn_RefreshTabla) {
-            try {
-                int id = modC.getIdcapacitacion();
-                DesignTabla.designTrabajadorCapacitacionAgregar(frm, id);
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            int id = modC.getIdcapacitacion();
+            DesignTabla.designTrabajadorCapacitacionAgregar(frm, id);
         }
 
         if (e.getSource() == frm.item_AgregarTrabajadorCapacitacion) {
@@ -69,11 +65,7 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
             }
             
             if (modCC.registrarTrabajador(modC, rows)) {
-                try {
-                    DesignTabla.designTrabajadorCapacitacionAgregar(frm, modC.getIdcapacitacion());
-                } catch (ParseException ex) {
-                    Logger.getLogger(CtrlCapacitacionTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                DesignTabla.designTrabajadorCapacitacionAgregar(frm, modC.getIdcapacitacion());
             } else {
                 JOptionPane.showMessageDialog(null, "Error al guardar");
             }
@@ -90,17 +82,9 @@ public class CtrlCapacitacionTrabajador implements ActionListener, KeyListener {
             int id = modC.getIdcapacitacion();
             String texto = frm.txt_buscar_Tbr.getText();
             if (texto.equals("")) {
-                try {
-                    DesignTabla.designTrabajadorCapacitacionAgregar(frm, id);
-                } catch (ParseException ex) {
-                    Logger.getLogger(CtrlCapacitacionTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                DesignTabla.designTrabajadorCapacitacionAgregar(frm, id);
             } else {
-                try {
-                    DesignTabla.designTrabajadorCapacitacionAgregarB(frm, id, texto);
-                } catch (ParseException ex) {
-                    Logger.getLogger(CtrlCapacitacionTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                DesignTabla.designTrabajadorCapacitacionAgregarB(frm, id, texto);
             }
         }
     }

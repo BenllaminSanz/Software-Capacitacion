@@ -420,15 +420,10 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     private void cb_areaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cb_areaItemStateChanged
         if (evt.getStateChange() == ItemEvent.SELECTED) {
             if (cb_area.getSelectedIndex() > 0) {
-                try {
-                    String idx = QueryFuctions.Capturar("area", "idArea",
-                            "Nombre_Area", cb_area.getSelectedItem().toString());
-                    
-                    QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
-                            idx, "Nombre_Puesto", cb_puesto);
-                } catch (SQLException ex) {
-                    Logger.getLogger(IFrmLBU.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                String idx = QueryFuctions.Capturar("area", "idArea",
+                        "Nombre_Area", cb_area.getSelectedItem().toString());
+                QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
+                        idx, "Nombre_Puesto", cb_puesto);
             }
         }
     }//GEN-LAST:event_cb_areaItemStateChanged

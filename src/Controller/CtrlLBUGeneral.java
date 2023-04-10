@@ -18,7 +18,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.text.ParseException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.logging.Level;
@@ -102,41 +101,37 @@ public class CtrlLBUGeneral implements ActionListener {
             String puesto = frm.cb_puesto.getSelectedItem().toString();
             String turno = frm.cb_turno.getSelectedItem().toString();
 
-            try {
-                if (puesto.equals("Todos...") && turno.equals("Todos...")) {
-                    mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
-                            "area", "idArea", "Nombre_Area", area)));
-
-                    DesignTabla.designLBUB(frm, mod, 1);
-                } else if (puesto.equals("Todos...")) {
-                    mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
-                            "area", "idArea", "Nombre_Area", area)));
-
-                    mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
-                            "turno", "idturno", "nombre_turno", turno)));
-                    DesignTabla.designLBUB(frm, mod, 2);
-                } else if (turno.equals("Todos...")) {
-                    mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
-                            "area", "idArea", "Nombre_Area", area)));
-
-                    mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
-                            "puesto", "idPuesto", "Nombre_Puesto", puesto)));
-
-                    DesignTabla.designLBUB(frm, mod, 3);
-                } else {
-                    mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
-                            "area", "idArea", "Nombre_Area", area)));
-
-                    mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
-                            "turno", "idturno", "nombre_turno", turno)));
-
-                    mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
-                            "puesto", "idPuesto", "Nombre_Puesto", puesto)));
-
-                    DesignTabla.designLBUB(frm, mod, 4);
-                }
-            } catch (SQLException ex) {
-                Logger.getLogger(CtrlEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+            if (puesto.equals("Todos...") && turno.equals("Todos...")) {
+                mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
+                        "area", "idArea", "Nombre_Area", area)));
+                
+                DesignTabla.designLBUB(frm, mod, 1);
+            } else if (puesto.equals("Todos...")) {
+                mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
+                        "area", "idArea", "Nombre_Area", area)));
+                
+                mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
+                        "turno", "idturno", "nombre_turno", turno)));
+                DesignTabla.designLBUB(frm, mod, 2);
+            } else if (turno.equals("Todos...")) {
+                mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
+                        "area", "idArea", "Nombre_Area", area)));
+                
+                mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
+                        "puesto", "idPuesto", "Nombre_Puesto", puesto)));
+                
+                DesignTabla.designLBUB(frm, mod, 3);
+            } else {
+                mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
+                        "area", "idArea", "Nombre_Area", area)));
+                
+                mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
+                        "turno", "idturno", "nombre_turno", turno)));
+                
+                mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
+                        "puesto", "idPuesto", "Nombre_Puesto", puesto)));
+                
+                DesignTabla.designLBUB(frm, mod, 4);
             }
         }
 
@@ -256,15 +251,10 @@ public class CtrlLBUGeneral implements ActionListener {
     }
 
     public void DesingTablas() {
-        try {
-            DesignTabla.designLBU(frm, mod);
-            DesignTabla.designSupervisor(frm);
-            CargarLBU();
-            CargarLBU_Total();
-        } catch (ParseException ex) {
-            Logger.getLogger(CtrlLBUGeneral.class.getName()).log(Level.SEVERE,
-                    "Error en el metodo disignSupervisor: ", ex);
-        }
+        DesignTabla.designLBU(frm, mod);
+        DesignTabla.designSupervisor(frm);
+        CargarLBU();
+        CargarLBU_Total();
     }
 
     private void setWindowProperties() {

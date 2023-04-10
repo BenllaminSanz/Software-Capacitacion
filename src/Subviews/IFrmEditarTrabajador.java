@@ -292,15 +292,10 @@ public class IFrmEditarTrabajador extends javax.swing.JInternalFrame {
     private void txt_areaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_txt_areaItemStateChanged
         if (evt.getStateChange() == ItemEvent.SELECTED) {
             if (txt_area.getSelectedIndex()>=0) {
-                try {
-                    String idx = QueryFuctions.Capturar("area", "idArea",
-                            "Nombre_Area", txt_area.getSelectedItem().toString());
-                    
-                    QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
-                            idx, "Nombre_Puesto", txt_puesto);
-                } catch (SQLException ex) {
-                    Logger.getLogger(IFrmEditarTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                String idx = QueryFuctions.Capturar("area", "idArea",
+                        "Nombre_Area", txt_area.getSelectedItem().toString());
+                QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
+                        idx, "Nombre_Puesto", txt_puesto);
             }
         }
     }//GEN-LAST:event_txt_areaItemStateChanged

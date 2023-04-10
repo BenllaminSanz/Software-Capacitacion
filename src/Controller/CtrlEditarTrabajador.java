@@ -100,7 +100,7 @@ public class CtrlEditarTrabajador implements ActionListener {
                         JOptionPane.showMessageDialog(null, "Error al guardar");
                     }
                 }
-            } catch (NumberFormatException | SQLException | ParseException ex) {
+            } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(null, "No deje espacios en blanco");
                 System.err.println(" Error en la entrada de Datos: " + ex);
             }
@@ -108,48 +108,36 @@ public class CtrlEditarTrabajador implements ActionListener {
 
         //Función del botón Modificar
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Actualizar")) {
-            try {
-                //Capturamos los datos de la ventana en la instacia del objeto Trabajador
-                mod.setFolio_Trabajador(frm.txt_Folio.getText());
-                mod.setNombre_Trabajador(frm.txt_Nombre.getText());
-                mod.setCURP_Trabajador(frm.txt_Curp.getText());
-                mod.setRFC_Trabajador(frm.txt_RFC.getText());
-                mod.setIMSS_Trabajador(frm.txt_IMSS.getText());
-
-                //Convertir la entrada de tipo java.util.date a un String
-                String fecha = ((JTextField) frm.dt_Ingreso.getDateEditor().getUiComponent()).getText();
-                mod.setFecha_Antiguedad(fecha);
-
-                String area = frm.txt_area.getSelectedItem().toString();
-                mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
-                        "area", "idArea", "Nombre_Area", area)));
-
-                String turno = frm.txt_turno.getSelectedItem().toString();
-                mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
-                        "turno", "idturno", "nombre_turno", turno)));
-
-                String puesto = frm.txt_puesto.getSelectedItem().toString();
-                mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
-                        "puesto", "idPuesto", "Nombre_Puesto", puesto)));
-
-                mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
-
-                String fecha1 = ((JTextField) frm.dt_Cumpleaños.getDateEditor().getUiComponent()).getText();
-                mod.setFecha_Cumpleaños(fecha1);
-
-                mod.setEmail_Trabajador(frm.txt_Email.getText());
-                mod.setTel_Trabajador(frm.txt_tel.getText());
-                mod.setComentario(frm.txtA_Com.getText());
-
-                //Llamada a la funcion de modificar enviando los datos guardados en la instacia
-                if (modC.modificar(mod, folio)) {
-                    JOptionPane.showMessageDialog(null, "Registro Modificado");
-                    frm.dispose();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al modificar");
-                }
-            } catch (SQLException | ParseException ex) {
-                System.err.println("Error al Actualizar: " + ex);
+            //Capturamos los datos de la ventana en la instacia del objeto Trabajador
+            mod.setFolio_Trabajador(frm.txt_Folio.getText());
+            mod.setNombre_Trabajador(frm.txt_Nombre.getText());
+            mod.setCURP_Trabajador(frm.txt_Curp.getText());
+            mod.setRFC_Trabajador(frm.txt_RFC.getText());
+            mod.setIMSS_Trabajador(frm.txt_IMSS.getText());
+            //Convertir la entrada de tipo java.util.date a un String
+            String fecha = ((JTextField) frm.dt_Ingreso.getDateEditor().getUiComponent()).getText();
+            mod.setFecha_Antiguedad(fecha);
+            String area = frm.txt_area.getSelectedItem().toString();
+            mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                    "area", "idArea", "Nombre_Area", area)));
+            String turno = frm.txt_turno.getSelectedItem().toString();
+            mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                    "turno", "idturno", "nombre_turno", turno)));
+            String puesto = frm.txt_puesto.getSelectedItem().toString();
+            mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                    "puesto", "idPuesto", "Nombre_Puesto", puesto)));
+            mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
+            String fecha1 = ((JTextField) frm.dt_Cumpleaños.getDateEditor().getUiComponent()).getText();
+            mod.setFecha_Cumpleaños(fecha1);
+            mod.setEmail_Trabajador(frm.txt_Email.getText());
+            mod.setTel_Trabajador(frm.txt_tel.getText());
+            mod.setComentario(frm.txtA_Com.getText());
+            //Llamada a la funcion de modificar enviando los datos guardados en la instacia
+            if (modC.modificar(mod, folio)) {
+                JOptionPane.showMessageDialog(null, "Registro Modificado");
+                frm.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al modificar");
             }
         }
 

@@ -71,7 +71,7 @@ public class CtrlEditarPuesto implements ActionListener {
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al agregar puesto");
                 }
-            } catch (SQLException | HeadlessException | ParseException ex) {
+            } catch (HeadlessException ex) {
                 Logger.getLogger(CtrlEditarPuesto.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
@@ -96,7 +96,7 @@ public class CtrlEditarPuesto implements ActionListener {
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al modificar puesto");
                 }
-            } catch (SQLException | HeadlessException | ParseException ex) {
+            } catch (HeadlessException ex) {
                 Logger.getLogger(CtrlEditarPuesto.class.getName()).log(Level.SEVERE, null, ex);
             }
         }

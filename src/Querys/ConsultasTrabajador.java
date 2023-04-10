@@ -5,7 +5,6 @@ import Funtions.DateTools;
 import Model.Trabajador;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -31,7 +30,7 @@ public class ConsultasTrabajador extends Conexion {
     public int registros;
 
     //Funcion de Registro para Trabajadores
-    public boolean registrar(Trabajador tbr) throws ParseException {
+    public boolean registrar(Trabajador tbr) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -70,21 +69,20 @@ public class ConsultasTrabajador extends Conexion {
             ps.setString(14, tbr.getComentario());
             ps.execute();
             return true;
-
-        } catch (SQLException e) {
-            System.err.println("Error en Query registro: " + e);
-            return false;
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
     //Funcion de Moficar para Trabajadores
-    public boolean modificar(Trabajador tbr, String folio) throws ParseException {
+    public boolean modificar(Trabajador tbr, String folio) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -125,16 +123,16 @@ public class ConsultasTrabajador extends Conexion {
             ps.setString(15, folio);
             ps.execute();
             return true;
-        } catch (SQLException e) {
-            System.err.println("Error en Query modificar: " + e);
-            return false;
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
     //Funcion de Eliminar para Trabajadores
@@ -151,20 +149,20 @@ public class ConsultasTrabajador extends Conexion {
             ps.execute();
             return true;
 
-        } catch (SQLException e) {
-            System.err.println("Error en Query eliminar: " + e);
-            return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
     //Funcion de Registro para Trabajadores
-    public boolean buscar(Trabajador tbr) throws ParseException {
+    public boolean buscar(Trabajador tbr) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection con = getConnection();
@@ -192,21 +190,20 @@ public class ConsultasTrabajador extends Conexion {
                 tbr.setComentario(rs.getString("Comentario"));
                 return true;
             }
-            return false;
-        } catch (SQLException e) {
-            System.err.println("Error en Query buscar: " + e);
-            return false;
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
     //Funcion de Moficar para Trabajadores
-    public boolean modificarStatus(Trabajador tbr, String folio) throws ParseException {
+    public boolean modificarStatus(Trabajador tbr, String status) {
         PreparedStatement ps = null;
         Connection con = getConnection();
         try {
@@ -216,9 +213,8 @@ public class ConsultasTrabajador extends Conexion {
                     + "WHERE `Folio_Trabajador` = ?;";
 
             ps = con.prepareStatement(sql);
-            ps.setString(1, tbr.getStatus_Trabajador());
-            ps.setString(2, folio);
-            System.out.println(ps);
+            ps.setString(1, status);
+            ps.setString(2, tbr.getFolio_Trabajador());
             ps.execute();
             return true;
         } catch (SQLException ex) {
@@ -226,15 +222,15 @@ public class ConsultasTrabajador extends Conexion {
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
         return false;
     }
 
     //Funcion de Registro para Trabajadores a travez de archivo Excel
-    public boolean cargarExcel(String file, int option) throws IOException, SQLException, ParseException, InvalidFormatException {
+    public boolean cargarExcel(String file, int option) {
         PreparedStatement ps;
         Connection con = getConnection();
         ResultSet rs = null;
@@ -306,19 +302,19 @@ public class ConsultasTrabajador extends Conexion {
                 }
             }
             return true;
-        } catch (FileNotFoundException ex) {
-            System.err.println(ex);
-            return false;
+        } catch (IOException | InvalidFormatException | SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
-    public boolean modificarExcel(int folio, Row fila) throws ParseException {
+    public boolean modificarExcel(int folio, Row fila) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -361,16 +357,16 @@ public class ConsultasTrabajador extends Conexion {
             ps.setInt(10, (int) fila.getCell(0).getNumericCellValue());
             ps.execute();
             return true;
-        } catch (SQLException e) {
-            System.err.println(e);
-            return false;
+        } catch (SQLException | ParseException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
     //Metodo de coversión para cambiar los decimales
@@ -399,5 +395,65 @@ public class ConsultasTrabajador extends Conexion {
             }
         }
         return hoja;
+    }
+
+    public String consultarStatus(String folio) {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Connection con = getConnection();
+        String sql = "SELECT * FROM view_trabajador WHERE Folio_Trabajador = ?";
+        String status;
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, folio);
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                status = rs.getString("Status_Trabajador");
+                return status;
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return null;
+    }
+
+    //Funcion de Eliminar para Trabajadores
+    public int contar() {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Connection con = getConnection();
+        int trabajadores = 0;
+
+        String sql = "SELECT COUNT(*) as Trabajadores\n"
+                + "FROM trabajador;";
+
+        try {
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            if (rs.next()) {
+                trabajadores = rs.getInt("Trabajadores");
+                return trabajadores;
+            }
+            return trabajadores;
+
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return 0;
     }
 }

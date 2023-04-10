@@ -49,13 +49,9 @@ public class CtrlPuestoCertificado implements ActionListener {
             List<String> rows = new ArrayList<>();
 
             for (int i = 0; i < selectedRows.length; i++) {
-                try {
-                    String pt = frm.jTable_Trabajadores.getValueAt(selectedRows[i], 1).toString();
-                    String idPt = QueryFuctions.Capturar("puesto", "idPuesto", "Nombre_Puesto", pt);
-                    rows.add(idPt);
-                } catch (SQLException ex) {
-                    Logger.getLogger(CtrlPuestoCertificado.class.getName()).log(Level.SEVERE, null, ex);
-                }
+                String pt = frm.jTable_Trabajadores.getValueAt(selectedRows[i], 1).toString();
+                String idPt = QueryFuctions.Capturar("puesto", "idPuesto", "Nombre_Puesto", pt);
+                rows.add(idPt);
             }
 
             if (modC.registrarPuesto(mod, rows)) {
@@ -68,13 +64,9 @@ public class CtrlPuestoCertificado implements ActionListener {
         }
 
         if (e.getSource() == frm.btn_filtrar) {
-            try {
-                String area = frm.Cb_area.getSelectedItem().toString();
-                int idarea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", area));
-                DesignTabla.designPuestoCertificadoAgregarFiltrado(frm, mod.getIdcertificacion(),idarea);
-            } catch (SQLException ex) {
-                Logger.getLogger(CtrlPuestoCertificado.class.getName()).log(Level.SEVERE, null, ex);
-            }
+            String area = frm.Cb_area.getSelectedItem().toString();
+            int idarea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", area));
+            DesignTabla.designPuestoCertificadoAgregarFiltrado(frm, mod.getIdcertificacion(),idarea);
         }
 
         if (e.getSource() == frm.btn_RefreshTabla) {

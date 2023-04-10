@@ -13,7 +13,6 @@ import ContextController.ContextoTrabajador;
 import Funtions.DateTools;
 import Funtions.ViewTools;
 import Querys.Conexion;
-import Tables.CargarTabla;
 import View.FrmAdministrador;
 import View.IFrmAreasPuestos;
 import View.IFrmCapacitaciones;

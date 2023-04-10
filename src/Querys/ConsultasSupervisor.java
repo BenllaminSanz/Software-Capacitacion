@@ -9,10 +9,12 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class ConsultasSupervisor extends Conexion {
 
-    public List<Supervisor> buscar(Supervisor tbr) throws SQLException {
+    public List<Supervisor> buscar(Supervisor tbr) {
         List<Supervisor> supervisor = new ArrayList<>();
         PreparedStatement ps = null;
         ResultSet rs = null;
@@ -39,19 +41,19 @@ public class ConsultasSupervisor extends Conexion {
                 supervisor.add(sup);
             }
             return supervisor;
-        } catch (SQLException e) {
-            System.err.println("Error en Query buscar: " + e);
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
         return null;
     }
 
-    public boolean insertar(Supervisor tbr, List<Turno> turnos) throws SQLException {
+    public boolean insertar(Supervisor tbr, List<Turno> turnos) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -72,20 +74,20 @@ public class ConsultasSupervisor extends Conexion {
                     return true;
                 }
             }
-        } catch (SQLException e) {
-            System.err.println("Error en Query insertar: " + e);
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
         return false;
     }
 
-    public boolean modificar(Supervisor tbr, List<Turno> turnos) throws SQLException {
+    public boolean modificar(Supervisor tbr, List<Turno> turnos) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -111,13 +113,13 @@ public class ConsultasSupervisor extends Conexion {
                 }
             }
             return true;
-        } catch (SQLException e) {
-            System.err.println("Error en Query modificar: " + e);
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
         return false;
@@ -136,19 +138,19 @@ public class ConsultasSupervisor extends Conexion {
             ps.execute();
             return true;
 
-        } catch (SQLException e) {
-            System.err.println("Error en Query eliminar: " + e);
-            return false;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 
-    public boolean buscarID(Supervisor tbr) throws SQLException {
+    public boolean buscarID(Supervisor tbr) {
         PreparedStatement ps = null;
         ResultSet rs = null;
         Connection con = getConnection();
@@ -164,19 +166,19 @@ public class ConsultasSupervisor extends Conexion {
                 tbr.setId_supervisor(rs.getInt("idSupervisor"));
                 return true;
             }
-        } catch (SQLException e) {
-            System.err.println("Error en Query buscar: " + e);
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
         return false;
     }
 
-    public boolean insertarTurnos(Supervisor tbr, List<Turno> turnos) throws SQLException {
+    public boolean insertarTurnos(Supervisor tbr, List<Turno> turnos) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -236,8 +238,14 @@ public class ConsultasSupervisor extends Conexion {
                 }
             }
             return true;
-        } catch (SQLException e) {
-            System.out.println("Error al asignar turnos: " + e);
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
+            }
         }
         return false;
     }
@@ -255,15 +263,15 @@ public class ConsultasSupervisor extends Conexion {
             ps.execute();
             return true;
 
-        } catch (SQLException e) {
-            System.err.println("Error en Query eliminarTurnos: " + e);
-            return false;
-        } finally {
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
+        }finally {
             try {
                 con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasSupervisor.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+        return false;
     }
 }
