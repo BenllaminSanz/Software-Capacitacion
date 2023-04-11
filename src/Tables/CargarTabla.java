@@ -311,7 +311,7 @@ public class CargarTabla {
         return supervisor;
     }
 
-    public static List<Puesto> cargarTablaPuestoSupervisorEdit(int id) throws SQLException {
+    public static List<Puesto> cargarTablaPuestoSupervisorEdit(int id) {
         List<Puesto> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
 
@@ -339,7 +339,7 @@ public class CargarTabla {
         return lbu;
     }
 
-    public static List<Puesto> cargarTablaPuestoArea(int idArea) throws SQLException {
+    public static List<Puesto> cargarTablaPuestoArea(int idArea) {
         List<Puesto> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
 
@@ -367,7 +367,34 @@ public class CargarTabla {
         return lbu;
     }
 
-    public static List<Puesto> cargarTablaPuesto(LBU modr) {
+    public static List<Puesto> cargarTablaPuesto() {
+        List<Puesto> lbu = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM sistema_capacitacion.puesto";
+
+        try {
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                Puesto tbr = new Puesto();
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
+                lbu.add(tbr);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return lbu;
+    }
+
+    public static List<Puesto> cargarTablaPuestoSupervisor(LBU modr) {
         List<Puesto> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
 
@@ -462,8 +489,8 @@ public class CargarTabla {
         return certificado;
     }
 
-    public static List<Trabajador> cargarTablaTrabajadorCapacitacion(int id_Capacitacion) {
-        List<Trabajador> tbr = new ArrayList<>();
+    public static List<Certificacion> cargarTablaTrabajadorCapacitacion(int id_Capacitacion) {
+        List<Certificacion> tbr = new ArrayList<>();
         Connection con = conn.getConnection();
 
         String sql = "SELECT * FROM view_trabajador_capacitacion where idcapacitacion= ?";
@@ -474,10 +501,15 @@ public class CargarTabla {
             rs = ps.executeQuery();
 
             while (rs.next()) {
-                Trabajador a = new Trabajador();
+                Certificacion a = new Certificacion();
                 a.setFolio_Trabajador(rs.getString("Folio_Trabajador"));
                 a.setNombre_Trabajador(rs.getString("Nombre_Trabajador"));
-                a.setStatus_Trabajador(rs.getString("status_capacitacion"));
+                a.setStatus_certificacion(rs.getString("status_capacitacion"));
+                if (rs.getString("nombre_certificacion") == null) {
+                    a.setNombre_certificacion("Sin Certificacion");
+                } else {
+                    a.setNombre_certificacion(rs.getString("nombre_certificacion"));
+                }
                 tbr.add(a);
             }
         } catch (SQLException ex) {
@@ -492,11 +524,11 @@ public class CargarTabla {
         return tbr;
     }
 
-    public static List<Capacitacion> cargarTablaCapacitacion() throws ParseException {
+    public static List<Capacitacion> cargarTablaCapacitacion() {
         List<Capacitacion> cap = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        String sql = "SELECT * FROM sistema_capacitacion.capacitacion ORDER BY fecha_inicio DESC";
+        String sql = "SELECT * FROM sistema_capacitacion.capacitacion ORDER BY status='ACTIVO' DESC, fecha_inicio DESC";
 
         try {
             ps = con.prepareStatement(sql);
@@ -506,13 +538,12 @@ public class CargarTabla {
                 Capacitacion a = new Capacitacion();
                 a.setNombre_capacitacion(rs.getString("nombre_capacitacion"));
                 a.setDescripcion(rs.getString("descripcion"));
+                a.setTipo(rs.getString("tipo"));
                 a.setFecha_inicio(DateTools.MySQLtoString(rs.getDate("fecha_inicio")));
-                a.setFecha_cierre(DateTools.MySQLtoString(rs.getDate("fecha_cierre")));
-                a.setNum_horas(rs.getDouble("num_horas"));
-                a.setNum_personas(rs.getInt("num_personas"));
+                a.setStutus(rs.getString("status"));
                 cap.add(a);
             }
-        } catch (SQLException ex) {
+        } catch (SQLException | ParseException ex) {
             Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
@@ -776,7 +807,7 @@ public class CargarTabla {
         }
         return trabajador;
     }
-    
+
     public static List<Trabajador> buscarTablaTrabajadorStatus(String texto) {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -1056,6 +1087,35 @@ public class CargarTabla {
                 Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
+    }
+
+    public static List<Puesto> cargarTablaPuestoAreaCertificado(String Area) {
+        List<Puesto> lbu = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area));
+        String sql = "SELECT * FROM sistema_capacitacion.puesto WHERE area_idArea = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, idArea);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                Puesto tbr = new Puesto();
+                tbr.setNombre_Puesto(rs.getString("Nombre_Puesto"));
+                tbr.setNombre_Puesto_Ingles(rs.getString("Nombre_Puesto_Ingles"));
+                lbu.add(tbr);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return lbu;
     }
 
 }

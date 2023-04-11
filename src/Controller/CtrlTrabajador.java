@@ -22,7 +22,6 @@ import Querys.ConsultasTrabajador;
 import View.FrmAdministrador;
 import Subviews.IFrmVentanaFecha;
 import Tables.DesignTabla;
-import Tables.TableTrabajador;
 import View.IFrmTrabajador;
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
@@ -42,8 +41,6 @@ import java.util.logging.Logger;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import javax.swing.table.AbstractTableModel;
-import javax.swing.table.DefaultTableModel;
 
 public class CtrlTrabajador implements ActionListener, KeyListener, MouseListener {
 
@@ -197,33 +194,29 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
                     frmTrabajador.jTable_Bajas.getSelectedRow(), 0).toString();
             modBajas.setFolio_Trabajador(folio);
             if (JOptionPane.showConfirmDialog(null, "¿Seguro de restaurar este Trabajador") == JOptionPane.OK_OPTION) {
-                try {
-                    if (conBajas.buscar(modBajas)) {
-                        modTrabajador.setFolio_Trabajador(modBajas.getFolio_Trabajador());
-                        modTrabajador.setNombre_Trabajador(modBajas.getNombre_Trabajador());
-                        modTrabajador.setCURP_Trabajador(modBajas.getCURP_Trabajador());
-                        modTrabajador.setRFC_Trabajador(modBajas.getRFC_Trabajador());
-                        modTrabajador.setIMSS_Trabajador(modBajas.getIMSS_Trabajador());
-                        modTrabajador.setFecha_Antiguedad(modBajas.getFecha_Antiguedad());
-                        modTrabajador.setÁrea_Trabajador(modBajas.getÁrea_Trabajador());
-                        modTrabajador.setPuesto_Trabajador(modBajas.getPuesto_Trabajador());
-                        modTrabajador.setTurno_Trabajador(modBajas.getTurno_Trabajador());
-                        modTrabajador.setSalarioDiario_Trabajador(modBajas.getSalarioDiario_Trabajador());
-                        modTrabajador.setFecha_Cumpleaños(modBajas.getFecha_Cumpleaños());
-                        modTrabajador.setEmail_Trabajador(modBajas.getEmail_Trabajador());
-                        modTrabajador.setTel_Trabajador(modBajas.getTeléfono_Trabajador());
-                        modTrabajador.setComentario(modBajas.getComentario());
-
-                        if (conTrabajador.registrar(modTrabajador) && conBajas.eliminar(modBajas)) {
-                            JOptionPane.showMessageDialog(null, "Trabajador: "
-                                    + modBajas.getFolio_Trabajador() + " restaurado");
-                            actualizarVistaTrabajador();
-                            DesignTabla.designTrabajador(frmTrabajador);
-                            DesignTabla.designBajas(frmTrabajador);
-                        }
+                if (conBajas.buscar(modBajas)) {
+                    modTrabajador.setFolio_Trabajador(modBajas.getFolio_Trabajador());
+                    modTrabajador.setNombre_Trabajador(modBajas.getNombre_Trabajador());
+                    modTrabajador.setCURP_Trabajador(modBajas.getCURP_Trabajador());
+                    modTrabajador.setRFC_Trabajador(modBajas.getRFC_Trabajador());
+                    modTrabajador.setIMSS_Trabajador(modBajas.getIMSS_Trabajador());
+                    modTrabajador.setFecha_Antiguedad(modBajas.getFecha_Antiguedad());
+                    modTrabajador.setÁrea_Trabajador(modBajas.getÁrea_Trabajador());
+                    modTrabajador.setPuesto_Trabajador(modBajas.getPuesto_Trabajador());
+                    modTrabajador.setTurno_Trabajador(modBajas.getTurno_Trabajador());
+                    modTrabajador.setSalarioDiario_Trabajador(modBajas.getSalarioDiario_Trabajador());
+                    modTrabajador.setFecha_Cumpleaños(modBajas.getFecha_Cumpleaños());
+                    modTrabajador.setEmail_Trabajador(modBajas.getEmail_Trabajador());
+                    modTrabajador.setTel_Trabajador(modBajas.getTeléfono_Trabajador());
+                    modTrabajador.setComentario(modBajas.getComentario());
+                    
+                    if (conTrabajador.registrar(modTrabajador) && conBajas.eliminar(modBajas)) {
+                        JOptionPane.showMessageDialog(null, "Trabajador: "
+                                + modBajas.getFolio_Trabajador() + " restaurado");
+                        actualizarVistaTrabajador();
+                        DesignTabla.designTrabajador(frmTrabajador);
+                        DesignTabla.designBajas(frmTrabajador);
                     }
-                } catch (ParseException ex) {
-                    Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
         }
@@ -247,17 +240,12 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
 
         //Modifica una baja seleccionado en la tabla Baja
         if (e.getSource() == frmTrabajador.ItemModificar_Baja) {
-            try {
-                String folio = frmTrabajador.jTable_Bajas.getValueAt(
-                        frmTrabajador.jTable_Bajas.getSelectedRow(), 0).toString();
-                ContextoEditarBaja contexto = new ContextoEditarBaja(folio);
-                CtrlEditarBaja ctrl = new CtrlEditarBaja(contexto);
-                ctrl.iniciar();
-                ViewTools.Centrar(frmAdministrador, contexto.ventanaEditarBaja);
-            } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE,
-                        "Error al llamar EditarBaja: ", ex);
-            }
+            String folio = frmTrabajador.jTable_Bajas.getValueAt(
+                    frmTrabajador.jTable_Bajas.getSelectedRow(), 0).toString();
+            ContextoEditarBaja contexto = new ContextoEditarBaja(folio);
+            CtrlEditarBaja ctrl = new CtrlEditarBaja(contexto);
+            ctrl.iniciar();
+            ViewTools.Centrar(frmAdministrador, contexto.ventanaEditarBaja);
         }
 
         //Accion para abrir la ventana que genera la lista de trabajadores nuevos

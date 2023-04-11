@@ -27,7 +27,7 @@ public class CargarDatosTask extends SwingWorker<Void, MenuItem> {
         int total = lbu.size();
         for (LBU l : lbu) {
             mod.setId_Supervisor(l.getId_Supervisor());
-            List<Puesto> lbuP = CargarTabla.cargarTablaPuesto(mod);
+            List<Puesto> lbuP = CargarTabla.cargarTablaPuestoSupervisor(mod);
             List<SubMenuItem> submenus = new ArrayList<>();
             for (Puesto p : lbuP) {
                 submenus.add(createSubMenuItem(p, l.getId_Supervisor()));

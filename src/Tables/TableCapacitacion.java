@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-public class TableCapacitacion extends AbstractTableModel{
+public class TableCapacitacion extends AbstractTableModel {
+
     private List<Capacitacion> cap = new ArrayList<>();
-    private final String[] columnas = {"Nombre", "Descripcion", "Inicio", "Cierre", 
-        "Duración","Asistentes"};
+    private final String[] columnas = {"Nombre", "Descripcion", "Tipo", "Inicio", "Estado"};
 
     public TableCapacitacion(List<Capacitacion> cap) {
         this.cap = cap;
@@ -37,13 +37,11 @@ public class TableCapacitacion extends AbstractTableModel{
             case 1:
                 return cap.get(rowIndex).getDescripcion();
             case 2:
-                return cap.get(rowIndex).getFecha_inicio();
+                return cap.get(rowIndex).getTipo();
             case 3:
-                return cap.get(rowIndex).getFecha_cierre();
+                return cap.get(rowIndex).getFecha_inicio();
             case 4:
-                return cap.get(rowIndex).getNum_horas();
-            case 5:
-                return cap.get(rowIndex).getNum_personas();
+                return cap.get(rowIndex).getStutus();
         }
         return null;
     }

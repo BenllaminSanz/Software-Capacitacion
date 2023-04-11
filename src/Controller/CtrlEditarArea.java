@@ -59,26 +59,21 @@ public class CtrlEditarArea implements ActionListener {
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al agregar área");
                 }
-            } catch (HeadlessException | ParseException ex) {
+            } catch (HeadlessException ex) {
                 System.err.println("Error al Guardar: " + ex);
             }
         }
 
         //Función del botón Modificar
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Actualizar")) {
-            try {
-                //Capturamos los datos de la ventana en la instacia del objeto Trabajador
-                mod.setNombre_Area(frm.txt_Folio.getText());
-
-                //Llamada a la funcion de modificar enviando los datos guardados en la instacia
-                if (modC.modificar(mod, folio)) {
-                    JOptionPane.showMessageDialog(null, "Registro Modificado");
-                    frm.dispose();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al modificar");
-                }
-            } catch (ParseException ex) {
-                System.err.println("Error al Actualizar: " + ex);
+            //Capturamos los datos de la ventana en la instacia del objeto Trabajador
+            mod.setNombre_Area(frm.txt_Folio.getText());
+            //Llamada a la funcion de modificar enviando los datos guardados en la instacia
+            if (modC.modificar(mod, folio)) {
+                JOptionPane.showMessageDialog(null, "Registro Modificado");
+                frm.dispose();
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al modificar");
             }
         }
 

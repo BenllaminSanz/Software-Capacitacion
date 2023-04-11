@@ -13,8 +13,9 @@ import Querys.ConsultasBaja;
 import Subviews.IFrmEditarBaja;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.SQLException;
 import java.text.ParseException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
@@ -37,7 +38,7 @@ public class CtrlEditarBaja implements ActionListener {
     }
 
     //Funcion de inicio
-    public void iniciar() throws SQLException, ParseException {
+    public void iniciar() {
         //Caracteristicas de la ventana
         frm.setTitle("Bajas");
         frm.setSize(720, 600);
@@ -52,51 +53,38 @@ public class CtrlEditarBaja implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         //Función del botón Modificar
         if (e.getSource() == frm.btn_guardar) {
-            try {
-                //Capturamos los datos de la ventana en la instacia del objeto Trabajador
-                mod.setFolio_Trabajador(frm.txt_Folio.getText());
-                mod.setNombre_Trabajador(frm.txt_Nombre.getText());
-                mod.setCURP_Trabajador(frm.txt_Curp.getText());
-                mod.setRFC_Trabajador(frm.txt_RFC.getText());
-                mod.setIMSS_Trabajador(frm.txt_IMSS.getText());
-
-                //Convertir la entrada de tipo java.util.date a un String
-                String fecha = ((JTextField) frm.dt_Ingreso.getDateEditor().getUiComponent()).getText();
-                mod.setFecha_Antiguedad(fecha);
-
-                String area = frm.txt_area.getSelectedItem().toString();
-                mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
-                        "area", "idArea", "Nombre_Area", area)));
-
-                String turno = frm.txt_turno.getSelectedItem().toString();
-                mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
-                        "turno", "idturno", "nombre_turno", turno)));
-
-                String puesto = frm.txt_puesto.getSelectedItem().toString();
-                mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
-                        "puesto", "idPuesto", "Nombre_Puesto", puesto)));
-
-                mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
-
-                String fecha1 = ((JTextField) frm.dt_Cumpleaños1.getDateEditor().getUiComponent()).getText();
-                mod.setFecha_Cumpleaños(fecha1);
-
-                mod.setEmail_Trabajador(frm.txt_Email.getText());
-                mod.setTeléfono_Trabajador(frm.txt_tel.getText());
-                mod.setComentario(frm.txtA_Com.getText());
-
-                String fecha2 = ((JTextField) frm.dt_Baja.getDateEditor().getUiComponent()).getText();
-                mod.setFecha_Baja(fecha2);
-
-                //Llamada a la funcion de modificar enviando los datos guardados en la instacia
-                if (modC.modificar(mod, folio)) {
-                    JOptionPane.showMessageDialog(null, "Registro Modificado");
-                    limpiar();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al modificar");
-                }
-            } catch (ParseException ex) {
-                System.err.println("Error en la ejecucion: " + ex);
+            //Capturamos los datos de la ventana en la instacia del objeto Trabajador
+            mod.setFolio_Trabajador(frm.txt_Folio.getText());
+            mod.setNombre_Trabajador(frm.txt_Nombre.getText());
+            mod.setCURP_Trabajador(frm.txt_Curp.getText());
+            mod.setRFC_Trabajador(frm.txt_RFC.getText());
+            mod.setIMSS_Trabajador(frm.txt_IMSS.getText());
+            //Convertir la entrada de tipo java.util.date a un String
+            String fecha = ((JTextField) frm.dt_Ingreso.getDateEditor().getUiComponent()).getText();
+            mod.setFecha_Antiguedad(fecha);
+            String area = frm.txt_area.getSelectedItem().toString();
+            mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                    "area", "idArea", "Nombre_Area", area)));
+            String turno = frm.txt_turno.getSelectedItem().toString();
+            mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                    "turno", "idturno", "nombre_turno", turno)));
+            String puesto = frm.txt_puesto.getSelectedItem().toString();
+            mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                    "puesto", "idPuesto", "Nombre_Puesto", puesto)));
+            mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
+            String fecha1 = ((JTextField) frm.dt_Cumpleaños1.getDateEditor().getUiComponent()).getText();
+            mod.setFecha_Cumpleaños(fecha1);
+            mod.setEmail_Trabajador(frm.txt_Email.getText());
+            mod.setTeléfono_Trabajador(frm.txt_tel.getText());
+            mod.setComentario(frm.txtA_Com.getText());
+            String fecha2 = ((JTextField) frm.dt_Baja.getDateEditor().getUiComponent()).getText();
+            mod.setFecha_Baja(fecha2);
+            //Llamada a la funcion de modificar enviando los datos guardados en la instacia
+            if (modC.modificar(mod, folio)) {
+                JOptionPane.showMessageDialog(null, "Registro Modificado");
+                limpiar();
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al modificar");
             }
         }
 
@@ -111,7 +99,7 @@ public class CtrlEditarBaja implements ActionListener {
         }
     }
 
-    public void llenar(Bajas mod) throws ParseException, SQLException {
+    public void llenar(Bajas mod) {
         if (modC.buscar(mod)) {
             try {
                 frm.txt_Folio.setText(mod.getFolio_Trabajador());
@@ -139,8 +127,8 @@ public class CtrlEditarBaja implements ActionListener {
                 frm.txt_Email.setText(mod.getEmail_Trabajador());
                 frm.txt_tel.setText(mod.getTeléfono_Trabajador());
                 frm.txtA_Com.setText(mod.getComentario());
-            } catch (NumberFormatException ex) {
-                System.err.println("Error en la carga: " + ex);
+            } catch (ParseException ex) {
+                Logger.getLogger(CtrlEditarBaja.class.getName()).log(Level.SEVERE, null, ex);
             }
         } else {
             JOptionPane.showMessageDialog(null,

@@ -1,16 +1,16 @@
 package Tables;
 
-import Model.Trabajador;
+import Model.Certificacion;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 public class TableTrabajadorCapacitacion extends AbstractTableModel {
 
-    private List<Trabajador> trabajador = new ArrayList<>();
-    private final String[] columnas = {"Nomina", "Nombre", "Estado"};
+    private List<Certificacion> trabajador = new ArrayList<>();
+    private final String[] columnas = {"Nomina", "Nombre", "Estado", "Certificado"};
 
-    public TableTrabajadorCapacitacion(List<Trabajador> tbr) {
+    public TableTrabajadorCapacitacion(List<Certificacion> tbr) {
         this.trabajador = tbr;
     }
 
@@ -37,7 +37,9 @@ public class TableTrabajadorCapacitacion extends AbstractTableModel {
             case 1:
                 return trabajador.get(rowIndex).getNombre_Trabajador();
             case 2:
-                return trabajador.get(rowIndex).getStatus_Trabajador();
+                return trabajador.get(rowIndex).getStatus_certificacion();
+            case 3:
+                return trabajador.get(rowIndex).getNombre_certificacion();
         }
         return null;
     }

@@ -77,7 +77,34 @@ public class ConsultasCapacitacion extends Conexion {
             return true;
         } catch (SQLException | ParseException ex) {
             Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
-        }  finally {
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return false;
+    }
+
+    public boolean concluir(Capacitacion tbr, int folio) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "UPDATE `sistema_capacitacion`.`capacitacion`\n"
+                + "SET\n"
+                + "status = ?"
+                + "WHERE `idcapacitacion` = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, "CONCLUIDO");
+            ps.setInt(2, folio);
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasCapacitacion.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
             try {
                 con.close();
             } catch (SQLException e) {
@@ -92,23 +119,25 @@ public class ConsultasCapacitacion extends Conexion {
         Connection con = getConnection();
 
         String sql = "INSERT INTO `sistema_capacitacion`.`capacitacion`\n"
-                + "(`nombre_capacitacion`,\n"
+                + "(`nombre_capacitacion`,"
+                + "`tipo`,\n"
                 + "`descripcion`,\n"
                 + "`fecha_inicio`,\n"
                 + "`fecha_cierre`,\n"
                 + "`num_horas`,\n"
                 + "`num_personas`)\n"
                 + "VALUES\n"
-                + "(?,?,?,?,?,?);";
+                + "(?,?,?,?,?,?,?);";
 
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, tbr.getNombre_capacitacion());
-            ps.setString(2, tbr.getDescripcion());
-            ps.setString(3, DateTools.StringtoMySQL(tbr.getFecha_inicio()));
-            ps.setString(4, DateTools.StringtoMySQL(tbr.getFecha_cierre()));
-            ps.setDouble(5, tbr.getNum_horas());
-            ps.setInt(6, tbr.getNum_personas());
+            ps.setString(2, tbr.getTipo());
+            ps.setString(3, tbr.getDescripcion());
+            ps.setString(4, DateTools.StringtoMySQL(tbr.getFecha_inicio()));
+            ps.setString(5, DateTools.StringtoMySQL(tbr.getFecha_cierre()));
+            ps.setDouble(6, tbr.getNum_horas());
+            ps.setInt(7, tbr.getNum_personas());
             ps.execute();
             return true;
 
@@ -162,7 +191,7 @@ public class ConsultasCapacitacion extends Conexion {
                 + "(?,?);";
 
         try {
-            for (String value: tbr) {
+            for (String value : tbr) {
                 ps = con.prepareStatement(sql);
                 ps.setInt(1, modC.getIdcapacitacion());
                 ps.setString(2, value);

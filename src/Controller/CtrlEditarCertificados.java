@@ -12,10 +12,6 @@ import Tables.DesignTabla;
 import View.FrmAdministrador;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.SQLException;
-import java.text.ParseException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
 public class CtrlEditarCertificados implements ActionListener {
@@ -64,7 +60,7 @@ public class CtrlEditarCertificados implements ActionListener {
                         JOptionPane.showMessageDialog(null, "Error al guardar");
                     }
                 }
-            } catch (NumberFormatException | ParseException ex) {
+            } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(null, "No deje espacios en blanco");
                 System.err.println(" Error en la entrada de Datos: " + ex);
             }

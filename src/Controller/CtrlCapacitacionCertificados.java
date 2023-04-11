@@ -55,14 +55,18 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
         this.frm.item_AgregarTrabajadorCapacitacion.addActionListener(this);
         this.frm.item_EliminarTrabajadorCapacitacion.addActionListener(this);
         this.frm.btn_agregarParticipante.addActionListener(this);
-        this.frm.btn_act1.addActionListener(this);
-        this.frm.btn_act2.addActionListener(this);
+        this.frm.btn_actTablas.addActionListener(this);
+        this.frm.btn_actTablas2.addActionListener(this);
         this.frm.ItemAgregarCertificado.addActionListener(this);
         this.frm.ItemModifcarCertificado.addActionListener(this);
+        this.frm.ConcluirCapacitacion.addActionListener(this);
         this.frm.Item_EliminarCertificado.addActionListener(this);
+        this.frm.btn_filtrararea.addActionListener(this);
     }
 
     void iniciar() throws ParseException {
+//        frm.setSize(1200, 640);
+        QueryFuctions.Llenar("area", "Nombre_Area", frm.cmb_AreaPuestos);
         DesingTablas();
     }
 
@@ -101,7 +105,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
             String cap = frm.jTable_Capacitaciones.getValueAt(
                     frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
             String fi = frm.jTable_Capacitaciones.getValueAt(
-                    frm.jTable_Capacitaciones.getSelectedRow(), 2).toString();
+                    frm.jTable_Capacitaciones.getSelectedRow(), 3).toString();
             String folio = QueryFuctions.Capturar("capacitacion", "idcapacitacion", "nombre_capacitacion", cap);
             modC.setIdcapacitacion(Integer.parseInt(folio));
             modC.setFecha_inicio(fi);
@@ -109,6 +113,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
             if (option == JOptionPane.OK_OPTION) {
                 if (modCC.eliminar(modC)) {
                     JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
+                    DesignTabla.designCapacitacion(frm);
                 }
             }
         }
@@ -139,10 +144,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
             modT.setFolio_Trabajador(tbr);
             modC.setIdcapacitacion(idCapacitacion);
             if (modCC.eliminarTrabajador(modC, modT)) {
-                String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
-                        frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
                 DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
-                
             } else {
                 JOptionPane.showMessageDialog(null, "Error al guardar");
             }
@@ -184,23 +186,40 @@ public class CtrlCapacitacionCertificados implements ActionListener, ListSelecti
             }
         }
 
-        List<Object> validSourcesActualizar1 = Arrays.asList(frm.btn_act1);
+        List<Object> validSourcesActualizar1 = Arrays.asList(frm.btn_actTablas);
         if (validSourcesActualizar1.contains(e.getSource())) {
             DesignTabla.designCapacitacion(frm);
         }
 
-        List<Object> validSourcesActualizar2 = Arrays.asList(frm.btn_act2);
+        List<Object> validSourcesActualizar2 = Arrays.asList(frm.btn_actTablas2);
         if (validSourcesActualizar2.contains(e.getSource())) {
             String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
                     frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
+            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar(
+                    "capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
             DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
+        }
+
+        if (e.getSource() == frm.btn_filtrararea) {
+            String Area = frm.cmb_AreaPuestos.getSelectedItem().toString();
+            DesignTabla.designPuestosCertificado(frm, Area);
+        }
+
+        if (e.getSource() == frm.ConcluirCapacitacion) {
+            String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
+                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
+            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar(
+                    "capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
+            if (modCC.concluir(modC, idCapacitacion)) {
+                JOptionPane.showMessageDialog(frm, "Exito");
+            }
         }
     }
 
     public void DesingTablas() throws ParseException {
         DesignTabla.designCapacitacion(frm);
         DesignTabla.designCertificado(frm);
+        DesignTabla.designPuestos(frm);
     }
 
     @Override

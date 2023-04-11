@@ -7,10 +7,20 @@ public class Capacitacion {
     private String descripcion;
     private String fecha_inicio;
     private String fecha_cierre;
+    private String tipo;
     private double num_horas;
     private double horas_persona;
     private int num_personas;
     private int asistencia;
+    private String stutus;
+
+    public String getStutus() {
+        return stutus;
+    }
+
+    public void setStutus(String stutus) {
+        this.stutus = stutus;
+    }
 
     public int getIdcapacitacion() {
         return idcapacitacion;
@@ -50,6 +60,14 @@ public class Capacitacion {
 
     public void setFecha_cierre(String fecha_cierre) {
         this.fecha_cierre = fecha_cierre;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
     }
 
     public double getNum_horas() {
