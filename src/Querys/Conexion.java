@@ -15,19 +15,19 @@ public class Conexion {
     static Connection conn;
     static String bd = "sistema_capacitacion";
     static String url = "jdbc:mysql://10.102.128.63:3306/" + bd;
-    static String user = "sc.admin";
+    static String user = "sc.admin.sup";
     static String password = "root";
 
 //    static String bd = "sistema capacitación";
 //    static String url = "jdbc:mysql://localhost:3306/" + bd;
 //    static String user = "root";
 //    static String password = "root";
+    
     public Connection getConnection() {
         try {
             //Intento de conexion a la base de datos
             Class.forName("com.mysql.cj.jdbc.Driver");
             conn = DriverManager.getConnection(url, user, password);
-//            System.out.println("Conexion Exitosa");
             return conn;
         } catch (SQLException | ClassNotFoundException ex) {
             JOptionPane.showMessageDialog(null,

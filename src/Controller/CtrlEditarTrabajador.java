@@ -40,9 +40,6 @@ public class CtrlEditarTrabajador implements ActionListener {
 
     //Funcion de inicio
     public void iniciar() throws SQLException, ParseException {
-        //Caracteristicas de la ventana
-        frm.setTitle("Trabajador");
-        frm.setSize(720, 600);
         //Metodo para asignar texto al boton
         ButtonFunctions.TxtBtnTrabajador(texto, folio, frm, mod, modC);
     }
@@ -160,9 +157,9 @@ public class CtrlEditarTrabajador implements ActionListener {
         frm.txt_RFC.setText(null);
         frm.txt_IMSS.setText(null);
         frm.dt_Ingreso.setCalendar(null);
-        frm.txt_area.setSelectedIndex(0);
-        frm.txt_turno.setSelectedIndex(0);
-        frm.txt_puesto.setSelectedIndex(0);
+        frm.txt_area.setSelectedIndex(-1);
+        frm.txt_turno.setSelectedIndex(-1);
+        frm.txt_puesto.setSelectedIndex(-1);
         frm.txt_salario.setText(null);
         frm.dt_Cumpleaños.setCalendar(null);
         frm.txt_Email.setText(null);

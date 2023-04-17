@@ -70,7 +70,7 @@ public class ConsultasTrabajador extends Conexion {
             ps.setString(14, tbr.getComentario());
             ps.execute();
             return true;
-        } catch (SQLException | ParseException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
@@ -124,7 +124,7 @@ public class ConsultasTrabajador extends Conexion {
             ps.setString(15, folio);
             ps.execute();
             return true;
-        } catch (SQLException | ParseException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
@@ -191,7 +191,7 @@ public class ConsultasTrabajador extends Conexion {
                 tbr.setComentario(rs.getString("Comentario"));
                 return true;
             }
-        } catch (SQLException | ParseException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(ConsultasTrabajador.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {

@@ -91,11 +91,14 @@ public class TableTrabajador extends AbstractTableModel {
                     case "Maternidad":
                         c.setBackground(Color.cyan);
                         break;
+                    case "Lactancia":
+                        c.setBackground(Color.pink);
+                        break;
                     case "Promoción":
                         c.setBackground(Color.blue);
                         break;
                     case "No listado":
-                        c.setBackground(Color.green);
+                        c.setBackground(Color.gray);
                         break;
                     default:
                         c.setBackground(table.getBackground());

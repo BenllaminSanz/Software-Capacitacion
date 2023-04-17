@@ -18,7 +18,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
-public class CargarExcelTrabajador {
+public class CargarExcelTrabajador extends Conexion{
 
     public static PreparedStatement ps = null;
 
@@ -30,13 +30,13 @@ public class CargarExcelTrabajador {
     }
 
     public static void cargar() {
-        String sql = "INSERT INTO `certificado` (`nombre_certificado`) VALUES(?)";
+        String sql = "INSERT INTO `sistema_capacitacion`.`curso` (`nombre_curso`) VALUES(?)";
         try(Connection con = conn.getConnection();){
             
             FileInputStream file = new FileInputStream(new File("Y:\\Capacitacion\\Benjamin\\certification.xlsx"));
 
             XSSFWorkbook wb = new XSSFWorkbook(file);
-            XSSFSheet hoja = wb.getSheetAt(2);
+            XSSFSheet hoja = wb.getSheetAt(1);
 
             int numFilas = hoja.getLastRowNum();
 
@@ -46,7 +46,7 @@ public class CargarExcelTrabajador {
                 Row fila = hoja.getRow(a);
 
                 ps = con.prepareStatement(sql);
-                ps.setString(1, fila.getCell(3).getStringCellValue());
+                ps.setString(1, fila.getCell(0).getStringCellValue());
                 ps.execute();
             }
         } catch (IOException | SQLException ex) {

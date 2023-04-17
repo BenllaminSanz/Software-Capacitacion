@@ -22,6 +22,7 @@ public class Trabajador {
     private String Tel_Trabajador;
     private String Comentario;
     private String Status_Trabajador;
+    private String tipo_entrenamiento;
 
     public String getFolio_Trabajador() {
         return Folio_Trabajador;
@@ -173,5 +174,13 @@ public class Trabajador {
 
     public void setStatus_Trabajador(String Status_Trabajador) {
         this.Status_Trabajador = Status_Trabajador;
+    }
+
+    public String getTipo_entrenamiento() {
+        return tipo_entrenamiento;
+    }
+
+    public void setTipo_entrenamiento(String tipo_entrenamiento) {
+        this.tipo_entrenamiento = tipo_entrenamiento;
     }
 }

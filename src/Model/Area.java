@@ -4,6 +4,7 @@ package Model;
 public class Area {
     private int idArea; 
     private String Nombre_Area; 
+    private String Descripcion;
 
     public int getIdArea() {
         return idArea;
@@ -20,6 +21,12 @@ public class Area {
     public void setNombre_Area(String Nombre_Area) {
         this.Nombre_Area = Nombre_Area;
     }
-    
-    
+
+    public String getDescripcion() {
+        return Descripcion;
+    }
+
+    public void setDescripcion(String Descripcion) {
+        this.Descripcion = Descripcion;
+    }
 }

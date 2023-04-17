@@ -4,20 +4,23 @@ package ContextController;
 import Model.Area;
 import Querys.ConsultasArea;
 import Subviews.IFrmEditarArea;
+import View.IFrmAreasPuestos;
 
 public class ContextoEditarArea {
 
     public Area modeloArea;
     public ConsultasArea consultasArea;
     public IFrmEditarArea ventanaEditarArea;
+    public IFrmAreasPuestos ventanaAreasPuestos;
     public String texto = null;
     public int folio;
 
-    public ContextoEditarArea(String textoBotón, int folioTrabajador) {
-        modeloArea = new Area();
-        consultasArea = new ConsultasArea();
-        ventanaEditarArea = new IFrmEditarArea();
-        texto = textoBotón;
-        folio = folioTrabajador;
+    public ContextoEditarArea(String textoBotón, int folioTrabajador, IFrmAreasPuestos frm) {
+        this.modeloArea = new Area();
+        this.consultasArea = new ConsultasArea();
+        this.ventanaEditarArea = new IFrmEditarArea();
+        this.ventanaAreasPuestos = frm;
+        this.texto = textoBotón;
+        this.folio = folioTrabajador;
     }
 }

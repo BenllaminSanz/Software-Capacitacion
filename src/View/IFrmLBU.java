@@ -2,9 +2,6 @@ package View;
 
 import Funtions.QueryFuctions;
 import java.awt.event.ItemEvent;
-import java.sql.SQLException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.ImageIcon;
 
 public class IFrmLBU extends javax.swing.JInternalFrame {
@@ -63,14 +60,6 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         lbC = new javax.swing.JLabel();
         lbD = new javax.swing.JLabel();
         lbLV = new javax.swing.JLabel();
-        jSeparator2 = new javax.swing.JSeparator();
-        jSeparator3 = new javax.swing.JSeparator();
-        jSeparator4 = new javax.swing.JSeparator();
-        jSeparator5 = new javax.swing.JSeparator();
-        jSeparator6 = new javax.swing.JSeparator();
-        jSeparator7 = new javax.swing.JSeparator();
-        jSeparator8 = new javax.swing.JSeparator();
-        jSeparator9 = new javax.swing.JSeparator();
         Bar_LBU = new javax.swing.JMenuBar();
         itemReporte = new javax.swing.JMenu();
         itemLBU = new javax.swing.JMenu();
@@ -82,7 +71,13 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
 
         setClosable(true);
         setIconifiable(true);
+        setMaximizable(true);
+        setResizable(true);
         addInternalFrameListener(new javax.swing.event.InternalFrameListener() {
+            public void internalFrameActivated(javax.swing.event.InternalFrameEvent evt) {
+            }
+            public void internalFrameClosed(javax.swing.event.InternalFrameEvent evt) {
+            }
             public void internalFrameClosing(javax.swing.event.InternalFrameEvent evt) {
                 formInternalFrameClosing(evt);
             }
@@ -94,48 +89,53 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
             }
             public void internalFrameOpened(javax.swing.event.InternalFrameEvent evt) {
             }
-            public void internalFrameActivated(javax.swing.event.InternalFrameEvent evt) {
-            }
-            public void internalFrameClosed(javax.swing.event.InternalFrameEvent evt) {
-            }
         });
 
         jPanel2.setBackground(new java.awt.Color(36, 109, 45));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Supervisor");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Propuesto");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel3.setText("Diferencia");
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Plantilla");
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("Turno B");
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel6.setText("Turno A");
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel7.setText("Turno C");
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel8.setText("Turno D");
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel9.setText("Turno LV");
 
         jProgressBar.setForeground(new java.awt.Color(0, 51, 255));
@@ -145,43 +145,47 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(89, 89, 89)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel2)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel3)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel4)
-                .addGap(27, 27, 27)
-                .addComponent(jLabel6)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel5)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel7)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel8)
-                .addGap(18, 18, 18)
-                .addComponent(jLabel9)
-                .addGap(73, 73, 73))
-            .addComponent(jProgressBar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(50, 50, 50))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jProgressBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap(9, Short.MAX_VALUE)
+                .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2)
                     .addComponent(jLabel3)
                     .addComponent(jLabel4)
-                    .addComponent(jLabel5)
                     .addComponent(jLabel6)
+                    .addComponent(jLabel5)
                     .addComponent(jLabel7)
                     .addComponent(jLabel8)
                     .addComponent(jLabel9))
-                .addGap(1, 1, 1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jProgressBar, javax.swing.GroupLayout.PREFERRED_SIZE, 7, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -196,48 +200,89 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         View_ResúmenLayout.setHorizontalGroup(
             View_ResúmenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 830, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jScrollPane1)
         );
         View_ResúmenLayout.setVerticalGroup(
             View_ResúmenLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(View_ResúmenLayout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 448, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 428, Short.MAX_VALUE))
         );
 
         View_Entregable.addTab("Resúmen", View_Resúmen);
-
-        TbLBU.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         cb_area.addItemListener(new java.awt.event.ItemListener() {
             public void itemStateChanged(java.awt.event.ItemEvent evt) {
                 cb_areaItemStateChanged(evt);
             }
         });
-        TbLBU.add(cb_area, new org.netbeans.lib.awtextra.AbsoluteConstraints(5, 25, 200, -1));
-
-        TbLBU.add(cb_puesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 25, 200, -1));
-
-        TbLBU.add(cb_turno, new org.netbeans.lib.awtextra.AbsoluteConstraints(415, 25, 110, -1));
 
         btn_Consultar.setText("Consultar");
-        TbLBU.add(btn_Consultar, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 25, 100, 21));
 
         btn_RefreshTabla.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconRefresh.png"))); // NOI18N
-        TbLBU.add(btn_RefreshTabla, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 20, 30, 30));
 
         btn_Imprimir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPrint.png"))); // NOI18N
-        TbLBU.add(btn_Imprimir, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 20, 30, 30));
 
         jLabel10.setText("Turno:");
-        TbLBU.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(414, 10, 40, -1));
 
         jLabel11.setText("Área:");
-        TbLBU.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
         jLabel12.setText("Puesto:");
-        TbLBU.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, -1, -1));
+
+        javax.swing.GroupLayout TbLBULayout = new javax.swing.GroupLayout(TbLBU);
+        TbLBU.setLayout(TbLBULayout);
+        TbLBULayout.setHorizontalGroup(
+            TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(TbLBULayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel11)
+                    .addComponent(cb_area, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cb_puesto, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel12))
+                .addGap(5, 5, 5)
+                .addGroup(TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(TbLBULayout.createSequentialGroup()
+                        .addComponent(cb_turno, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btn_Consultar, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 222, Short.MAX_VALUE)
+                .addComponent(btn_Imprimir)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btn_RefreshTabla, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12))
+        );
+        TbLBULayout.setVerticalGroup(
+            TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(TbLBULayout.createSequentialGroup()
+                .addGroup(TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(TbLBULayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel11)
+                            .addComponent(jLabel12)
+                            .addComponent(jLabel10)))
+                    .addGroup(TbLBULayout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addGroup(TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cb_puesto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cb_area, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(TbLBULayout.createSequentialGroup()
+                        .addGap(25, 25, 25)
+                        .addGroup(TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cb_turno, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btn_Consultar, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(TbLBULayout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addGroup(TbLBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btn_Imprimir, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btn_RefreshTabla, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(8, 8, 8))
+        );
 
         jTable_LBU.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -262,9 +307,9 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         View_LBULayout.setVerticalGroup(
             View_LBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(View_LBULayout.createSequentialGroup()
-                .addComponent(TbLBU, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(TbLBU, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 405, Short.MAX_VALUE))
         );
 
         View_Entregable.addTab("LBU Operativo", View_LBU);
@@ -286,13 +331,11 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 830, Short.MAX_VALUE)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 933, Short.MAX_VALUE)
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 481, Short.MAX_VALUE))
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 495, Short.MAX_VALUE)
         );
 
         View_Entregable.addTab("Supervisores", jPanel3);
@@ -300,67 +343,83 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         Panel_Resumen_LBU.setBackground(new java.awt.Color(36, 109, 45));
         Panel_Resumen_LBU.setForeground(new java.awt.Color(255, 255, 255));
         Panel_Resumen_LBU.setPreferredSize(new java.awt.Dimension(288, 50));
-        Panel_Resumen_LBU.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lbName.setForeground(new java.awt.Color(255, 255, 255));
+        lbName.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbName.setText("Totales");
-        Panel_Resumen_LBU.add(lbName, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 210, -1));
 
         lbPropuesto.setForeground(new java.awt.Color(255, 255, 255));
+        lbPropuesto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbPropuesto.setText("Num...");
-        Panel_Resumen_LBU.add(lbPropuesto, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 70, -1));
 
         lbDiferencia.setForeground(new java.awt.Color(255, 255, 255));
+        lbDiferencia.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbDiferencia.setText("Num...");
-        Panel_Resumen_LBU.add(lbDiferencia, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 10, 70, -1));
 
         lbPlantilla.setForeground(new java.awt.Color(255, 255, 255));
+        lbPlantilla.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbPlantilla.setText("Num..");
-        Panel_Resumen_LBU.add(lbPlantilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 10, 70, -1));
 
         lbA.setForeground(new java.awt.Color(255, 255, 255));
+        lbA.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbA.setText("Num..");
-        Panel_Resumen_LBU.add(lbA, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 10, 70, -1));
 
         lbB.setForeground(new java.awt.Color(255, 255, 255));
+        lbB.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbB.setText("Num...");
-        Panel_Resumen_LBU.add(lbB, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, 60, -1));
 
         lbC.setForeground(new java.awt.Color(255, 255, 255));
+        lbC.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbC.setText("Num...");
-        Panel_Resumen_LBU.add(lbC, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 10, 60, -1));
 
         lbD.setForeground(new java.awt.Color(255, 255, 255));
+        lbD.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbD.setText("Num...");
-        Panel_Resumen_LBU.add(lbD, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 70, -1));
 
         lbLV.setForeground(new java.awt.Color(255, 255, 255));
+        lbLV.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lbLV.setText("Num...");
-        Panel_Resumen_LBU.add(lbLV, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 10, 70, -1));
 
-        jSeparator2.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        Panel_Resumen_LBU.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, 10, 20));
-
-        jSeparator3.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        Panel_Resumen_LBU.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 10, 10, 20));
-
-        jSeparator4.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        Panel_Resumen_LBU.add(jSeparator4, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 10, 10, 20));
-
-        jSeparator5.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        Panel_Resumen_LBU.add(jSeparator5, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 10, 10, 20));
-
-        jSeparator6.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        Panel_Resumen_LBU.add(jSeparator6, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 10, 10, 20));
-
-        jSeparator7.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        Panel_Resumen_LBU.add(jSeparator7, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 10, 10, 20));
-
-        jSeparator8.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        Panel_Resumen_LBU.add(jSeparator8, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, 10, 20));
-
-        jSeparator9.setOrientation(javax.swing.SwingConstants.VERTICAL);
-        Panel_Resumen_LBU.add(jSeparator9, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 10, 20));
+        javax.swing.GroupLayout Panel_Resumen_LBULayout = new javax.swing.GroupLayout(Panel_Resumen_LBU);
+        Panel_Resumen_LBU.setLayout(Panel_Resumen_LBULayout);
+        Panel_Resumen_LBULayout.setHorizontalGroup(
+            Panel_Resumen_LBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Panel_Resumen_LBULayout.createSequentialGroup()
+                .addComponent(lbName, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbPropuesto, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbDiferencia, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbPlantilla, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbA, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbB, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbC, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbD, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lbLV, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(50, 50, 50))
+        );
+        Panel_Resumen_LBULayout.setVerticalGroup(
+            Panel_Resumen_LBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(Panel_Resumen_LBULayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(Panel_Resumen_LBULayout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lbPropuesto)
+                    .addComponent(lbDiferencia)
+                    .addComponent(lbPlantilla)
+                    .addComponent(lbA)
+                    .addComponent(lbB)
+                    .addComponent(lbC)
+                    .addComponent(lbD)
+                    .addComponent(lbLV)
+                    .addComponent(lbName))
+                .addGap(12, 12, 12))
+        );
 
         itemReporte.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconList.png"))); // NOI18N
         itemReporte.setText("Reporte");
@@ -400,13 +459,13 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(View_Entregable)
-            .addComponent(Panel_Resumen_LBU, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(Panel_Resumen_LBU, javax.swing.GroupLayout.DEFAULT_SIZE, 933, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(View_Entregable)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(0, 0, 0)
                 .addComponent(Panel_Resumen_LBU, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -420,6 +479,8 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     private void cb_areaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cb_areaItemStateChanged
         if (evt.getStateChange() == ItemEvent.SELECTED) {
             if (cb_area.getSelectedIndex() > 0) {
+                cb_puesto.removeAllItems();
+                cb_puesto.addItem("Todos...");
                 String idx = QueryFuctions.Capturar("area", "idArea",
                         "Nombre_Area", cb_area.getSelectedItem().toString());
                 QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
@@ -467,14 +528,6 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JSeparator jSeparator2;
-    private javax.swing.JSeparator jSeparator3;
-    private javax.swing.JSeparator jSeparator4;
-    private javax.swing.JSeparator jSeparator5;
-    private javax.swing.JSeparator jSeparator6;
-    private javax.swing.JSeparator jSeparator7;
-    private javax.swing.JSeparator jSeparator8;
-    private javax.swing.JSeparator jSeparator9;
     public javax.swing.JTable jTable1;
     public javax.swing.JTable jTable_LBU;
     public javax.swing.JLabel lbA;

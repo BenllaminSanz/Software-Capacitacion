@@ -5,6 +5,8 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.apache.poi.ss.usermodel.Cell;
 
 public class DateTools {
@@ -19,7 +21,6 @@ public class DateTools {
             SimpleDateFormat formatoEntrada2 = new SimpleDateFormat("dd-MMM-yyyy");
             SimpleDateFormat formatoSalida = new SimpleDateFormat("yyyy-MM-dd");
             Date fecha = null;
-
             try {
                 fecha = formatoEntrada1.parse(cell.toString());
             } catch (ParseException e1) {
@@ -29,51 +30,66 @@ public class DateTools {
                     throw new ParseException("Formato de Fecha no soportado: " + e2.getMessage(), e2.getErrorOffset());
                 }
             }
-
             return formatoSalida.format(fecha);
         }
     }
 
     //Metodo para adaptar las fechas en el formato de Excel a MySQL
-    public static String StringtoMySQL(String fecha) throws ParseException {
+    public static String StringtoMySQL(String fecha) {
         if (fecha != null && !fecha.isEmpty()) {
+            try {
+                SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy");
+                SimpleDateFormat formatoSalida = new SimpleDateFormat("yyyy-MM-dd");
+                Date fechaD = formatoEntrada.parse(fecha);
+                return formatoSalida.format(fechaD);
+            } catch (ParseException ex) {
+                Logger.getLogger(DateTools.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return null;
+    }
+
+    //Metodo para adaptar las fechas en el formato de Excel a MySQL
+    public static String StringtoDoc(String fecha) {
+        try {
             SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy");
-            SimpleDateFormat formatoSalida = new SimpleDateFormat("yyyy-MM-dd");
+            SimpleDateFormat formatoSalida = new SimpleDateFormat("dd-MM-yyyy");
             Date fechaD = formatoEntrada.parse(fecha);
             return formatoSalida.format(fechaD);
-        } else {
-            return null;
+        } catch (ParseException ex) {
+            Logger.getLogger(DateTools.class.getName()).log(Level.SEVERE, null, ex);
         }
+        return null;
     }
 
     //Metodo para adaptar las fechas en el formato de Excel a MySQL
-    public static String StringtoDoc(String fecha) throws ParseException {
-        SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy");
-        SimpleDateFormat formatoSalida = new SimpleDateFormat("dd-MM-yyyy");
-        Date fechaD = formatoEntrada.parse(fecha);
-        return formatoSalida.format(fechaD);
-    }
-
-    //Metodo para adaptar las fechas en el formato de Excel a MySQL
-    public static Date StringtoDatePDF(String fecha) throws ParseException {
+    public static Date StringtoDatePDF(String fecha) {
         if (fecha != null && !fecha.isEmpty()) {
-            SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
-            return formatoSalida.parse(fecha);
-        } else {
-            return null;
+            try {
+                SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
+                return formatoSalida.parse(fecha);
+            } catch (ParseException ex) {
+                Logger.getLogger(DateTools.class.getName()).log(Level.SEVERE, null, ex);
+            }
         }
+        return null;
     }
 
     //Metodo para adaptar las fechas en el formato de MySQL a de uso en la empresa
-    public static String DateLocaltoString(String fecha) throws ParseException {
-        SimpleDateFormat formatoEntrada = new SimpleDateFormat("yyyy-MM-dd");
-        SimpleDateFormat formatoSalida = new SimpleDateFormat("dd-MM-yyyy");
-        Date fechaD = formatoEntrada.parse(fecha);
-        return formatoSalida.format(fechaD);
+    public static String DateLocaltoString(String fecha) {
+        try {
+            SimpleDateFormat formatoEntrada = new SimpleDateFormat("yyyy-MM-dd");
+            SimpleDateFormat formatoSalida = new SimpleDateFormat("dd-MM-yyyy");
+            Date fechaD = formatoEntrada.parse(fecha);
+            return formatoSalida.format(fechaD);
+        } catch (ParseException ex) {
+            Logger.getLogger(DateTools.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return null;
     }
 
     //Metodo para adaptar las fechas en el formato de MySQL a de uso en la empresa
-    public static String MySQLtoString(Date fecha) throws ParseException {
+    public static String MySQLtoString(Date fecha) {
         if (fecha != null) {
             SimpleDateFormat formatoSalida = new SimpleDateFormat("dd/MM/yyyy");
             String fechaStr = formatoSalida.format(fecha);

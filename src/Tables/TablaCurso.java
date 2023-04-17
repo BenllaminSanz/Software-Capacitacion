@@ -1,22 +1,23 @@
+
 package Tables;
 
-import Model.Puesto;
+import Model.Curso;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-public class TablePuestoCertificado extends AbstractTableModel {
+public class TablaCurso extends AbstractTableModel {
 
-    private List<Puesto> puesto = new ArrayList<>();
-    private final String[] columnas = {"Area", "Puesto", "Position"};
+    private List<Curso> cap = new ArrayList<>();
+    private final String[] columnas = {"Curso", "Tipo"};
 
-    public TablePuestoCertificado(List<Puesto> tbr) {
-        this.puesto = tbr;
+    public TablaCurso(List<Curso> cap) {
+        this.cap = cap;
     }
 
     @Override
     public int getRowCount() {
-        return puesto.size();
+        return cap.size();
     }
 
     @Override
@@ -33,11 +34,9 @@ public class TablePuestoCertificado extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         switch (columnIndex) {
             case 0:
-                return puesto.get(rowIndex).getArea_NombreArea();
+                return cap.get(rowIndex).getNombre_Curso();
             case 1:
-                return puesto.get(rowIndex).getNombre_Puesto();
-            case 2:
-                return puesto.get(rowIndex).getNombre_Puesto_Ingles();
+                return cap.get(rowIndex).getNombre_Tipo_Curso();
         }
         return null;
     }
@@ -47,3 +46,4 @@ public class TablePuestoCertificado extends AbstractTableModel {
         return false;
     }
 }
+

@@ -45,9 +45,10 @@ public class FrmAdministrador extends javax.swing.JFrame {
 
         btn_Trabajadores.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btn_Trabajadores.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconWorker.png"))); // NOI18N
-        btn_Trabajadores.setText("Trabajadores");
+        btn_Trabajadores.setText("Trabajadores\n"); // NOI18N
         btn_Trabajadores.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 2, true));
         btn_Trabajadores.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btn_Trabajadores.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         Panel_Botones.add(btn_Trabajadores, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 15, 150, 45));
 
         btn_LBU.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N

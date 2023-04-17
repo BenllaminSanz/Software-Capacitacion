@@ -85,6 +85,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         this.frmTrabajador.ItemModificar_Baja.addActionListener(this);
         this.frmTrabajador.txt_buscar_Tbr.addKeyListener(this);
         this.frmTrabajador.txt_buscar_bajas.addKeyListener(this);
+        this.frmTrabajador.ItemAgregarS.addActionListener(this);
         this.frmTrabajador.ItemModificarS.addActionListener(this);
         this.frmTrabajador.ItemEliminarS.addActionListener(this);
         this.frmTrabajador.btn_guardar_sup.addActionListener(this);
@@ -94,10 +95,15 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         this.frmTrabajador.CheckBajaTentativa.addActionListener(this);
         this.frmTrabajador.CheckIncapacidad.addActionListener(this);
         this.frmTrabajador.CheckMaternidad.addActionListener(this);
+        this.frmTrabajador.CheckLactancia.addActionListener(this);
         this.frmTrabajador.CheckPromoción.addActionListener(this);
         this.frmTrabajador.CheckNoListado.addActionListener(this);
-        this.frmTrabajador.btn_incapacidad.addActionListener(this);
-        this.frmTrabajador.btn_incapacidad2.addActionListener(this);
+        this.frmTrabajador.btn1.addActionListener(this);
+        this.frmTrabajador.btn2.addActionListener(this);
+        this.frmTrabajador.btn_incapacidad3.addActionListener(this);
+        this.frmTrabajador.btn_incapacidad4.addActionListener(this);
+        this.frmTrabajador.btn_incapacidad5.addActionListener(this);
+        this.frmTrabajador.btn_incapacidad6.addActionListener(this);
     }
 
     //Funcion de inicio
@@ -209,7 +215,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
                     modTrabajador.setEmail_Trabajador(modBajas.getEmail_Trabajador());
                     modTrabajador.setTel_Trabajador(modBajas.getTeléfono_Trabajador());
                     modTrabajador.setComentario(modBajas.getComentario());
-                    
+
                     if (conTrabajador.registrar(modTrabajador) && conBajas.eliminar(modBajas)) {
                         JOptionPane.showMessageDialog(null, "Trabajador: "
                                 + modBajas.getFolio_Trabajador() + " restaurado");
@@ -318,7 +324,9 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         if (e.getSource() == frmTrabajador.btn_guardar_sup) {
             if (frmTrabajador.btn_guardar_sup.getText().equals("Guardar")) {
                 modSupervisor.setNombre_supervisor(frmTrabajador.txt_NombreSupervisor.getText());
-                modSupervisor.setArea_idarea(frmTrabajador.cb_Area.getSelectedIndex() + 1);
+                String idArea = QueryFuctions.Capturar("area", "idArea", "nombre_Area",
+                        frmTrabajador.cb_Area.getSelectedItem().toString());
+                modSupervisor.setArea_idarea(Integer.parseInt(idArea));
                 obtenerTurnosSeleccionados();
                 if (conSupervisor.insertar(modSupervisor, obtenerTurnosSeleccionados())) {
                     JOptionPane.showMessageDialog(null, "Registro de Supervisor Existoso");
@@ -326,7 +334,9 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
                 }
             } else if (frmTrabajador.btn_guardar_sup.getText().equals("Actualizar")) {
                 modSupervisor.setNombre_supervisor(frmTrabajador.txt_NombreSupervisor.getText());
-                modSupervisor.setArea_idarea(frmTrabajador.cb_Area.getSelectedIndex() + 1);
+                String idArea = QueryFuctions.Capturar("area", "idArea", "nombre_Area",
+                        frmTrabajador.cb_Area.getSelectedItem().toString());
+                modSupervisor.setArea_idarea(Integer.parseInt(idArea));
                 modSupervisor.setPropuesto_trabajadores(Integer.parseInt(frmTrabajador.txt_Propuesto.getText()));
                 obtenerTurnosSeleccionados();
                 if (conSupervisor.modificar(modSupervisor, obtenerTurnosSeleccionados())) {
@@ -348,23 +358,25 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
             }
         }
 
-        if (e.getSource() == frmTrabajador.btn_limpiar) {
+        List<Object> validSourcesAgregarSupervisor = Arrays.asList(frmTrabajador.btn_limpiar, frmTrabajador.ItemAgregarS);
+        if (validSourcesAgregarSupervisor.contains(e.getSource())) {
             limpiarSupervisor();
         }
 
         List<Object> validSourcesStatus = Arrays.asList(frmTrabajador.CheckActivo, frmTrabajador.CheckIncapacidad, frmTrabajador.CheckBajaTentativa,
-                frmTrabajador.CheckMaternidad, frmTrabajador.CheckPromoción, frmTrabajador.CheckNoListado);
+                frmTrabajador.CheckMaternidad, frmTrabajador.CheckLactancia, frmTrabajador.CheckPromoción, frmTrabajador.CheckNoListado);
         if (validSourcesStatus.contains(e.getSource())) {
             String folio = frmTrabajador.jTable_Trabajadores.getValueAt(
                     frmTrabajador.jTable_Trabajadores.getSelectedRow(), 0).toString();
             String status = frmTrabajador.grupoStatus.getSelection().getActionCommand();
             modTrabajador.setFolio_Trabajador(folio);
+            System.out.println(status);
             conTrabajador.modificarStatus(modTrabajador, status);
             DesignTabla.designTrabajador(frmTrabajador);
             actualizarVistaTrabajador();
         }
 
-        if (e.getSource() == frmTrabajador.btn_incapacidad) {
+        if (e.getSource() == frmTrabajador.btn1) {
             int cont = Integer.parseInt(QueryFuctions.Capturar(
                     "trabajador", "count(*)", "status_trabajador", "Incapacidad"));
             if (cont > 0) {
@@ -372,11 +384,42 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
             }
         }
 
-        if (e.getSource() == frmTrabajador.btn_incapacidad2) {
+        if (e.getSource() == frmTrabajador.btn2) {
             int cont = Integer.parseInt(QueryFuctions.Capturar(
                     "trabajador", "count(*)", "status_trabajador", "Baja Tentativa"));
             if (cont > 0) {
                 DesignTabla.designTrabajadorBStatus(frmTrabajador, "Baja tentativa");
+            }
+        }
+
+        if (e.getSource() == frmTrabajador.btn_incapacidad3) {
+            int cont = Integer.parseInt(QueryFuctions.Capturar(
+                    "trabajador", "count(*)", "status_trabajador", "Maternidad"));
+            if (cont > 0) {
+                DesignTabla.designTrabajadorBStatus(frmTrabajador, "Maternidad");
+            }
+        }
+
+        if (e.getSource() == frmTrabajador.btn_incapacidad4) {
+            int cont = Integer.parseInt(QueryFuctions.Capturar(
+                    "trabajador", "count(*)", "status_trabajador", "Lactancia"));
+            if (cont > 0) {
+                DesignTabla.designTrabajadorBStatus(frmTrabajador, "Lactancia");
+            }
+        }
+        if (e.getSource() == frmTrabajador.btn_incapacidad5) {
+            int cont = Integer.parseInt(QueryFuctions.Capturar(
+                    "trabajador", "count(*)", "status_trabajador", "Promoción"));
+            if (cont > 0) {
+                DesignTabla.designTrabajadorBStatus(frmTrabajador, "Promoción");
+            }
+        }
+
+        if (e.getSource() == frmTrabajador.btn_incapacidad6) {
+            int cont = Integer.parseInt(QueryFuctions.Capturar(
+                    "trabajador", "count(*)", "status_trabajador", "No listado"));
+            if (cont > 0) {
+                DesignTabla.designTrabajadorBStatus(frmTrabajador, "No listado");
             }
         }
     }
@@ -420,6 +463,9 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
                     break;
                 case "Maternidad":
                     frmTrabajador.CheckMaternidad.setSelected(true);
+                    break;
+                case "Lactancia":
+                    frmTrabajador.CheckLactancia.setSelected(true);
                     break;
                 case "Promoción":
                     frmTrabajador.CheckPromoción.setSelected(true);
@@ -484,11 +530,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         frmTrabajador.cb_Area.setSelectedIndex(0);
         frmTrabajador.txt_Propuesto.setText(null);
         frmTrabajador.btn_guardar_sup.setText("Guardar");
-        try {
-            DesingSupervisor();
-        } catch (ParseException ex) {
-            Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
-        }
+        DesingSupervisor();
         limpiarRBSupervisor();
     }
 
@@ -503,14 +545,22 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
 
     public void actualizarVistaTrabajador() {
         frmTrabajador.txt_total.setText(String.valueOf(conTrabajador.contar()));
-        frmTrabajador.txt_panel2.setText("En Incapacidad: "
+        frmTrabajador.txt1.setText("En Incapacidad: "
                 + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Incapacidad"));
-        frmTrabajador.txt_panel5.setText("En Baja Tentativa: "
+        frmTrabajador.txt2.setText("En Baja Tentativa: "
                 + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Baja Tentativa"));
+        frmTrabajador.txt_baja1.setText("En Maternidad: "
+                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Maternidad"));
+        frmTrabajador.txt_baja2.setText("En Lactancia: "
+                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Lactancia"));
+        frmTrabajador.txt_baja3.setText("En Promoción: "
+                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Promoción"));
+        frmTrabajador.txt_baja4.setText("No Listado: "
+                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "No Listado"));
         limpiar();
     }
 
-    public void DesingSupervisor() throws ParseException {
+    public void DesingSupervisor() {
         DesignTabla.designSupervisorEdit(frmTrabajador);
         QueryFuctions.Llenar("area", "Nombre_Area", frmTrabajador.cb_Area);
     }
@@ -524,10 +574,18 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         frmTrabajador.setTitle("Trabajadores y Supervisores en Nomina");
         frmTrabajador.setSize(930, 615);
         frmTrabajador.txt_total.setText(String.valueOf(conTrabajador.contar()));
-        frmTrabajador.txt_panel2.setText("En Incapacidad: "
+        frmTrabajador.txt1.setText("En Incapacidad: "
                 + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Incapacidad"));
-        frmTrabajador.txt_panel5.setText("En Baja Tentativa: "
+        frmTrabajador.txt2.setText("En Baja Tentativa: "
                 + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Baja Tentativa"));
+        frmTrabajador.txt_baja1.setText("En Maternidad: "
+                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Maternidad"));
+        frmTrabajador.txt_baja2.setText("En Lactancia: "
+                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Lactancia"));
+        frmTrabajador.txt_baja3.setText("En Promoción: "
+                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Promoción"));
+        frmTrabajador.txt_baja4.setText("No Listado: "
+                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "No Listado"));
     }
 
     @Override
@@ -553,5 +611,4 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
     @Override
     public void mouseExited(MouseEvent e) {
     }
-
 }

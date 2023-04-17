@@ -24,6 +24,7 @@ public class LBU {
     private String Nombre_Turno;
     private String Nombre_Trabajador;
     private String Folio_Trabajador;
+    private String status_trabajador;
 
     public int getId_Area() {
         return id_Area;
@@ -200,7 +201,12 @@ public class LBU {
     public void setFolio_Trabajador(String Folio_Trabajador) {
         this.Folio_Trabajador = Folio_Trabajador;
     }
-    
-    
 
+    public String getStatus_trabajador() {
+        return status_trabajador;
+    }
+
+    public void setStatus_trabajador(String status_trabajador) {
+        this.status_trabajador = status_trabajador;
+    }
 }

@@ -6,6 +6,7 @@ public class Puesto {
     private int idPuesto;
     private String Nombre_Puesto;
     private String Nombre_Puesto_Ingles;
+    private String Descripcion;
     private String Nivel;
     private int Centro_de_Costo;
     private int Propuesto_Trabajadores;
@@ -44,6 +45,14 @@ public class Puesto {
         this.Nombre_Puesto_Ingles = Nombre_Puesto_Ingles;
     }
 
+    public String getDescripcion() {
+        return Descripcion;
+    }
+
+    public void setDescripcion(String Descripcion) {
+        this.Descripcion = Descripcion;
+    }
+    
     public String getNivel() {
         return Nivel;
     }

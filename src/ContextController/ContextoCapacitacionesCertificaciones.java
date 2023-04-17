@@ -1,34 +1,27 @@
-//Contexto de las clases que se instancian para el controlado la ventana Capacitaciones
 package ContextController;
 
-import Model.Capacitacion;
-import Model.Certificado;
-import Model.Trabajador;
-import Querys.ConsultasCapacitacion;
-import Querys.ConsultasCertificado;
-import Querys.ConsultasTrabajador;
+import Model.Curso;
+import Model.HistorialCurso;
+import Querys.ConsultasCurso;
+import Querys.ConsultasHistorialCurso;
 import View.FrmAdministrador;
 import View.IFrmCapacitaciones;
 
 public class ContextoCapacitacionesCertificaciones {
 
-    public Trabajador modeloTrabajador;
-    public ConsultasTrabajador consultasTrabajador;
-    public Capacitacion modeloCapacitacion;
-    public ConsultasCapacitacion consultasCapacitacion;
-    public Certificado modeloCartificado;
-    public ConsultasCertificado consultasCertificado;
+    public Curso modeloCurso;
+    public ConsultasCurso consultasCurso;
+    public HistorialCurso modeloHistorial;
+    public ConsultasHistorialCurso consultasHistorial;
     public IFrmCapacitaciones ventanaCapacitacion;
     public FrmAdministrador ventanaAdministrador;
 
-    public ContextoCapacitacionesCertificaciones(FrmAdministrador frmAdministrador) {
-        this.modeloTrabajador = new Trabajador();
-        this.consultasTrabajador = new ConsultasTrabajador();
-        this.modeloCapacitacion = new Capacitacion();
-        this.consultasCapacitacion = new ConsultasCapacitacion();
-        this.modeloCartificado = new Certificado();
-        this.consultasCertificado = new ConsultasCertificado();
-        ventanaCapacitacion = new IFrmCapacitaciones();
-        ventanaAdministrador = frmAdministrador;
+    public ContextoCapacitacionesCertificaciones(FrmAdministrador frame) {
+        this.modeloCurso = new Curso();
+        this.consultasCurso = new ConsultasCurso();
+        this.modeloHistorial = new HistorialCurso();
+        this.consultasHistorial = new ConsultasHistorialCurso();
+        this.ventanaCapacitacion =  new IFrmCapacitaciones();
+        this.ventanaAdministrador = frame;
     }
 }

@@ -13,9 +13,6 @@ import Querys.ConsultasBaja;
 import Subviews.IFrmEditarBaja;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.ParseException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
@@ -41,10 +38,9 @@ public class CtrlEditarBaja implements ActionListener {
     public void iniciar() {
         //Caracteristicas de la ventana
         frm.setTitle("Bajas");
-        frm.setSize(720, 600);
 
         frm.btn_guardar.setText("Actualizar");
-        System.out.println(mod.getFolio_Trabajador());
+        mod.setFolio_Trabajador(folio);
         llenar(mod);
     }
 
@@ -82,7 +78,7 @@ public class CtrlEditarBaja implements ActionListener {
             //Llamada a la funcion de modificar enviando los datos guardados en la instacia
             if (modC.modificar(mod, folio)) {
                 JOptionPane.showMessageDialog(null, "Registro Modificado");
-                limpiar();
+                frm.dispose();
             } else {
                 JOptionPane.showMessageDialog(null, "Error al modificar");
             }
@@ -101,38 +97,27 @@ public class CtrlEditarBaja implements ActionListener {
 
     public void llenar(Bajas mod) {
         if (modC.buscar(mod)) {
-            try {
-                frm.txt_Folio.setText(mod.getFolio_Trabajador());
-                frm.txt_Nombre.setText(mod.getNombre_Trabajador());
-                frm.dt_Baja.setDate(DateTools.StringtoDatePDF(mod.getFecha_Baja()));
-                frm.txt_Curp.setText(mod.getCURP_Trabajador());
-                frm.txt_RFC.setText(mod.getRFC_Trabajador());
-                frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
-                frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
-
-                QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
-                frm.txt_area.setSelectedIndex(mod.getÁrea_Trabajador() - 1);
-
-                QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
-                String idx1 = QueryFuctions.CapturarAnidado(
-                        "puesto", "area", "area_idArea", "idArea", "Nombre_Puesto", 
-                        "idPuesto", String.valueOf(mod.getPuesto_Trabajador()));
-                frm.txt_puesto.setSelectedItem(idx1);
-
-                QueryFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
-                frm.txt_turno.setSelectedIndex(mod.getTurno_Trabajador() - 1);
-
-                frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
-                frm.dt_Cumpleaños1.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
-                frm.txt_Email.setText(mod.getEmail_Trabajador());
-                frm.txt_tel.setText(mod.getTeléfono_Trabajador());
-                frm.txtA_Com.setText(mod.getComentario());
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlEditarBaja.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        } else {
-            JOptionPane.showMessageDialog(null,
-                    "Error al Cargar Datos, Consulte con el programador");
+            frm.txt_Folio.setText(mod.getFolio_Trabajador());
+            frm.txt_Nombre.setText(mod.getNombre_Trabajador());
+            frm.dt_Baja.setDate(DateTools.StringtoDatePDF(mod.getFecha_Baja()));
+            frm.txt_Curp.setText(mod.getCURP_Trabajador());
+            frm.txt_RFC.setText(mod.getRFC_Trabajador());
+            frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
+            frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
+            QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
+            frm.txt_area.setSelectedIndex(mod.getÁrea_Trabajador() - 1);
+            QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
+            String idx1 = QueryFuctions.CapturarAnidado(
+                    "puesto", "area", "area_idArea", "idArea", "Nombre_Puesto",
+                    "idPuesto", String.valueOf(mod.getPuesto_Trabajador()));
+            frm.txt_puesto.setSelectedItem(idx1);
+            QueryFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
+            frm.txt_turno.setSelectedIndex(mod.getTurno_Trabajador() - 1);
+            frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
+            frm.dt_Cumpleaños1.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
+            frm.txt_Email.setText(mod.getEmail_Trabajador());
+            frm.txt_tel.setText(mod.getTeléfono_Trabajador());
+            frm.txtA_Com.setText(mod.getComentario());
         }
     }
 

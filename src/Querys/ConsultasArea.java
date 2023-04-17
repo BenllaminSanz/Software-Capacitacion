@@ -14,12 +14,13 @@ public class ConsultasArea extends Conexion{
         Connection con = getConnection();
 
         String sql = "INSERT INTO `area`\n"
-                + "(`Nombre_Area`)\n"
-                + "VALUES (?)";
+                + "(`Nombre_Area`,`Descripcion`)\n"
+                + "VALUES (?,?)";
 
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, tbr.getNombre_Area());
+            ps.setString(2,tbr.getDescripcion());
             ps.execute();
             return true;
 
@@ -42,13 +43,15 @@ public class ConsultasArea extends Conexion{
 
         String sql = "UPDATE `area`\n"
                 + "SET\n"
-                + "`Nombre_area` = ? \n"
+                + "`Nombre_area` = ?, \n"
+                + "`Descripcion` = ? \n"
                 + "WHERE `idArea` = ?;";
 
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, tbr.getNombre_Area());
-            ps.setInt(2, folio);
+            ps.setString(2, tbr.getDescripcion());
+            ps.setInt(3, folio);
             ps.execute();
             return true;
         } catch (SQLException e) {
@@ -104,6 +107,7 @@ public class ConsultasArea extends Conexion{
 
             if (rs.next()) {
                 tbr.setNombre_Area(rs.getString("Nombre_Area"));
+                tbr.setDescripcion(rs.getString("Descripcion"));
                 return true;
             }
             return false;

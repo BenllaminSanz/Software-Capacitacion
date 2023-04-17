@@ -20,5 +20,4 @@ public class ContextoEditarTrabajador {
         texto = textoBotón;
         folio = folioTrabajador;
     }
-
 }

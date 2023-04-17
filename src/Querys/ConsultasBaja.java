@@ -6,7 +6,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.text.ParseException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -43,9 +42,34 @@ public class ConsultasBaja extends Conexion {
                 return true;
             }
             return false;
-        } catch (SQLException | ParseException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(ConsultasBaja.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+               Logger.getLogger(ConsultasBaja.class.getName()).log(Level.SEVERE, null, e);
+            }
+        }
+        return false;
+    }
+    
+    //Funcion de Eliminar para Trabajadores
+    public boolean eliminar(Bajas tbr) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "DELETE FROM `baja` WHERE (`Folio_Trabajador` = ?)";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, tbr.getFolio_Trabajador());
+            ps.execute();
+            return true;
+
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasBaja.class.getName()).log(Level.SEVERE, null, ex);
+        }  finally {
             try {
                 con.close();
             } catch (SQLException e) {
@@ -98,34 +122,9 @@ public class ConsultasBaja extends Conexion {
             ps.setString(16, folio);
             ps.execute();
             return true;
-        } catch (ParseException | SQLException ex) {
-            Logger.getLogger(ConsultasBaja.class.getName()).log(Level.SEVERE, null, ex);
-        } finally {
-            try {
-                con.close();
-            } catch (SQLException e) {
-                System.err.println(e);
-            }
-        }
-        return false;
-    }
-
-    //Funcion de Eliminar para Trabajadores
-    public boolean eliminar(Bajas tbr) {
-        PreparedStatement ps = null;
-        Connection con = getConnection();
-
-        String sql = "DELETE FROM `baja` WHERE (`Folio_Trabajador` = ?)";
-
-        try {
-            ps = con.prepareStatement(sql);
-            ps.setString(1, tbr.getFolio_Trabajador());
-            ps.execute();
-            return true;
-
         } catch (SQLException ex) {
             Logger.getLogger(ConsultasBaja.class.getName()).log(Level.SEVERE, null, ex);
-        }  finally {
+        } finally {
             try {
                 con.close();
             } catch (SQLException e) {

@@ -1,243 +1,219 @@
 package Controller;
 
-import ContextController.ContextoCapacitacionTrabajador;
 import ContextController.ContextoCapacitacionesCertificaciones;
-import ContextController.ContextoEditarCertificaciones;
-import ContextController.ContextoEditarCapacitacion;
+import ContextController.ContextoEditarCurso;
+import ContextController.ContextoEditarHistorialCurso;
 import Funtions.QueryFuctions;
+import Funtions.TextPrompt;
 import Funtions.ViewTools;
-import Model.Capacitacion;
-import Model.Certificado;
-import Model.Trabajador;
-import Querys.ConsultasCapacitacion;
-import Querys.ConsultasCertificado;
+import Model.Curso;
+import Model.HistorialCurso;
+import Querys.ConsultasCurso;
+import Querys.ConsultasHistorialCurso;
 import Tables.DesignTabla;
 import View.FrmAdministrador;
 import View.IFrmCapacitaciones;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.SQLException;
-import java.text.ParseException;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.Arrays;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-public class CtrlCapacitacionCertificados implements ActionListener, ListSelectionListener {
+public class CtrlCapacitacionCertificados implements ActionListener, KeyListener, ItemListener, ListSelectionListener {
 
-    private final Trabajador modT;
-    private final Capacitacion modC;
-    private final ConsultasCapacitacion modCC;
-    private final Certificado modCt;
-    private final ConsultasCertificado modCCt;
+    private final Curso modCr;
+    private final ConsultasCurso modCCr;
+    private final HistorialCurso modH;
+    private final ConsultasHistorialCurso modCH;
     private final IFrmCapacitaciones frm;
     private final FrmAdministrador frmA;
 
     //Relacionamos el controlador con la vista
     public CtrlCapacitacionCertificados(ContextoCapacitacionesCertificaciones contexto) {
-        this.modC = contexto.modeloCapacitacion;
-        this.modCC = contexto.consultasCapacitacion;
-        this.modT = contexto.modeloTrabajador;
-        this.modCt = contexto.modeloCartificado;
-        this.modCCt = contexto.consultasCertificado;
+        this.modCr = contexto.modeloCurso;
+        this.modCCr = contexto.consultasCurso;
+        this.modH = contexto.modeloHistorial;
+        this.modCH = contexto.consultasHistorial;
         this.frm = contexto.ventanaCapacitacion;
         this.frmA = contexto.ventanaAdministrador;
-        this.frm.AgregarCapacitacion.addActionListener(this);
-        this.frm.ModificarCapacitacion.addActionListener(this);
-        this.frm.EliminarCapacitacion.addActionListener(this);
-        this.frm.btn_agregarCertificado.addActionListener(this);
-        this.frm.jTable_Capacitaciones.getSelectionModel().addListSelectionListener(this);
-        this.frm.jTable_Certificaciones.getSelectionModel().addListSelectionListener(this);
-        this.frm.btn_agregarArea.addActionListener(this);
-        this.frm.item_AgregarTrabajadorCapacitacion.addActionListener(this);
-        this.frm.item_EliminarTrabajadorCapacitacion.addActionListener(this);
-        this.frm.btn_agregarParticipante.addActionListener(this);
-        this.frm.btn_actTablas.addActionListener(this);
-        this.frm.btn_actTablas2.addActionListener(this);
-        this.frm.ItemAgregarCertificado.addActionListener(this);
-        this.frm.ItemModifcarCertificado.addActionListener(this);
-        this.frm.ConcluirCapacitacion.addActionListener(this);
-        this.frm.Item_EliminarCertificado.addActionListener(this);
-        this.frm.btn_filtrararea.addActionListener(this);
+        this.frm.btn_agregarCurso.addActionListener(this);
+        this.frm.btn_agregarCursoH.addActionListener(this);
+        this.frm.AgregarCurso.addActionListener(this);
+        this.frm.ModificarCurso.addActionListener(this);
+        this.frm.EliminarCurso.addActionListener(this);
+        this.frm.item_ModificarHistorialCurso.addActionListener(this);
+        this.frm.item_EliminarHistorialCurso.addActionListener(this);
+        this.frm.btn_act_hc.addActionListener(this);
+        this.frm.btn_filtrar_fecha.addActionListener(this);
+        this.frm.txt_buscar_curso.addKeyListener(this);
+        this.frm.cb_tipo_curso.addItemListener(this);
+        this.frm.jTable_Cursos.getSelectionModel().addListSelectionListener(this);
+        this.frm.JTable_HistorialCurso.getSelectionModel().addListSelectionListener(this);
     }
 
-    void iniciar() throws ParseException {
-//        frm.setSize(1200, 640);
-        QueryFuctions.Llenar("area", "Nombre_Area", frm.cmb_AreaPuestos);
-        DesingTablas();
+    public void iniciar() {
+        setPlaceholderText();
+        frm.txt_curso_titulo.setText("Todos los cursos impartidos");
+        DesignTabla.designAllHistorialCursos(frm);
+        frm.cb_tipo_curso.addItem("Todos los cursos");
+        QueryFuctions.Llenar("tipo_curso", "nombre_tipo", frm.cb_tipo_curso);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        List<Object> validSourcesAgregarCapacitacion = Arrays.asList(frm.AgregarCapacitacion, frm.btn_agregarArea);
-        if (validSourcesAgregarCapacitacion.contains(e.getSource())) {
-            try {
-                String txtBoton = "Guardar";
-                ContextoEditarCapacitacion contexto = new ContextoEditarCapacitacion(txtBoton, null);
-                CtrlEditarCapacitacion ctrl = new CtrlEditarCapacitacion(contexto);
-                ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.ventanaEditarCapacitacion);
-            } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        }
-
-        List<Object> validSourcesModificarCapacitacion = Arrays.asList(frm.ModificarCapacitacion);
-        if (validSourcesModificarCapacitacion.contains(e.getSource())) {
-            try {
-                String cap = frm.jTable_Capacitaciones.getValueAt(
-                        frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-                String folio = QueryFuctions.Capturar("capacitacion", "idcapacitacion", "nombre_capacitacion", cap);
-                String txtBoton = "Actualizar";
-                ContextoEditarCapacitacion contexto = new ContextoEditarCapacitacion(txtBoton, folio);
-                CtrlEditarCapacitacion ctrl = new CtrlEditarCapacitacion(contexto);
-                ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.ventanaEditarCapacitacion);
-            } catch (SQLException | ParseException ex) {
-                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        }
-
-        if (e.getSource() == frm.EliminarCapacitacion) {
-            String cap = frm.jTable_Capacitaciones.getValueAt(
-                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-            String fi = frm.jTable_Capacitaciones.getValueAt(
-                    frm.jTable_Capacitaciones.getSelectedRow(), 3).toString();
-            String folio = QueryFuctions.Capturar("capacitacion", "idcapacitacion", "nombre_capacitacion", cap);
-            modC.setIdcapacitacion(Integer.parseInt(folio));
-            modC.setFecha_inicio(fi);
-            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Capacitacion?");
-            if (option == JOptionPane.OK_OPTION) {
-                if (modCC.eliminar(modC)) {
-                    JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
-                    DesignTabla.designCapacitacion(frm);
-                }
-            }
-        }
-
-        List<Object> validSourcesAgregarTrabajador = Arrays.asList(frm.btn_agregarParticipante, frm.item_AgregarTrabajadorCapacitacion);
+        List<Object> validSourcesAgregarTrabajador = Arrays.asList(frm.AgregarCurso, frm.btn_agregarCurso);
         if (validSourcesAgregarTrabajador.contains(e.getSource())) {
-            try {
-                String cap = frm.jTable_Capacitaciones.getValueAt(
-                        frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-                String folio = QueryFuctions.Capturar("capacitacion", "idcapacitacion", "nombre_capacitacion", cap);
-                modC.setIdcapacitacion(Integer.parseInt(folio));
-                ContextoCapacitacionTrabajador contexto = new ContextoCapacitacionTrabajador(modC);
-                CtrlCapacitacionTrabajador ctrl = new CtrlCapacitacionTrabajador(contexto);
-                ctrl.iniciar();
-                ViewTools.Centrar(frmA, contexto.ventanaTrabajadorCapacitacion);
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlCapacitacionCertificados.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        }
-
-        if (e.getSource() == frm.item_EliminarTrabajadorCapacitacion) {
-            String tbr = frm.jTable_TrabajadoresCapacitacion.getValueAt(
-                    frm.jTable_TrabajadoresCapacitacion.getSelectedRow(), 0).toString();
-            String cap = frm.jTable_Capacitaciones.getValueAt(
-                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-            int idCapacitacion = Integer.parseInt(
-                    QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", cap));
-            modT.setFolio_Trabajador(tbr);
-            modC.setIdcapacitacion(idCapacitacion);
-            if (modCC.eliminarTrabajador(modC, modT)) {
-                DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
-            } else {
-                JOptionPane.showMessageDialog(null, "Error al guardar");
-            }
-        }
-
-        List<Object> validSourcesAgregarCertificado = Arrays.asList(frm.btn_agregarCertificado, frm.ItemAgregarCertificado);
-        if (validSourcesAgregarCertificado.contains(e.getSource())) {
             String txtBoton = "Guardar";
-            ContextoEditarCertificaciones contexto = new ContextoEditarCertificaciones(txtBoton, modCt, frmA);
-            CtrlEditarCertificados ctrl = new CtrlEditarCertificados(contexto);
+            ContextoEditarCurso contexto = new ContextoEditarCurso(txtBoton, null, frm);
+            CtrlEditarCurso ctrl = new CtrlEditarCurso(contexto);
             ctrl.iniciar();
-            ViewTools.Centrar(frmA, contexto.ventanaEditarCertificado);
+            ViewTools.Centrar(frmA, contexto.ventanaEditarCurso);
         }
 
-        if (e.getSource() == frm.ItemModifcarCertificado) {
-            String cer = frm.jTable_Certificaciones.getValueAt(
-                    frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
-            int idCertificacion = Integer.parseInt(
-                    QueryFuctions.Capturar("certificado", "idcertificacion", "nombre_certificacion", cer));
-            modCt.setIdcertificacion(idCertificacion);
+        //Abre la ventana para modificar el trabajador seleccionado
+        if (e.getSource() == frm.ModificarCurso) {
+            String curso = frm.jTable_Cursos.getValueAt(
+                    frm.jTable_Cursos.getSelectedRow(), 0).toString();
+            String idCurso = QueryFuctions.Capturar(
+                    "curso", "idCurso", "nombre_curso", curso);
             String txtBoton = "Actualizar";
-            ContextoEditarCertificaciones contexto = new ContextoEditarCertificaciones(txtBoton, modCt, frmA);
-            CtrlEditarCertificados ctrl = new CtrlEditarCertificados(contexto);
+            ContextoEditarCurso contexto = new ContextoEditarCurso(txtBoton, idCurso, frm);
+            CtrlEditarCurso ctrl = new CtrlEditarCurso(contexto);
             ctrl.iniciar();
-            ViewTools.Centrar(frmA, contexto.ventanaEditarCertificado);
+            ViewTools.Centrar(frmA, contexto.ventanaEditarCurso);
         }
 
-        if (e.getSource() == frm.Item_EliminarCertificado) {
-            String tbr = frm.jTable_Certificaciones.getValueAt(
-                    frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
-            int idCertificado = Integer.parseInt(
-                    QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", tbr));
-            modCt.setIdcertificacion(idCertificado);
-            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este Certificado?");
+        //Abre la ventana para modificar el trabajador seleccionado
+        if (e.getSource() == frm.EliminarCurso) {
+            String curso = frm.jTable_Cursos.getValueAt(
+                    frm.jTable_Cursos.getSelectedRow(), 0).toString();
+            modCr.setNombre_Curso(curso);
+            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este Trabajador?");
             if (option == JOptionPane.OK_OPTION) {
-                if (modCCt.eliminar(modCt)) {
-                    JOptionPane.showMessageDialog(null, "Baja de Capacitacion realizada");
+                if (modCCr.eliminar(modCr)) {
+                    JOptionPane.showMessageDialog(null, "Baja de trabajador realizada");
+                    DesignTabla.designCursos(frm);
                 }
             }
         }
 
-        List<Object> validSourcesActualizar1 = Arrays.asList(frm.btn_actTablas);
-        if (validSourcesActualizar1.contains(e.getSource())) {
-            DesignTabla.designCapacitacion(frm);
+        if (e.getSource() == frm.btn_agregarCursoH) {
+            String txtBoton = "Guardar";
+            ContextoEditarHistorialCurso contexto = new ContextoEditarHistorialCurso(null, txtBoton, frm);
+            CtrlEditarHistorialCurso ctrl = new CtrlEditarHistorialCurso(contexto);
+            ctrl.iniciar();
+            ViewTools.Centrar(frmA, contexto.ventanaEditarHistorialCurso);
         }
 
-        List<Object> validSourcesActualizar2 = Arrays.asList(frm.btn_actTablas2);
-        if (validSourcesActualizar2.contains(e.getSource())) {
-            String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
-                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar(
-                    "capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-            DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
+        if (e.getSource() == frm.item_ModificarHistorialCurso) {
+            String historial = frm.JTable_HistorialCurso.getValueAt(
+                    frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
+            String idHistorial = QueryFuctions.Capturar(
+                    "historial_curso", "idHistorial_Curso", "nombre_CursoH", historial);
+            String txtBoton = "Actualizar";
+            ContextoEditarHistorialCurso contexto = new ContextoEditarHistorialCurso(idHistorial, txtBoton, frm);
+            CtrlEditarHistorialCurso ctrl = new CtrlEditarHistorialCurso(contexto);
+            ctrl.iniciar();
+            ViewTools.Centrar(frmA, contexto.ventanaEditarHistorialCurso);
         }
 
-        if (e.getSource() == frm.btn_filtrararea) {
-            String Area = frm.cmb_AreaPuestos.getSelectedItem().toString();
-            DesignTabla.designPuestosCertificado(frm, Area);
+        if (e.getSource() == frm.item_EliminarHistorialCurso) {
+            String historial = frm.JTable_HistorialCurso.getValueAt(
+                    frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
+            String idHistorial = QueryFuctions.Capturar(
+                    "historial_curso", "idHistorial_Curso", "nombre_CursoH", historial);
+
+            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este registro del Curso?");
+            if (option == JOptionPane.OK_OPTION) {
+                if (modCH.eliminar(idHistorial)) {
+                }
+            }
         }
 
-        if (e.getSource() == frm.ConcluirCapacitacion) {
-            String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
-                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar(
-                    "capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-            if (modCC.concluir(modC, idCapacitacion)) {
-                JOptionPane.showMessageDialog(frm, "Exito");
+        if (e.getSource() == frm.btn_act_hc) {
+            frm.jTable_Cursos.clearSelection();
+            frm.txt_curso_titulo.setText("Todos los cursos impartidos");
+            DesignTabla.designAllHistorialCursos(frm);
+        }
+        
+        if(e.getSource() ==  frm.btn_filtrar_fecha){
+            
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        if (e.getSource() == frm.txt_buscar_curso) {
+            String texto = frm.txt_buscar_curso.getText();
+            if (texto.equals("")) {
+                DesignTabla.designCursos(frm);
+            } else {
+                DesignTabla.designCursosB(frm, texto);
             }
         }
     }
 
-    public void DesingTablas() throws ParseException {
-        DesignTabla.designCapacitacion(frm);
-        DesignTabla.designCertificado(frm);
-        DesignTabla.designPuestos(frm);
+    @Override
+    public void itemStateChanged(ItemEvent e) {
+        if (e.getSource() == frm.cb_tipo_curso) {
+            if ((frm.cb_tipo_curso.getSelectedItem().toString()).equals(
+                    "Todos los cursos")) {
+                DesignTabla.designCursos(frm);
+            } else {
+                String idTipo = QueryFuctions.Capturar(
+                        "tipo_curso", "idTipo_curso", "nombre_tipo",
+                        frm.cb_tipo_curso.getSelectedItem().toString());
+                System.out.println(idTipo);
+                DesignTabla.designCursosBTipo(frm, idTipo);
+            }
+        }
+    }
+
+    private void setPlaceholderText() {
+        TextPrompt placeholder1 = new TextPrompt("Nombre del curso", frm.txt_buscar_curso);
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
     }
 
     @Override
     public void valueChanged(ListSelectionEvent e) {
-        if (frm.jTable_Capacitaciones.getSelectedRow() >= 0
-                && frm.jTable_Capacitaciones.getSelectedRow() < frm.jTable_Capacitaciones.getRowCount()) {
-            String Capacitacion = frm.jTable_Capacitaciones.getValueAt(
-                    frm.jTable_Capacitaciones.getSelectedRow(), 0).toString();
-            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("capacitacion", "idCapacitacion", "nombre_Capacitacion", Capacitacion));
-            DesignTabla.designTrabajadorCapacitacion(frm, idCapacitacion);
+        if (e.getSource() == frm.jTable_Cursos.getSelectionModel()) {
+            if (!e.getValueIsAdjusting()) {
+                if (frm.jTable_Cursos.getSelectedRow() >= 0
+                        && frm.jTable_Cursos.getSelectedRow() < frm.jTable_Cursos.getRowCount()) {
+                    String Curso = frm.jTable_Cursos.getValueAt(
+                            frm.jTable_Cursos.getSelectedRow(), 0).toString();
+                    int idCurso = Integer.parseInt(QueryFuctions.Capturar(
+                            "curso", "idCurso", "nombre_Curso", Curso));
+                    frm.txt_curso_titulo.setText(Curso);
+                    DesignTabla.designHistorialCurso(frm, idCurso);
+                }
+            }
         }
-
-        if (frm.jTable_Certificaciones.getSelectedRow() >= 0
-                && frm.jTable_Certificaciones.getSelectedRow() < frm.jTable_Certificaciones.getRowCount()) {
-            String Certificado = frm.jTable_Certificaciones.getValueAt(
-                    frm.jTable_Certificaciones.getSelectedRow(), 0).toString();
-            int idCapacitacion = Integer.parseInt(QueryFuctions.Capturar("certificado", "idCertificacion", "nombre_certificacion", Certificado));
-            DesignTabla.designCertificacion(frm, idCapacitacion);
+        
+        if (e.getSource() == frm.JTable_HistorialCurso.getSelectionModel()) {
+            if (!e.getValueIsAdjusting()) {
+                if (frm.JTable_HistorialCurso.getSelectedRow() >= 0
+                        && frm.JTable_HistorialCurso.getSelectedRow() < frm.JTable_HistorialCurso.getRowCount()) {
+                    String Curso = frm.JTable_HistorialCurso.getValueAt(
+                            frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
+                    int idCurso = Integer.parseInt(QueryFuctions.Capturar(
+                            "historial_curso", "idHistorial_curso", "nombre_CursoH", Curso));
+                    DesignTabla.designAsistentesCurso(frm, idCurso);
+                }
+            }
         }
     }
 }

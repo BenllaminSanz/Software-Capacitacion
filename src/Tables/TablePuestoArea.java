@@ -8,7 +8,7 @@ import javax.swing.table.AbstractTableModel;
 public class TablePuestoArea extends AbstractTableModel {
 
     private List<Puesto> puesto = new ArrayList<>();
-    private final String[] columnas = {"Puesto", "Position"};
+    private final String[] columnas = {"Puesto", "Position", "Descripción"};
 
     public TablePuestoArea(List<Puesto> tbr) {
         this.puesto = tbr;
@@ -36,6 +36,8 @@ public class TablePuestoArea extends AbstractTableModel {
                 return puesto.get(rowIndex).getNombre_Puesto();
             case 1:
                 return puesto.get(rowIndex).getNombre_Puesto_Ingles();
+            case 2:
+                return puesto.get(rowIndex).getDescripcion();
         }
         return null;
     }

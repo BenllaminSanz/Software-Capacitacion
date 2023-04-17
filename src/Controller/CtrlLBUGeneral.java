@@ -41,7 +41,7 @@ public class CtrlLBUGeneral implements ActionListener {
         this.frm.itemRptLBU_Excel.addActionListener(this);
         this.frm.itemRptSup_PDF.addActionListener(this);
         this.frm.itemRptSup_Excel.addActionListener(this);
-         
+
     }
 
     //Funcion de inicio
@@ -104,33 +104,33 @@ public class CtrlLBUGeneral implements ActionListener {
             if (puesto.equals("Todos...") && turno.equals("Todos...")) {
                 mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
-                
+
                 DesignTabla.designLBUB(frm, mod, 1);
             } else if (puesto.equals("Todos...")) {
                 mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
-                
+
                 mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
                         "turno", "idturno", "nombre_turno", turno)));
                 DesignTabla.designLBUB(frm, mod, 2);
             } else if (turno.equals("Todos...")) {
                 mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
-                
+
                 mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
                         "puesto", "idPuesto", "Nombre_Puesto", puesto)));
-                
+
                 DesignTabla.designLBUB(frm, mod, 3);
             } else {
                 mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
                         "area", "idArea", "Nombre_Area", area)));
-                
+
                 mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
                         "turno", "idturno", "nombre_turno", turno)));
-                
+
                 mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
                         "puesto", "idPuesto", "Nombre_Puesto", puesto)));
-                
+
                 DesignTabla.designLBUB(frm, mod, 4);
             }
         }
@@ -150,7 +150,7 @@ public class CtrlLBUGeneral implements ActionListener {
                 frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
-        
+
         if (e.getSource() == frm.itemRptLBU_Excel) {
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
@@ -172,7 +172,7 @@ public class CtrlLBUGeneral implements ActionListener {
                 frm.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
         }
-        
+
         if (e.getSource() == frm.itemRptSup_Excel) {
             frm.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             try {
@@ -200,9 +200,11 @@ public class CtrlLBUGeneral implements ActionListener {
     }
 
     public void actualizar() {
-        frm.cb_area.setSelectedIndex(0);
-        frm.cb_puesto.setSelectedIndex(0);
-        frm.cb_turno.setSelectedIndex(0);
+        frm.cb_area.setSelectedItem("Todas las áreas...");
+        frm.cb_puesto.removeAllItems();
+        frm.cb_puesto.addItem("Todos...");
+        QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
+        frm.cb_turno.setSelectedItem("Todos...");
         DesignTabla.designLBU(frm, mod);
     }
 

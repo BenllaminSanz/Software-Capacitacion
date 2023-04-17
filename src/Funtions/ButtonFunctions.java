@@ -4,37 +4,38 @@ obtenidos entre las base de datos y la vista*/
 package Funtions;
 
 import Model.Area;
-import Model.Capacitacion;
-import Model.Certificado;
+import Model.Curso;
+import Model.HistorialCurso;
 import Querys.ConsultasArea;
 import Querys.ConsultasPuesto;
 import Querys.ConsultasTrabajador;
 import Model.Puesto;
 import Model.Trabajador;
-import Querys.ConsultasCapacitacion;
-import Querys.ConsultasCertificado;
+import Querys.ConsultasCurso;
+import Querys.ConsultasHistorialCurso;
 import Subviews.IFrmEditarArea;
-import Subviews.IFrmEditarCapacitacion;
-import Subviews.IFrmEditarCertificado;
+import Subviews.IFrmEditarCurso;
+import Subviews.IFrmEditarHistorialCurso;
 import Subviews.IFrmEditarPuesto;
 import Subviews.IFrmEditarTrabajador;
-import Tables.DesignTabla;
-import java.sql.SQLException;
-import java.text.ParseException;
 
 public class ButtonFunctions {
 
     /*Metodo creado para asignar los valores dentro de los componentes de la 
     vista editar trabajador respecto a la seleccion echa en la vista trabajador*/
-    public static void TxtBtnTrabajador(String texto, String folio, IFrmEditarTrabajador frm, Trabajador mod, ConsultasTrabajador modC) throws SQLException, ParseException {
+    public static void TxtBtnTrabajador(String texto, String folio, IFrmEditarTrabajador frm, Trabajador mod, ConsultasTrabajador modC) {
         switch (texto) {
             case "Guardar":
+                frm.setTitle("Agregar Trabajador");
                 frm.btn_guardar.setText(texto);
-                frm.txt_area.addItem("Seleccionar Area");
+                frm.txt_area.addItem("Seleccionar Área...");
+                frm.txt_puesto.addItem("Seleccionar Puesto...");
+                frm.txt_turno.addItem("Seleccionar Turno...");
                 llenarComboBoxesTrabajador(frm);
                 frm.repaint();
                 break;
             case "Actualizar":
+                frm.setTitle("Mofificar Trabajador");
                 frm.btn_guardar.setText(texto);
                 mod.setFolio_Trabajador(folio);
                 if (modC.buscar(mod)) {
@@ -44,31 +45,24 @@ public class ButtonFunctions {
                     frm.txt_RFC.setText(mod.getRFC_Trabajador());
                     frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
                     frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
-
                     String idx2 = QueryFuctions.Capturar("area", "idArea",
                             "Nombre_Area", mod.getNombre_Area());
                     QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
                     frm.txt_area.setSelectedIndex(Integer.parseInt(idx2) - 1);
-
                     String idx = QueryFuctions.Capturar("area", "idArea",
                             "Nombre_Area", frm.txt_area.getSelectedItem().toString());
                     QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
                             idx, "Nombre_Puesto", frm.txt_puesto);
-
                     String puesto = mod.getNombre_Puesto();
                     frm.txt_puesto.setSelectedItem(puesto);
-
                     String idx3 = QueryFuctions.Capturar("turno", "idTurno",
                             "nombre_turno", mod.getNombre_Turno());
                     QueryFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
                     frm.txt_turno.setSelectedIndex(Integer.parseInt(idx3) - 1);
-
                     frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
-
                     if (mod.getFecha_Cumpleaños() != null) {
                         frm.dt_Cumpleaños.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));
                     }
-
                     frm.txt_Email.setText(mod.getEmail_Trabajador());
                     frm.txt_tel.setText(mod.getTel_Trabajador());
                     frm.txtA_Com.setText(mod.getComentario());
@@ -78,37 +72,43 @@ public class ButtonFunctions {
         }
     }
 
-    public static void TxtBtnArea(String texto, int folio, IFrmEditarArea frm, Area mod, ConsultasArea modC) throws SQLException, ParseException {
+    public static void TxtBtnArea(String texto, int folio, IFrmEditarArea frm, Area mod, ConsultasArea modC) {
         switch (texto) {
             case "Guardar":
+                frm.setTitle("Agregar Área");
                 frm.btn_guardar.setText(texto);
                 frm.repaint();
                 break;
             case "Actualizar":
+                frm.setTitle("Moficar Área");
                 frm.btn_guardar.setText(texto);
                 mod.setIdArea(folio);
                 if (modC.buscar(mod)) {
                     frm.txt_Folio.setText(mod.getNombre_Area());
+                    frm.txt_descripcion.setText(mod.getDescripcion());
                     frm.repaint();
                     break;
                 }
         }
     }
 
-    public static void TxtBtnPuesto(String texto, int folio, IFrmEditarPuesto frm, Puesto mod, ConsultasPuesto modC) throws SQLException, ParseException {
+    public static void TxtBtnPuesto(String texto, int folio, IFrmEditarPuesto frm, Puesto mod, ConsultasPuesto modC) {
         switch (texto) {
             case "Guardar":
-                frm.cb_AreaPuesto.addItem("Seleccionar Area");
+                frm.setTitle("Agregar Puesto");
+                frm.cb_AreaPuesto.addItem("Seleccionar Área...");
                 llenarComboBoxesPuesto(frm);
                 frm.btn_guardar.setText(texto);
                 frm.repaint();
                 break;
             case "Actualizar":
+                frm.setTitle("Modificar Puesto");
                 frm.btn_guardar.setText(texto);
                 mod.setIdPuesto(folio);
                 if (modC.buscar(mod)) {
                     frm.txt_Puesto.setText(mod.getNombre_Puesto());
                     frm.txt_PuestoIngles.setText(mod.getNombre_Puesto_Ingles());
+                    frm.txt_descPuesto.setText(mod.getDescripcion());
                     QueryFuctions.Llenar("area", "Nombre_Area", frm.cb_AreaPuesto);
                     String puesto = QueryFuctions.Capturar("area", "Nombre_Area", "idArea", String.valueOf(mod.getArea_idArea()));
                     frm.cb_AreaPuesto.setSelectedItem(puesto);
@@ -122,44 +122,25 @@ public class ButtonFunctions {
         }
     }
 
-    public static void TxtBtnCapacitacion(String texto, String folio, IFrmEditarCapacitacion frm, Capacitacion mod, ConsultasCapacitacion modC) throws SQLException, ParseException {
+    public static void TxtBtnCurso(String texto, String folio, IFrmEditarCurso frm, Curso mod, ConsultasCurso modC) {
         switch (texto) {
             case "Guardar":
-                frm.btn_guardar.setText(texto);
-                frm.repaint();
-                break;
-            case "Actualizar":
-                frm.btn_guardar.setText(texto);
-                mod.setIdcapacitacion(Integer.parseInt(folio));
-                if (modC.buscar(mod)) {
-                    frm.txt_Capacitacion.setText(mod.getNombre_capacitacion());
-                    frm.txt_Descripcion.setText(mod.getDescripcion());
-                    frm.dt_Inicio.setDate(DateTools.StringtoDatePDF(mod.getFecha_inicio()));
-                    frm.dt_Cierre.setDate(DateTools.StringtoDatePDF(mod.getFecha_cierre()));
-                    frm.txt_HorasC.setText(String.valueOf(mod.getNum_horas()));
-                    frm.txt_HorasH.setText(String.valueOf(mod.getHoras_persona()));
-                    frm.txt_PersonalE.setText(String.valueOf(mod.getNum_personas()));
-                    frm.txt_PersonalA.setText(String.valueOf(mod.getAsistencia()));
-                    frm.repaint();
-                    break;
-                }
-        }
-    }
-
-    public static void TxtBtnCertificado(String texto, IFrmEditarCertificado frm, Certificado mod, ConsultasCertificado modC) {
-        switch (texto) {
-            case "Guardar":
-                frm.setTitle("Agregar Certificado");
-                frm.btn_guardar.setText(texto);
+                frm.setTitle("Agregar Curso");
+                frm.btn_agregarCurso.setText(texto);
+                QueryFuctions.Llenar("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
                 frm.repaint();
                 break;
 
             case "Actualizar":
-                frm.btn_guardar.setText(texto);
+                frm.btn_agregarCurso.setText(texto);
+                QueryFuctions.Llenar("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
+                mod.setIdCurso(Integer.parseInt(folio));
                 if (modC.buscar(mod)) {
-                    frm.txt_Capacitacion.setText(mod.getNombre_certificacion());
-                    frm.txtA_Desc.setText(mod.getDescripcion_certificado());
-                    DesignTabla.designPuestoCertificado(frm, mod.getIdcertificacion());
+                    frm.txt_nombreCurso.setText(mod.getNombre_Curso());
+                    frm.cb_tipoCurso.setSelectedItem(
+                            QueryFuctions.Capturar(
+                                    "tipo_curso", "nombre_tipo", "idtipo_curso",
+                                    String.valueOf(mod.getIdTipo_Curso())));
                     frm.repaint();
                 }
                 break;
@@ -174,5 +155,30 @@ public class ButtonFunctions {
 
     private static void llenarComboBoxesPuesto(IFrmEditarPuesto frm) {
         QueryFuctions.Llenar("area", "Nombre_Area", frm.cb_AreaPuesto);
+    }
+
+    public static void TxtBtnHistorialCurso(String texto, String folio, IFrmEditarHistorialCurso frm, HistorialCurso mod, ConsultasHistorialCurso modC) {
+        switch (texto) {
+            case "Guardar":
+                frm.setTitle("Agregar Curso");
+                frm.btn_guardar.setText(texto);
+                QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_curso);
+                frm.setSize(360, 300);
+                frm.repaint();
+                break;
+
+            case "Actualizar":
+                frm.btn_guardar.setText(texto);
+                QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_curso);
+                mod.setIdHistorialCurso(Integer.parseInt(folio));
+                if (modC.buscar(mod)) {
+                    frm.txt_nombreCursoH.setText(mod.getNombre_Taller());
+                    frm.cb_curso.setSelectedItem(mod.getNombre_Curso());
+                    frm.dc_inicio.setDate(DateTools.StringtoDatePDF(mod.getFecha_inicio()));
+                    frm.dc_estimado.setDate(DateTools.StringtoDatePDF(mod.getFecha_estimada()));
+                    frm.dc_cierre.setDate(DateTools.StringtoDatePDF(mod.getFecha_cierre()));
+                }
+                break;
+        }
     }
 }

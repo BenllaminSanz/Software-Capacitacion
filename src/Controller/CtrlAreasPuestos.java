@@ -30,51 +30,50 @@ import javax.swing.event.ListSelectionListener;
 
 public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
 
-    private final Area modelo_Area;
-    private final ConsultasArea consultas_Area;
-    private final Puesto modelo_Puesto;
-    private final ConsultasPuesto consultas_Puesto;
-    private final IFrmAreasPuestos frame_AreaPuestos;
+    private final Area modA;
+    private final ConsultasArea conA;
+    private final Puesto modP;
+    private final ConsultasPuesto conP;
+    private final IFrmAreasPuestos frm;
     private final FrmAdministrador frmA;
 
     //Relación Controlador-Vista
     public CtrlAreasPuestos(ContextoAreasPuestos contexto) {
-        this.modelo_Area = contexto.modeloArea;
-        this.consultas_Area = contexto.consultasArea;
-        this.modelo_Puesto = contexto.modeloPuesto;
-        this.consultas_Puesto = contexto.consultasPuesto;
-        this.frame_AreaPuestos = contexto.ventanaAreasPuestos;
+        this.modA = contexto.modeloArea;
+        this.conA = contexto.consultasArea;
+        this.modP = contexto.modeloPuesto;
+        this.conP = contexto.consultasPuesto;
+        this.frm = contexto.ventanaAreasPuestos;
         this.frmA = contexto.ventanaAdministrador;
-        this.frame_AreaPuestos.ItemModificarA.addActionListener(this);
-        this.frame_AreaPuestos.ItemModificarP.addActionListener(this);
-        this.frame_AreaPuestos.ItemAgregarA.addActionListener(this);
-        this.frame_AreaPuestos.ItemAgregarP.addActionListener(this);
-        this.frame_AreaPuestos.ItemEliminarA.addActionListener(this);
-        this.frame_AreaPuestos.ItemEliminarP.addActionListener(this);
-        this.frame_AreaPuestos.btn_act1.addActionListener(this);
-        this.frame_AreaPuestos.btn_act2.addActionListener(this);
-        this.frame_AreaPuestos.btn_agregarArea.addActionListener(this);
-        this.frame_AreaPuestos.btn_agregarPuesto.addActionListener(this);
-        this.frame_AreaPuestos.jTable_Areas.getSelectionModel().addListSelectionListener(this);
+        this.frm.ItemModificarA.addActionListener(this);
+        this.frm.ItemModificarP.addActionListener(this);
+        this.frm.ItemAgregarA.addActionListener(this);
+        this.frm.ItemAgregarP.addActionListener(this);
+        this.frm.ItemEliminarA.addActionListener(this);
+        this.frm.ItemEliminarP.addActionListener(this);
+        this.frm.btn_act2.addActionListener(this);
+        this.frm.btn_agregarArea.addActionListener(this);
+        this.frm.btn_agregarPuesto.addActionListener(this);
+        this.frm.jTable_Areas.getSelectionModel().addListSelectionListener(this);
     }
 
     //Metodo de Arranque
     public void iniciar() throws ParseException {
         //Metodos para gestionar la UI (Interfaz de Usuario)
         setWindowProperties();
-
         //Modelos para las Tablas
-        DesignTabla.designAreas(frame_AreaPuestos);
+        DesignTabla.designAreas(frm);
+        DesignTabla.designPuestos(frm);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
         //Accion para los botones que abren la ventana de agregar Area
-        List<Object> validSourcesAgregarArea = Arrays.asList(frame_AreaPuestos.btn_agregarArea, frame_AreaPuestos.ItemAgregarA);
+        List<Object> validSourcesAgregarArea = Arrays.asList(frm.btn_agregarArea, frm.ItemAgregarA);
         if (validSourcesAgregarArea.contains(e.getSource())) {
             try {
                 String txtBoton = "Guardar";
-                ContextoEditarArea contexto = new ContextoEditarArea(txtBoton, 0);
+                ContextoEditarArea contexto = new ContextoEditarArea(txtBoton, 0, frm);
                 CtrlEditarArea ctrl = new CtrlEditarArea(contexto);
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.ventanaEditarArea);
@@ -85,13 +84,13 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         }
 
         //Accion para los botones que abren la ventana de modificar Area
-        if (e.getSource() == frame_AreaPuestos.ItemModificarA) {
+        if (e.getSource() == frm.ItemModificarA) {
             try {
-                String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
-                        frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
+                String Area = frm.jTable_Areas.getValueAt(
+                        frm.jTable_Areas.getSelectedRow(), 0).toString();
                 int folio = Integer.parseInt(QueryFuctions.Capturar("Area", "idArea", "Nombre_Area", Area));
                 String txtBoton = "Actualizar";
-                ContextoEditarArea contexto = new ContextoEditarArea(txtBoton, folio);
+                ContextoEditarArea contexto = new ContextoEditarArea(txtBoton, folio, frm);
                 CtrlEditarArea ctrl = new CtrlEditarArea(contexto);
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.ventanaEditarArea);
@@ -102,16 +101,18 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         }
 
         //Accion para los botones que eliminan un Area
-        if (e.getSource() == frame_AreaPuestos.ItemEliminarA) {
-            String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
-                    frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
-            modelo_Area.setIdArea(Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "Nombre_Area", Area)));
+        if (e.getSource() == frm.ItemEliminarA) {
+            String Area = frm.jTable_Areas.getValueAt(
+                    frm.jTable_Areas.getSelectedRow(), 0).toString();
+            modA.setIdArea(Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "Nombre_Area", Area)));
             //Llamada a la funcion de modificar enviando los datos guardados en la instacia
             int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Área?");
             if (option == JOptionPane.OK_OPTION) {
-                if (consultas_Area.eliminar(modelo_Area)) {
+                if (conA.eliminar(modA)) {
                     JOptionPane.showMessageDialog(null, "Área eliminada");
-                    DesignTabla.designAreas(frame_AreaPuestos);
+                    DesignTabla.designAreas(frm);
+                    DesignTabla.designAreas(frm);
+                    frm.txt_descArea.setText(null);
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al eliminar área");
                 }
@@ -119,11 +120,11 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         }
 
         //Accion para los botones que abren la ventana agregar Puesto
-        List<Object> validSourcesAgregarPuesto = Arrays.asList(frame_AreaPuestos.btn_agregarPuesto, frame_AreaPuestos.ItemAgregarP);
+        List<Object> validSourcesAgregarPuesto = Arrays.asList(frm.btn_agregarPuesto, frm.ItemAgregarP);
         if (validSourcesAgregarPuesto.contains(e.getSource())) {
             try {
                 String txtBoton = "Guardar";
-                ContextoEditarPuesto contexto = new ContextoEditarPuesto(txtBoton, 0);
+                ContextoEditarPuesto contexto = new ContextoEditarPuesto(txtBoton, 0, frm);
                 CtrlEditarPuesto ctrl = new CtrlEditarPuesto(contexto);
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.ventanaEditarPuesto);
@@ -134,13 +135,13 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         }
 
         //Accion para los botones que abren la ventana modificar Puesto
-        if (e.getSource() == frame_AreaPuestos.ItemModificarP) {
+        if (e.getSource() == frm.ItemModificarP) {
             try {
-                String Puesto = frame_AreaPuestos.jTable_Puestos.getValueAt(
-                        frame_AreaPuestos.jTable_Puestos.getSelectedRow(), 0).toString();
+                String Puesto = frm.jTable_Puestos.getValueAt(
+                        frm.jTable_Puestos.getSelectedRow(), 0).toString();
                 int folio = Integer.parseInt(QueryFuctions.Capturar("Puesto", "idPuesto", "Nombre_Puesto", Puesto));
                 String txtBoton = "Actualizar";
-                ContextoEditarPuesto contexto = new ContextoEditarPuesto(txtBoton, folio);
+                ContextoEditarPuesto contexto = new ContextoEditarPuesto(txtBoton, folio, frm);
                 CtrlEditarPuesto ctrl = new CtrlEditarPuesto(contexto);
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.ventanaEditarPuesto);
@@ -151,14 +152,14 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         }
 
         //Accion para los botones que eliminan un Puesto
-        if (e.getSource() == frame_AreaPuestos.ItemEliminarP) {
-            String Puesto = frame_AreaPuestos.jTable_Puestos.getValueAt(
-                    frame_AreaPuestos.jTable_Puestos.getSelectedRow(), 0).toString();
-            modelo_Puesto.setIdPuesto(Integer.parseInt(QueryFuctions.Capturar("puesto", "idPuesto", "Nombre_Puesto", Puesto)));
+        if (e.getSource() == frm.ItemEliminarP) {
+            String Puesto = frm.jTable_Puestos.getValueAt(
+                    frm.jTable_Puestos.getSelectedRow(), 0).toString();
+            modP.setIdPuesto(Integer.parseInt(QueryFuctions.Capturar("puesto", "idPuesto", "Nombre_Puesto", Puesto)));
             //Llamada a la funcion de modificar enviando los datos guardados en la instacia
             int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Área?");
             if (option == JOptionPane.OK_OPTION) {
-                if (consultas_Puesto.eliminar(modelo_Puesto)) {
+                if (conP.eliminar(modP)) {
                     JOptionPane.showMessageDialog(null, "Puesto eliminado");
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al eliminar puesto");
@@ -166,36 +167,30 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             }
         }
 
-        //Accion para los botones que actualizan la tabla Areas
-        List<Object> validSourcesActualizarArea = Arrays.asList(frame_AreaPuestos.btn_act1);
-        if (validSourcesActualizarArea.contains(e.getSource())) {
-            DesignTabla.designAreas(frame_AreaPuestos);
-        }
-
         //Accion para los botones que actualizan la tabla Puestos
-        List<Object> validSourcesActualizarPuesto = Arrays.asList(frame_AreaPuestos.btn_act2);
+        List<Object> validSourcesActualizarPuesto = Arrays.asList(frm.btn_act2);
         if (validSourcesActualizarPuesto.contains(e.getSource())) {
-            String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
-                    frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
-            int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area));
-            DesignTabla.designPuestosArea(frame_AreaPuestos, idArea);
+            DesignTabla.designAreas(frm);
+            DesignTabla.designPuestos(frm);
+            frm.txt_descArea.setText(null);
         }
     }
 
     private void setWindowProperties() {
-        frame_AreaPuestos.setTitle("Área y Puestos");
-        frame_AreaPuestos.setSize(815, 615);
+        frm.setTitle("Área y Puestos");
+        frm.txt_descArea.setEditable(false);
     }
 
     @Override
     public void valueChanged(ListSelectionEvent e) {
-        if (frame_AreaPuestos.jTable_Areas.getSelectedRow() >= 0
-                && frame_AreaPuestos.jTable_Areas.getSelectedRow() < frame_AreaPuestos.jTable_Areas.getRowCount()) {
-            String Area = frame_AreaPuestos.jTable_Areas.getValueAt(
-                    frame_AreaPuestos.jTable_Areas.getSelectedRow(), 0).toString();
-
-            int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area));
-            DesignTabla.designPuestosArea(frame_AreaPuestos, idArea);
+        if (frm.jTable_Areas.getSelectedRow() >= 0
+                && frm.jTable_Areas.getSelectedRow() < frm.jTable_Areas.getRowCount()) {
+            String Area = frm.jTable_Areas.getValueAt(
+                    frm.jTable_Areas.getSelectedRow(), 0).toString();
+            String idArea = QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area);
+            frm.txt_descArea.setText(QueryFuctions.Capturar(
+                    "area", "descripcion", "idArea", idArea));
+            DesignTabla.designPuestosArea(frm, Integer.parseInt(idArea));
         }
     }
 }

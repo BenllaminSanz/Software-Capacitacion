@@ -10,6 +10,8 @@ import Funtions.ButtonFunctions;
 import Model.Area;
 import Querys.ConsultasArea;
 import Subviews.IFrmEditarArea;
+import Tables.DesignTabla;
+import View.IFrmAreasPuestos;
 import java.awt.HeadlessException;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -22,6 +24,7 @@ public class CtrlEditarArea implements ActionListener {
     private final Area mod;
     private final ConsultasArea modC;
     private final IFrmEditarArea frm;
+    private final IFrmAreasPuestos frmA;
     private String texto = null;
     private final int folio;
 
@@ -30,6 +33,7 @@ public class CtrlEditarArea implements ActionListener {
         this.mod = contexto.modeloArea;
         this.modC = contexto.consultasArea;
         this.frm = contexto.ventanaEditarArea;
+        this.frmA = contexto.ventanaAreasPuestos;
         this.texto = contexto.texto;
         this.folio = contexto.folio;
         this.frm.btn_guardar.addActionListener(this);
@@ -38,9 +42,6 @@ public class CtrlEditarArea implements ActionListener {
 
     //Funcion de inicio
     public void iniciar() throws SQLException, ParseException {
-        //Caracteristicas de la ventana
-        frm.setTitle("Áreas");
-        frm.setSize(360, 250);
         //Metodo para asignar texto al boton
         ButtonFunctions.TxtBtnArea(texto, folio, frm, mod, modC);
     }
@@ -51,10 +52,13 @@ public class CtrlEditarArea implements ActionListener {
         //Función del botón Guardar
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Guardar")) {
             mod.setNombre_Area(frm.txt_Folio.getText());
+            mod.setDescripcion(frm.txt_descripcion.getText());
             try {
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia
                 if (modC.registrar(mod)) {
                     JOptionPane.showMessageDialog(null, "Área agregada");
+                    DesignTabla.designAreas(frmA);
+                    DesignTabla.designPuestos(frmA);
                     frm.dispose();
                 } else {
                     JOptionPane.showMessageDialog(null, "Error al agregar área");
@@ -68,9 +72,12 @@ public class CtrlEditarArea implements ActionListener {
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Actualizar")) {
             //Capturamos los datos de la ventana en la instacia del objeto Trabajador
             mod.setNombre_Area(frm.txt_Folio.getText());
+            mod.setDescripcion(frm.txt_descripcion.getText());
             //Llamada a la funcion de modificar enviando los datos guardados en la instacia
             if (modC.modificar(mod, folio)) {
-                JOptionPane.showMessageDialog(null, "Registro Modificado");
+                JOptionPane.showMessageDialog(null, "Área Modificada");
+                DesignTabla.designAreas(frmA);
+                DesignTabla.designPuestos(frmA);
                 frm.dispose();
             } else {
                 JOptionPane.showMessageDialog(null, "Error al modificar");

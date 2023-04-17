@@ -140,16 +140,12 @@ public class CtrlAdministrador implements ActionListener {
             String x = IFrmCapacitaciones.x;
             frame.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (x == null) {
-                try {
-                    ContextoCapacitacionesCertificaciones contextoCapacitaciones = new ContextoCapacitacionesCertificaciones(frame);
-                    CtrlCapacitacionCertificados ctrl = new CtrlCapacitacionCertificados(contextoCapacitaciones);
-                    ctrl.iniciar();
-                    ViewTools.Centrar(frame, contextoCapacitaciones.ventanaCapacitacion);
-                    frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
-                } catch (ParseException ex) {
-                    Logger.getLogger(CtrlAdministrador.class.getName()).log(Level.SEVERE,
-                            "Error al llamar al controlador Capacitaciones", ex);
-                }
+                ContextoCapacitacionesCertificaciones contextoCapacitaciones
+                        = new ContextoCapacitacionesCertificaciones(frame);
+                CtrlCapacitacionCertificados ctrl = new CtrlCapacitacionCertificados(contextoCapacitaciones);
+                ctrl.iniciar();
+                ViewTools.Centrar(frame, contextoCapacitaciones.ventanaCapacitacion);
+                frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             } else {
                 frame.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
             }
