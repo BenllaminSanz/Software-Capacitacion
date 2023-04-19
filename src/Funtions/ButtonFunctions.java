@@ -132,9 +132,12 @@ public class ButtonFunctions {
                 break;
 
             case "Actualizar":
+                frm.setTitle("Modificar Curso");
                 frm.btn_agregarCurso.setText(texto);
                 QueryFuctions.Llenar("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
-                mod.setIdCurso(Integer.parseInt(folio));
+                int id = Integer.parseInt(QueryFuctions.Capturar(
+                        "curso", "idCurso", "nombre_curso", folio));
+                mod.setIdCurso(id);
                 if (modC.buscar(mod)) {
                     frm.txt_nombreCurso.setText(mod.getNombre_Curso());
                     frm.cb_tipoCurso.setSelectedItem(
@@ -160,23 +163,24 @@ public class ButtonFunctions {
     public static void TxtBtnHistorialCurso(String texto, String folio, IFrmEditarHistorialCurso frm, HistorialCurso mod, ConsultasHistorialCurso modC) {
         switch (texto) {
             case "Guardar":
-                frm.setTitle("Agregar Curso");
+                frm.setTitle("Agregar registro del Curso");
                 frm.btn_guardar.setText(texto);
                 QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_curso);
-                frm.setSize(360, 300);
+                frm.setSize(430, 320);
                 frm.repaint();
                 break;
 
             case "Actualizar":
+                frm.setTitle("Modificar registro del Curso");
                 frm.btn_guardar.setText(texto);
                 QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_curso);
                 mod.setIdHistorialCurso(Integer.parseInt(folio));
                 if (modC.buscar(mod)) {
-                    frm.txt_nombreCursoH.setText(mod.getNombre_Taller());
                     frm.cb_curso.setSelectedItem(mod.getNombre_Curso());
                     frm.dc_inicio.setDate(DateTools.StringtoDatePDF(mod.getFecha_inicio()));
                     frm.dc_estimado.setDate(DateTools.StringtoDatePDF(mod.getFecha_estimada()));
-                    frm.dc_cierre.setDate(DateTools.StringtoDatePDF(mod.getFecha_cierre()));
+                    frm.txt_asistentes.setText(String.valueOf(mod.getAsistentes_estimados()));
+                    frm.txt_duracion.setText(String.valueOf(mod.getTiempo_estimado()));
                 }
                 break;
         }

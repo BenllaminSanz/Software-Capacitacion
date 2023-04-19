@@ -2,6 +2,7 @@ package Tables;
 
 import Model.LBU;
 import Model.Trabajador;
+import Subviews.IFrmAsistenteCurso;
 import Subviews.SubMenuItem;
 import View.IFrmAreasPuestos;
 import View.IFrmCapacitaciones;
@@ -410,9 +411,8 @@ public class DesignTabla {
 
         // Establecer el ancho preferido de cada columna
         TableColumnModel columnModel = table.getColumnModel();
-        columnModel.getColumn(0).setPreferredWidth(200);
+        columnModel.getColumn(0).setPreferredWidth(120);
         columnModel.getColumn(0).setCellRenderer(createTooltipRenderer());
-        columnModel.getColumn(1).setPreferredWidth(100);
         columnModel.getColumn(1).setCellRenderer(createTooltipRenderer());
 
         // Establecer la selección de una sola fila y el menú emergente
@@ -437,9 +437,8 @@ public class DesignTabla {
 
         // Establecer el ancho preferido de cada columna
         TableColumnModel columnModel = table.getColumnModel();
-        columnModel.getColumn(0).setPreferredWidth(200);
+        columnModel.getColumn(0).setPreferredWidth(120);
         columnModel.getColumn(0).setCellRenderer(createTooltipRenderer());
-        columnModel.getColumn(1).setPreferredWidth(100);
         columnModel.getColumn(1).setCellRenderer(createTooltipRenderer());
 
         // Establecer la selección de una sola fila y el menú emergente
@@ -464,9 +463,8 @@ public class DesignTabla {
 
         // Establecer el ancho preferido de cada columna
         TableColumnModel columnModel = table.getColumnModel();
-        columnModel.getColumn(0).setPreferredWidth(200);
+        columnModel.getColumn(0).setPreferredWidth(120);
         columnModel.getColumn(0).setCellRenderer(createTooltipRenderer());
-        columnModel.getColumn(1).setPreferredWidth(100);
         columnModel.getColumn(1).setCellRenderer(createTooltipRenderer());
 
         // Establecer la selección de una sola fila y el menú emergente
@@ -510,9 +508,6 @@ public class DesignTabla {
         table.setComponentPopupMenu(frm.PopMenu_HistorialCurso);
     }
 
-    public static void designHistorialCursoFiltro(IFrmCapacitaciones frm, int idCurso) {
-    }
-
     public static void designAsistentesCurso(IFrmCapacitaciones frm, int idCurso) {
         TableAsistentesCurso tableModel = new TableAsistentesCurso(CargarTabla.cargarTablaAsistentesCurso(idCurso));
         JTable table = frm.jTable_Asistentes_Curso;
@@ -526,7 +521,7 @@ public class DesignTabla {
             }
         });
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.setComponentPopupMenu(frm.PopMenu_HistorialCurso);
+        table.setComponentPopupMenu(frm.PopMenu_AsistenteCurso);
     }
 
     public static void designPuestos(IFrmAreasPuestos frm) {
@@ -569,6 +564,68 @@ public class DesignTabla {
         colum.getColumn(1).setPreferredWidth(200);
         frm.jTable_Puestos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         frm.jTable_Puestos.setComponentPopupMenu(frm.PopMenu_Puesto);
+    }
+
+    public static void designAsistentesTrabajadores(IFrmAsistenteCurso frm, String idHistorial) {
+        TableAsistentesTrabajador tableModel = new TableAsistentesTrabajador(
+                CargarTabla.cargarTablaAsistentesCursoTrabajadores(idHistorial));
+        JTable table = frm.jTable_Trabajadores;
+        table.setModel(tableModel);
+        // Alinear el texto del encabezado al centro
+        JTableHeader header = table.getTableHeader();
+        header.setDefaultRenderer(new DefaultTableCellRenderer() {
+            {
+                setBackground(new Color(175, 196, 174));
+                setHorizontalAlignment(JLabel.CENTER);
+            }
+        });
+        table.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
+    }
+    
+    public static void designAsistentesSupervisores(IFrmAsistenteCurso frm, String idHistorial) {
+        TableAsistentesSupervisor tableModel = new TableAsistentesSupervisor(
+                CargarTabla.cargarTablaAsistentesCursoSupervisores(idHistorial));
+        JTable table = frm.jTable_Trabajadores1;
+        table.setModel(tableModel);
+        // Alinear el texto del encabezado al centro
+        JTableHeader header = table.getTableHeader();
+        header.setDefaultRenderer(new DefaultTableCellRenderer() {
+            {
+                setBackground(new Color(175, 196, 174));
+                setHorizontalAlignment(JLabel.CENTER);
+            }
+        });
+        table.setComponentPopupMenu(frm.PopMenu_SupervisorCapacitacion);
+    }
+
+    public static void designAsistentesTrabajadoresB(IFrmAsistenteCurso frm, String idHistorial, String texto) {
+        TableAsistentesTrabajador tableModel = new TableAsistentesTrabajador(
+                CargarTabla.buscarTablaAsistentesCursoTrabajadores(idHistorial, texto));
+        JTable table = frm.jTable_Trabajadores;
+        table.setModel(tableModel);
+        // Alinear el texto del encabezado al centro
+        JTableHeader header = table.getTableHeader();
+        header.setDefaultRenderer(new DefaultTableCellRenderer() {
+            {
+                setBackground(new Color(175, 196, 174));
+                setHorizontalAlignment(JLabel.CENTER);
+            }
+        });
+    }
+    
+    public static void designAsistentesSupervisoresB(IFrmAsistenteCurso frm, String idHistorial, String texto) {
+        TableAsistentesSupervisor tableModel = new TableAsistentesSupervisor(
+                CargarTabla.buscarTablaAsistentesCursoSupervisores(idHistorial, texto));
+        JTable table = frm.jTable_Trabajadores1;
+        table.setModel(tableModel);
+        // Alinear el texto del encabezado al centro
+        JTableHeader header = table.getTableHeader();
+        header.setDefaultRenderer(new DefaultTableCellRenderer() {
+            {
+                setBackground(new Color(175, 196, 174));
+                setHorizontalAlignment(JLabel.CENTER);
+            }
+        });
     }
 
     public static DefaultTableCellRenderer createTooltipRenderer() {

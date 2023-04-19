@@ -2,13 +2,16 @@ package Controller;
 
 import ContextController.ContextoEditarHistorialCurso;
 import Funtions.ButtonFunctions;
+import Funtions.DateTools;
 import Funtions.QueryFuctions;
 import Model.HistorialCurso;
 import Querys.ConsultasHistorialCurso;
 import Subviews.IFrmEditarHistorialCurso;
 import View.IFrmCapacitaciones;
+import com.toedter.calendar.JDateChooser;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Date;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
@@ -29,6 +32,7 @@ public class CtrlEditarHistorialCurso implements ActionListener {
         this.folio = contexto.folio;
         this.texto = contexto.texto;
         this.frm.btn_guardar.addActionListener(this);
+        this.frm.btn_concluir.addActionListener(this);
     }
 
     public void iniciar() {
@@ -38,7 +42,6 @@ public class CtrlEditarHistorialCurso implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Guardar")) {
-            mod.setNombre_Taller(frm.txt_nombreCursoH.getText());
             int idCurso = Integer.parseInt(QueryFuctions.Capturar(
                     "curso", "idCurso", "nombre_curso",
                     frm.cb_curso.getSelectedItem().toString()));
@@ -56,7 +59,6 @@ public class CtrlEditarHistorialCurso implements ActionListener {
 
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Actualizar")) {
             mod.setIdHistorialCurso(Integer.parseInt(folio));
-            mod.setNombre_Taller(frm.txt_nombreCursoH.getText());
             int idCurso = Integer.parseInt(QueryFuctions.Capturar(
                     "curso", "idCurso", "nombre_curso",
                     frm.cb_curso.getSelectedItem().toString()));
@@ -65,11 +67,32 @@ public class CtrlEditarHistorialCurso implements ActionListener {
             mod.setFecha_inicio(fecha_inicio);
             String fecha_estimada = ((JTextField) frm.dc_estimado.getDateEditor().getUiComponent()).getText();
             mod.setFecha_estimada(fecha_estimada);
-            String fecha_cierre = ((JTextField) frm.dc_cierre.getDateEditor().getUiComponent()).getText();
-            mod.setFecha_cierre(fecha_cierre);
+            mod.setTiempo_estimado(Double.parseDouble(frm.txt_duracion.getText()));
+            mod.setAsistentes_estimados(Integer.parseInt(frm.txt_asistentes.getText()));
+            System.out.println(mod.getTiempo_estimado()+" "+mod.getAsistentes_estimados());
             if (modC.actualizar(mod)) {
-                JOptionPane.showMessageDialog(frm, "Registro Exitoso del Curso");
+                JOptionPane.showMessageDialog(frm, "Curso modificado");
                 frm.dispose();
+            }
+        }
+
+        if (e.getSource() == frm.btn_concluir) {
+            // Crear el DateChooser
+            JDateChooser dateChooser = new JDateChooser();
+            // Mostrar el JOptionPane con el DateChooser
+            int option = JOptionPane.showOptionDialog(null, dateChooser,
+                    "Concluir Curso", JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+            // Obtener la fecha seleccionada si se presionó el botón "OK"
+            if (option == JOptionPane.OK_OPTION) {
+                mod.setIdHistorialCurso(Integer.parseInt(folio));
+                Date selectedDate = dateChooser.getDate();
+                String fecha_cierre = DateTools.MySQLtoString(selectedDate);
+                mod.setFecha_cierre(fecha_cierre);
+                if(modC.concluir(mod)){
+                    JOptionPane.showMessageDialog(frm, "Curso Concluido");
+                }
             }
         }
     }

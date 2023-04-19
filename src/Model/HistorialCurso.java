@@ -9,6 +9,9 @@ public class HistorialCurso {
     private String fecha_estimada;
     private String fecha_cierre;
     private double tiempo_estimado;
+    private int asistentes_estimados;
+    private int num_asistentes;
+    private double horas_asistente;
     private String status_curso;
 
     public int getIdHistorialCurso() {
@@ -75,6 +78,30 @@ public class HistorialCurso {
         this.tiempo_estimado = tiempo_estimado;
     }
 
+    public int getAsistentes_estimados() {
+        return asistentes_estimados;
+    }
+
+    public void setAsistentes_estimados(int asistentes_extimados) {
+        this.asistentes_estimados = asistentes_extimados;
+    }
+
+    public int getNum_asistentes() {
+        return num_asistentes;
+    }
+
+    public void setNum_asistentes(int num_asistentes) {
+        this.num_asistentes = num_asistentes;
+    }
+
+    public double getHoras_asistente() {
+        return horas_asistente;
+    }
+
+    public void setHoras_asistente(double horas_asistente) {
+        this.horas_asistente = horas_asistente;
+    }
+
     public String getStatus_curso() {
         return status_curso;
     }
@@ -82,6 +109,4 @@ public class HistorialCurso {
     public void setStatus_curso(String status_curso) {
         this.status_curso = status_curso;
     }
-    
-    
 }

@@ -36,24 +36,27 @@ public class CtrlEditarCurso implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if(e.getSource() == frm.btn_agregarCurso && frm.btn_agregarCurso.getText().equals("Guardar")){
+        if (e.getSource() == frm.btn_agregarCurso && frm.btn_agregarCurso.getText().equals("Guardar")) {
             mod.setNombre_Curso(frm.txt_nombreCurso.getText());
             int idTipo = Integer.parseInt(QueryFuctions.Capturar(
                     "tipo_curso", "idTipo_curso", "nombre_tipo",
                     frm.cb_tipoCurso.getSelectedItem().toString()));
             mod.setIdTipo_Curso(idTipo);
-            if(modC.agregar(mod)){
+            if (modC.agregar(mod)) {
                 DesignTabla.designCursos(frmA);
             }
         }
-        
-        if(e.getSource() == frm.btn_agregarCurso && frm.btn_agregarCurso.getText().equals("Actualizar")){
+
+        if (e.getSource() == frm.btn_agregarCurso && frm.btn_agregarCurso.getText().equals("Actualizar")) {
             mod.setNombre_Curso(frm.txt_nombreCurso.getText());
+            int id = Integer.parseInt(QueryFuctions.Capturar(
+                    "curso", "idCurso", "nombre_curso", folio));
             int idTipo = Integer.parseInt(QueryFuctions.Capturar(
                     "tipo_curso", "idTipo_curso", "nombre_tipo",
                     frm.cb_tipoCurso.getSelectedItem().toString()));
             mod.setIdTipo_Curso(idTipo);
-            if(modC.actualizar(mod, folio)){
+            mod.setIdCurso(id);
+            if (modC.actualizar(mod)) {
                 DesignTabla.designCursos(frmA);
             }
         }

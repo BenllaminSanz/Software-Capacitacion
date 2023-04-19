@@ -1,16 +1,16 @@
 package Tables;
 
-import Model.Trabajador;
+import Model.AsistenteCurso;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 public class TableAsistentesCurso extends AbstractTableModel {
 
-    private List<Trabajador> TBR = new ArrayList<>();
-    private final String[] columnas = {"Nómina", "Nombre", "Entrenamiento", "Puesto", "Turno", "Supervisor"};
+    private List<AsistenteCurso> TBR = new ArrayList<>();
+    private final String[] columnas = {"ID", "Nombre", "Rol", "Tipo", "Status"};
 
-    public TableAsistentesCurso(List<Trabajador> tbr) {
+    public TableAsistentesCurso(List<AsistenteCurso> tbr) {
         this.TBR = tbr;
     }
 
@@ -33,17 +33,15 @@ public class TableAsistentesCurso extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         switch (columnIndex) {
             case 0:
-                return TBR.get(rowIndex).getFolio_Trabajador();
+                return TBR.get(rowIndex).getId();
             case 1:
-                return TBR.get(rowIndex).getNombre_Trabajador();
+                return TBR.get(rowIndex).getNombre();
             case 2:
-                return TBR.get(rowIndex).getTipo_entrenamiento();
+                return TBR.get(rowIndex).getPuesto();
             case 3:
-                return TBR.get(rowIndex).getNombre_Puesto();
+                return TBR.get(rowIndex).getEntrenamiento();
             case 4:
-                return TBR.get(rowIndex).getNombre_Turno();
-            case 5:
-                return TBR.get(rowIndex).getNombre_Supervisor();
+                return TBR.get(rowIndex).getStatus();
         }
         return null;
     }

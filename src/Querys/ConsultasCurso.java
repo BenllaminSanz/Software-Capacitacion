@@ -89,7 +89,7 @@ public class ConsultasCurso extends Conexion {
         }
     }
 
-    public boolean actualizar(Curso mod, String folio) {
+    public boolean actualizar(Curso mod) {
         PreparedStatement ps = null;
         Connection con = getConnection();
 
@@ -103,7 +103,7 @@ public class ConsultasCurso extends Conexion {
             ps = con.prepareStatement(sql);
             ps.setString(1, mod.getNombre_Curso());
             ps.setInt(2, mod.getIdTipo_Curso());
-            ps.setInt(3, Integer.parseInt(folio));
+            ps.setInt(3, mod.getIdCurso());
             ps.execute();
             return true;
 
@@ -118,4 +118,6 @@ public class ConsultasCurso extends Conexion {
             }
         }
     }
+    
+    
 }

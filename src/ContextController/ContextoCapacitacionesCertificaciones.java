@@ -1,7 +1,9 @@
 package ContextController;
 
+import Model.AsistenteCurso;
 import Model.Curso;
 import Model.HistorialCurso;
+import Querys.ConsultasAsistentesCurso;
 import Querys.ConsultasCurso;
 import Querys.ConsultasHistorialCurso;
 import View.FrmAdministrador;
@@ -13,6 +15,8 @@ public class ContextoCapacitacionesCertificaciones {
     public ConsultasCurso consultasCurso;
     public HistorialCurso modeloHistorial;
     public ConsultasHistorialCurso consultasHistorial;
+    public AsistenteCurso modeloAsistentes;
+    public ConsultasAsistentesCurso consultasAsistente;
     public IFrmCapacitaciones ventanaCapacitacion;
     public FrmAdministrador ventanaAdministrador;
 
@@ -21,6 +25,8 @@ public class ContextoCapacitacionesCertificaciones {
         this.consultasCurso = new ConsultasCurso();
         this.modeloHistorial = new HistorialCurso();
         this.consultasHistorial = new ConsultasHistorialCurso();
+        this.modeloAsistentes =  new AsistenteCurso();
+        this.consultasAsistente = new ConsultasAsistentesCurso();
         this.ventanaCapacitacion =  new IFrmCapacitaciones();
         this.ventanaAdministrador = frame;
     }

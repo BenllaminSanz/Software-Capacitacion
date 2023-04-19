@@ -25,6 +25,11 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         item_AgregarHistorialCurso = new javax.swing.JMenuItem();
         item_ModificarHistorialCurso = new javax.swing.JMenuItem();
         item_EliminarHistorialCurso = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        item_ConcluirCurso = new javax.swing.JMenuItem();
+        PopMenu_AsistenteCurso = new javax.swing.JPopupMenu();
+        item_AgregarAsistente = new javax.swing.JMenuItem();
+        item_EliminarAsistente = new javax.swing.JMenuItem();
         PanelsCapacitaciones = new javax.swing.JTabbedPane();
         PanelCursos = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
@@ -40,14 +45,15 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         JTable_HistorialCurso = new javax.swing.JTable();
         btn_agregarCursoH = new javax.swing.JButton();
         txt_curso_titulo = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        dc_historial_curso = new com.toedter.calendar.JDateChooser();
         btn_act_hc = new javax.swing.JButton();
-        btn_filtrar_fecha = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
         jTable_Asistentes_Curso = new javax.swing.JTable();
         btn_AgrTrabajador = new javax.swing.JButton();
+        txt_esperado = new javax.swing.JLabel();
+        txt_asistencia = new javax.swing.JLabel();
+        txt_asistencia1 = new javax.swing.JLabel();
+        txt_esperado1 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane4 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
@@ -76,6 +82,19 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         item_EliminarHistorialCurso.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
         item_EliminarHistorialCurso.setText("Eliminar");
         PopMenu_HistorialCurso.add(item_EliminarHistorialCurso);
+        PopMenu_HistorialCurso.add(jSeparator1);
+
+        item_ConcluirCurso.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconVotex16.png"))); // NOI18N
+        item_ConcluirCurso.setText("Concluir/Restaurar Curso");
+        PopMenu_HistorialCurso.add(item_ConcluirCurso);
+
+        item_AgregarAsistente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconPlus.png"))); // NOI18N
+        item_AgregarAsistente.setText("Agregar Asistente");
+        PopMenu_AsistenteCurso.add(item_AgregarAsistente);
+
+        item_EliminarAsistente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconMinus.png"))); // NOI18N
+        item_EliminarAsistente.setText("Eliminar Asistente");
+        PopMenu_AsistenteCurso.add(item_EliminarAsistente);
 
         setClosable(true);
         setIconifiable(true);
@@ -174,11 +193,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
         txt_curso_titulo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         txt_curso_titulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-        jLabel3.setText("Filtar por fecha de inicio:");
-
         btn_act_hc.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/IconRefresh.png"))); // NOI18N
-
-        btn_filtrar_fecha.setText("Filtrar");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -190,12 +205,7 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
                 .addComponent(btn_agregarCursoH))
             .addComponent(txt_curso_titulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(dc_historial_curso, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btn_filtrar_fecha)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btn_act_hc, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -204,13 +214,9 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(txt_curso_titulo, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(btn_act_hc, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(dc_historial_curso, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btn_filtrar_fecha, javax.swing.GroupLayout.Alignment.TRAILING))
+                .addComponent(btn_act_hc, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 430, Short.MAX_VALUE)
+                .addComponent(jScrollPane2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btn_agregarCursoH)
                 .addContainerGap())
@@ -233,22 +239,50 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
 
         btn_AgrTrabajador.setText("Agregar Asistente");
 
+        txt_esperado.setText("Asistencia Esperada:");
+
+        txt_asistencia.setText("Asistencia Actual:");
+
+        txt_asistencia1.setText("Duración del Curso:");
+
+        txt_esperado1.setText("Tiempo total por persona:");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+            .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 361, Short.MAX_VALUE)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(btn_AgrTrabajador))
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txt_asistencia)
+                    .addComponent(txt_esperado))
+                .addGap(57, 57, 57)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txt_asistencia1)
+                    .addComponent(txt_esperado1))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btn_AgrTrabajador)
+                .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txt_asistencia)
+                    .addComponent(txt_esperado1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txt_esperado)
+                    .addComponent(txt_asistencia1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btn_AgrTrabajador))
+                .addComponent(btn_AgrTrabajador)
+                .addContainerGap())
         );
 
         jPanel4.setBorder(javax.swing.BorderFactory.createTitledBorder("Requerimientos del Curso (Documentos):"));
@@ -346,22 +380,23 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
     public javax.swing.JMenuItem ModificarCurso;
     private javax.swing.JPanel PanelCursos;
     private javax.swing.JTabbedPane PanelsCapacitaciones;
+    public javax.swing.JPopupMenu PopMenu_AsistenteCurso;
     public javax.swing.JPopupMenu PopMenu_Curso;
     public javax.swing.JPopupMenu PopMenu_HistorialCurso;
-    private javax.swing.JButton btn_AgrTrabajador;
+    public javax.swing.JButton btn_AgrTrabajador;
     public javax.swing.JButton btn_act_hc;
     public javax.swing.JButton btn_agregarCurso;
     public javax.swing.JButton btn_agregarCursoH;
-    public javax.swing.JButton btn_filtrar_fecha;
     public javax.swing.JComboBox<String> cb_tipo_curso;
-    public com.toedter.calendar.JDateChooser dc_historial_curso;
+    public javax.swing.JMenuItem item_AgregarAsistente;
     public javax.swing.JMenuItem item_AgregarHistorialCurso;
+    public javax.swing.JMenuItem item_ConcluirCurso;
+    public javax.swing.JMenuItem item_EliminarAsistente;
     public javax.swing.JMenuItem item_EliminarHistorialCurso;
     public javax.swing.JMenuItem item_ModificarHistorialCurso;
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -370,10 +405,15 @@ public class IFrmCapacitaciones extends javax.swing.JInternalFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JTable jTable2;
     public javax.swing.JTable jTable_Asistentes_Curso;
     public javax.swing.JTable jTable_Cursos;
+    public javax.swing.JLabel txt_asistencia;
+    public javax.swing.JLabel txt_asistencia1;
     public javax.swing.JTextField txt_buscar_curso;
     public javax.swing.JLabel txt_curso_titulo;
+    public javax.swing.JLabel txt_esperado;
+    public javax.swing.JLabel txt_esperado1;
     // End of variables declaration//GEN-END:variables
 }

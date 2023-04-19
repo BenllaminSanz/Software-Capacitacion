@@ -1,20 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JInternalFrame.java to edit this template
- */
 package Subviews;
 
-/**
- *
- * @author jesanchez
- */
+import javax.swing.ImageIcon;
+
 public class IFrmEditarCurso extends javax.swing.JInternalFrame {
 
-    /**
-     * Creates new form IFrmEditarCurso
-     */
+    ImageIcon icon = new ImageIcon(ClassLoader.getSystemResource("Images/IconParkdale.png"));
+
     public IFrmEditarCurso() {
         initComponents();
+        this.setFrameIcon(icon);
     }
 
     /**

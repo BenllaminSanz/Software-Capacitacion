@@ -24,12 +24,12 @@ public class ConsultasHistorialCurso extends Conexion {
             rs = ps.executeQuery();
 
             if (rs.next()) {
-                mod.setNombre_Taller(rs.getString("nombre_taller"));
                 mod.setNombre_Curso(rs.getString("nombre_curso"));
                 mod.setFecha_inicio(DateTools.MySQLtoString(rs.getDate("fecha_inicio")));
                 mod.setFecha_estimada(DateTools.MySQLtoString(rs.getDate("fecha_estimada")));
                 mod.setFecha_cierre(DateTools.MySQLtoString(rs.getDate("fecha_cierre")));
                 mod.setTiempo_estimado(rs.getDouble("duracion_curso"));
+                mod.setAsistentes_estimados(rs.getInt("asistentes_esperados"));
                 return true;
             }
         } catch (SQLException e) {
@@ -50,21 +50,19 @@ public class ConsultasHistorialCurso extends Conexion {
         Connection con = getConnection();
 
         String sql = "INSERT INTO `sistema_capacitacion`.`historial_curso`\n"
-                + "(`nombre_cursoH`,\n"
-                + "`idCurso`,\n"
+                + "(`idCurso`,\n"
                 + "`fecha_inicio`,\n"
                 + "`fecha_estimada`,\n"
                 + "`duracion_curso`)\n"
                 + "VALUES\n"
-                + "(?,?,?,?,?);";
+                + "(?,?,?,?);";
 
         try {
             ps = con.prepareStatement(sql);
-            ps.setString(1, mod.getNombre_Taller());
-            ps.setInt(2, mod.getIdCurso());
-            ps.setString(3, DateTools.StringtoMySQL(mod.getFecha_inicio()));
-            ps.setString(4, DateTools.StringtoMySQL(mod.getFecha_estimada()));
-            ps.setDouble(5, mod.getTiempo_estimado());
+            ps.setInt(1, mod.getIdCurso());
+            ps.setString(2, DateTools.StringtoMySQL(mod.getFecha_inicio()));
+            ps.setString(3, DateTools.StringtoMySQL(mod.getFecha_estimada()));
+            ps.setDouble(4, mod.getTiempo_estimado());
             ps.execute();
             return true;
         } catch (SQLException ex) {
@@ -85,22 +83,21 @@ public class ConsultasHistorialCurso extends Conexion {
 
         String sql = "UPDATE `sistema_capacitacion`.`historial_curso`\n"
                 + "SET\n"
-                + "`nombre_cursoH` = ?,\n"
                 + "`idCurso` = ?,\n"
                 + "`fecha_inicio` = ?,\n"
                 + "`fecha_estimada` = ?,\n"
                 + "`fecha_cierre` = ?,\n"
-                + "`duracion_curso` = ?\n"
+                + "`duracion_curso` = ?,\n"
+                + "`asistentes_esperados` = ?\n"
                 + "WHERE `idHistorial_Curso` = ?;";
         try {
-
             ps = con.prepareStatement(sql);
-            ps.setString(1, mod.getNombre_Taller());
-            ps.setInt(2, mod.getIdCurso());
-            ps.setString(3, DateTools.StringtoMySQL(mod.getFecha_inicio()));
-            ps.setString(4, DateTools.StringtoMySQL(mod.getFecha_estimada()));
-            ps.setString(5, DateTools.StringtoMySQL(mod.getFecha_cierre()));
-            ps.setDouble(6, mod.getTiempo_estimado());
+            ps.setInt(1, mod.getIdCurso());
+            ps.setString(2, DateTools.StringtoMySQL(mod.getFecha_inicio()));
+            ps.setString(3, DateTools.StringtoMySQL(mod.getFecha_estimada()));
+            ps.setString(4, DateTools.StringtoMySQL(mod.getFecha_cierre()));
+            ps.setDouble(5, mod.getTiempo_estimado());
+            ps.setInt(6, mod.getAsistentes_estimados());
             ps.setInt(7, mod.getIdHistorialCurso());
             ps.execute();
             return true;
@@ -139,5 +136,61 @@ public class ConsultasHistorialCurso extends Conexion {
                 System.err.println(e);
             }
         }
+    }
+
+    public boolean concluir(HistorialCurso mod) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "UPDATE `sistema_capacitacion`.`historial_curso`\n"
+                + "SET\n"
+                + "`fecha_cierre` = ?,\n"
+                + "`estado_curso` = ?\n"
+                + "WHERE `idHistorial_Curso` = ?;";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, DateTools.StringtoMySQL(mod.getFecha_cierre()));
+            ps.setString(2, "Concluido");
+            ps.setInt(3, mod.getIdHistorialCurso());
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return false;
+    }
+
+    public boolean restaurar(HistorialCurso mod) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "UPDATE `sistema_capacitacion`.`historial_curso`\n"
+                + "SET\n"
+                + "`fecha_cierre` = ?,\n"
+                + "`estado_curso` = ?\n"
+                + "WHERE `idHistorial_Curso` = ?;";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, null);
+            ps.setString(2, "Activo");
+            ps.setInt(3, mod.getIdHistorialCurso());
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return false;
     }
 }
