@@ -11,6 +11,7 @@ import Model.HistorialCurso;
 import Querys.Conexion;
 import Model.LBU;
 import Model.Puesto;
+import Model.RequerimientosCurso;
 import Model.Supervisor;
 import Model.Trabajador;
 import java.io.File;
@@ -799,7 +800,40 @@ public class CargarTabla {
         }
         return lbu;
     }
+    
+    public static List<RequerimientosCurso> cargarTablaRequerimientosCurso(String idCurso) {
+        List<RequerimientosCurso> lbu = new ArrayList<>();
+        Connection con = conn.getConnection();
 
+        String sql1 = "SET @id_curso:=?";
+        String sql = "SELECT * FROM sistema_capacitacion.view_requerimientos_curso;";
+
+        try {
+            ps = con.prepareStatement(sql1);
+            ps.setInt(1, Integer.parseInt(idCurso));
+            ps.executeUpdate();
+
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                RequerimientosCurso tbr = new RequerimientosCurso();
+                tbr.setIdRequerimiento(rs.getInt("IdRequerimientos"));
+                tbr.setNombre_requerimiento(rs.getString("nombre_Requerimiento"));
+                tbr.setIdCurso(rs.getInt("idcurso"));
+                lbu.add(tbr);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return lbu;
+    }
+  
     public static List<Trabajador> buscarTablaTrabajadorCapacitacionAgregar(int id_Capacitacion, String texto) {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -1193,6 +1227,39 @@ public class CargarTabla {
         }
         return trabajador;
     }
+    
+     static List<AsistenteCurso> buscarTablaAsistentesCursoSupervisores(String idHistorial, String texto) {
+
+        List<AsistenteCurso> trabajador = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "Select * from view_asistentes_supervisor "
+                + "WHERE nombre_supervisor LIKE '%" + texto + "%'"
+                + "ORDER BY nombre_supervisor ASC";
+
+        try {
+
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+
+            while (rs.next()) {
+               AsistenteCurso tbr = new AsistenteCurso();
+                tbr.setId(rs.getString("idSupervisor"));
+                tbr.setNombre(rs.getString("nombre_supervisor"));
+                tbr.setPuesto(rs.getString("nombre_area"));
+                trabajador.add(tbr);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return trabajador;
+    }
 
     public static void cargar() {
         Connection con = conn.getConnection();
@@ -1282,38 +1349,5 @@ public class CargarTabla {
                 Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-    }
-
-    static List<AsistenteCurso> buscarTablaAsistentesCursoSupervisores(String idHistorial, String texto) {
-
-        List<AsistenteCurso> trabajador = new ArrayList<>();
-        Connection con = conn.getConnection();
-
-        String sql = "Select * from view_asistentes_supervisor "
-                + "WHERE nombre_supervisor LIKE '%" + texto + "%'"
-                + "ORDER BY nombre_supervisor ASC";
-
-        try {
-
-            ps = con.prepareStatement(sql);
-            rs = ps.executeQuery();
-
-            while (rs.next()) {
-               AsistenteCurso tbr = new AsistenteCurso();
-                tbr.setId(rs.getString("idSupervisor"));
-                tbr.setNombre(rs.getString("nombre_supervisor"));
-                tbr.setPuesto(rs.getString("nombre_area"));
-                trabajador.add(tbr);
-            }
-        } catch (SQLException ex) {
-            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
-        } finally {
-            try {
-                con.close();
-            } catch (SQLException ex) {
-                Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
-            }
-        }
-        return trabajador;
     }
 }

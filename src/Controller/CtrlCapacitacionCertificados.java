@@ -3,17 +3,21 @@ package Controller;
 import ContextController.ContextoAgregarAsistentes;
 import ContextController.ContextoCapacitacionesCertificaciones;
 import ContextController.ContextoEditarCurso;
+import ContextController.ContextoEditarDocumento;
 import ContextController.ContextoEditarHistorialCurso;
+import ContextController.ContextoEditarRequerimientos;
 import Funtions.DateTools;
 import Funtions.QueryFuctions;
 import Funtions.TextPrompt;
 import Funtions.ViewTools;
-import Model.AsistenteCurso;
 import Model.Curso;
 import Model.HistorialCurso;
+import Model.RequerimientosCurso;
+import Model.RequerimientosCursoAsistente;
 import Querys.ConsultasAsistentesCurso;
 import Querys.ConsultasCurso;
 import Querys.ConsultasHistorialCurso;
+import Querys.ConsultasRequerimientosCurso;
 import Tables.DesignTabla;
 import View.FrmAdministrador;
 import View.IFrmCapacitaciones;
@@ -37,8 +41,9 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
     private final ConsultasCurso modCCr;
     private final HistorialCurso modH;
     private final ConsultasHistorialCurso modCH;
-    private final AsistenteCurso modAc;
     private final ConsultasAsistentesCurso modCAc;
+    private final RequerimientosCursoAsistente modRa;
+    private final ConsultasRequerimientosCurso modCRa;
     private final IFrmCapacitaciones frm;
     private final FrmAdministrador frmA;
 
@@ -48,8 +53,9 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
         this.modCCr = contexto.consultasCurso;
         this.modH = contexto.modeloHistorial;
         this.modCH = contexto.consultasHistorial;
-        this.modAc = contexto.modeloAsistentes;
         this.modCAc = contexto.consultasAsistente;
+        this.modRa = contexto.modeloRequerimientosAsistente;
+        this.modCRa = contexto.consultasRequerimientosCurso;
         this.frm = contexto.ventanaCapacitacion;
         this.frmA = contexto.ventanaAdministrador;
         this.frm.btn_agregarCurso.addActionListener(this);
@@ -69,6 +75,9 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
         this.frm.jTable_Cursos.getSelectionModel().addListSelectionListener(this);
         this.frm.JTable_HistorialCurso.getSelectionModel().addListSelectionListener(this);
         this.frm.item_ConcluirCurso.addActionListener(this);
+        this.frm.btn_requerimientos.addActionListener(this);
+        this.frm.item_ModificarRequerimiento.addActionListener(this);
+        this.frm.item_RequerimientosAsistente.addActionListener(this);
     }
 
     public void iniciar() {
@@ -223,6 +232,61 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                 }
             }
         }
+
+        if (e.getSource() == frm.btn_requerimientos) {
+            if (frm.jTable_Cursos.getSelectedRow() != -1 && frm.JTable_HistorialCurso.getSelectedRow() == -1) {
+                String Curso = frm.jTable_Cursos.getValueAt(
+                        frm.jTable_Cursos.getSelectedRow(), 0).toString();
+                String idCurso = QueryFuctions.Capturar(
+                        "curso", "idCurso", "nombre_curso", Curso);
+                String txtBoton = "Guardar";
+                ContextoEditarDocumento contexto = new ContextoEditarDocumento(txtBoton, idCurso, frm);
+                CtrlEditarDocumento ctrl = new CtrlEditarDocumento(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.ventanaEditarDocumento);
+            } else if (frm.JTable_HistorialCurso.getSelectedRow() != -1) {
+                String Curso = frm.JTable_HistorialCurso.getValueAt(
+                        frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
+                String idCurso = QueryFuctions.Capturar(
+                        "historial_curso", "idCurso", "idHistorial_Curso", Curso);
+                String txtBoton = "Guardar";
+                ContextoEditarDocumento contexto = new ContextoEditarDocumento(txtBoton, idCurso, frm);
+                CtrlEditarDocumento ctrl = new CtrlEditarDocumento(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.ventanaEditarDocumento);
+            }
+        }
+
+        if (e.getSource() == frm.item_ModificarRequerimiento) {
+            if (frm.jTable_Cursos.getSelectedRow() != -1 && frm.JTable_HistorialCurso.getSelectedRow() == -1) {
+                String Requerimiento = frm.JTable_requerimientos_curso.getValueAt(
+                        frm.JTable_requerimientos_curso.getSelectedRow(), 0).toString();
+                String txtBoton = "Actualizar";
+                ContextoEditarDocumento contexto = new ContextoEditarDocumento(txtBoton, Requerimiento, frm);
+                CtrlEditarDocumento ctrl = new CtrlEditarDocumento(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.ventanaEditarDocumento);
+            }
+        }
+
+        if (e.getSource() == frm.item_RequerimientosAsistente) {
+            String idHistorial = frm.JTable_HistorialCurso.getValueAt(
+                    frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
+            modRa.setIdHistorial(Integer.parseInt(idHistorial));
+            String asistente = frm.jTable_Asistentes_Curso.getValueAt(
+                    frm.jTable_Asistentes_Curso.getSelectedRow(), 1).toString();
+            String idasistente = QueryFuctions.Capturar(
+                    "asistentes_curso", "asistente_id", "nombre_asistente", asistente);
+            modRa.setIdAsistente(Integer.parseInt(idasistente));
+            String idCurso = QueryFuctions.Capturar(
+                    "historial_curso", "idcurso", "idHistorial_curso", idHistorial);
+            List<RequerimientosCurso> requisitos = modCRa.consultar(idCurso);
+
+            ContextoEditarRequerimientos contexto = new ContextoEditarRequerimientos(requisitos, modRa, frm);
+            CtrlEditarRequerimientos ctrl = new CtrlEditarRequerimientos(contexto);
+            ctrl.iniciar();
+            ViewTools.Centrar(frmA, contexto.ventanaEditarAvance);
+        }
     }
 
     @Override
@@ -277,6 +341,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                             "curso", "idCurso", "nombre_Curso", Curso));
                     frm.txt_curso_titulo.setText(Curso);
                     DesignTabla.designHistorialCurso(frm, idCurso);
+                    DesignTabla.designRequerimientosCurso(frm, String.valueOf(idCurso));
                 }
             }
         }
@@ -289,6 +354,10 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                             frm.JTable_HistorialCurso.getSelectedRow(), 0).toString());
                     DatosCurso(Curso);
                     DesignTabla.designAsistentesCurso(frm, Curso);
+                    String idCurso = QueryFuctions.Capturar(
+                            "historial_curso", "idCurso", "idHistorial_curso",
+                            String.valueOf(Curso));
+                    DesignTabla.designRequerimientosCurso(frm, idCurso);
                 }
             }
         }

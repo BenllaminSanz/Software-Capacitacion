@@ -10,11 +10,14 @@ import Querys.ConsultasArea;
 import Querys.ConsultasPuesto;
 import Querys.ConsultasTrabajador;
 import Model.Puesto;
+import Model.RequerimientosCurso;
 import Model.Trabajador;
 import Querys.ConsultasCurso;
 import Querys.ConsultasHistorialCurso;
+import Querys.ConsultasRequerimientosCurso;
 import Subviews.IFrmEditarArea;
 import Subviews.IFrmEditarCurso;
+import Subviews.IFrmEditarDocumento;
 import Subviews.IFrmEditarHistorialCurso;
 import Subviews.IFrmEditarPuesto;
 import Subviews.IFrmEditarTrabajador;
@@ -181,6 +184,32 @@ public class ButtonFunctions {
                     frm.dc_estimado.setDate(DateTools.StringtoDatePDF(mod.getFecha_estimada()));
                     frm.txt_asistentes.setText(String.valueOf(mod.getAsistentes_estimados()));
                     frm.txt_duracion.setText(String.valueOf(mod.getTiempo_estimado()));
+                }
+                break;
+        }
+    }
+
+    public static void TxtBtnRequerimiento(String texto, String folio, IFrmEditarDocumento frm, RequerimientosCurso mod, ConsultasRequerimientosCurso modC) {
+        switch (texto) {
+            case "Guardar":
+                frm.setTitle("Agregar requerimiento al Curso");
+                frm.btn_guardar.setText(texto);
+                QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_cursos);
+                frm.repaint();
+                break;
+
+            case "Actualizar":
+                frm.setTitle("Modificar requerimiento del Curso");
+                frm.btn_guardar.setText(texto);
+                QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_cursos);
+                mod.setIdRequerimiento(Integer.parseInt(folio));
+                if (modC.buscar(mod)) {
+                    String curso = QueryFuctions.Capturar("curso", "nombre_curso", "idCurso", 
+                            String.valueOf(mod.getIdCurso()));
+                    frm.cb_cursos.setSelectedItem(curso);
+                    frm.txt_requerimiento.setText(mod.getNombre_requerimiento());
+                    frm.txt_descripcion.setText(mod.getDescp_requerimiento());
+                    frm.txt_documento.setText(mod.getNombre_archivo());
                 }
                 break;
         }

@@ -473,7 +473,7 @@ public class DesignTabla {
     }
 
     public static void designAllHistorialCursos(IFrmCapacitaciones frm) {
-        TableHistorialCurso tableModel = new TableHistorialCurso(CargarTabla.cargarTablaHistorialCursos());
+        TableHistorialCursos tableModel = new TableHistorialCursos(CargarTabla.cargarTablaHistorialCursos());
         JTable table = frm.JTable_HistorialCurso;
         table.setModel(tableModel);
         // Alinear el texto del encabezado al centro
@@ -487,10 +487,7 @@ public class DesignTabla {
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setComponentPopupMenu(frm.PopMenu_HistorialCurso);
     }
-
-    public static void designAllHistorialCursoFiltro(IFrmCapacitaciones frm) {
-    }
-
+    
     public static void designHistorialCurso(IFrmCapacitaciones frm, int idCurso) {
         TableHistorialCurso tableModel = new TableHistorialCurso(CargarTabla.cargarTablaHistorialCurso(idCurso));
         JTable table = frm.JTable_HistorialCurso;
@@ -581,7 +578,7 @@ public class DesignTabla {
         });
         table.setComponentPopupMenu(frm.PopMenu_TrabajadorCapacitacion);
     }
-    
+
     public static void designAsistentesSupervisores(IFrmAsistenteCurso frm, String idHistorial) {
         TableAsistentesSupervisor tableModel = new TableAsistentesSupervisor(
                 CargarTabla.cargarTablaAsistentesCursoSupervisores(idHistorial));
@@ -612,7 +609,7 @@ public class DesignTabla {
             }
         });
     }
-    
+
     public static void designAsistentesSupervisoresB(IFrmAsistenteCurso frm, String idHistorial, String texto) {
         TableAsistentesSupervisor tableModel = new TableAsistentesSupervisor(
                 CargarTabla.buscarTablaAsistentesCursoSupervisores(idHistorial, texto));
@@ -626,6 +623,22 @@ public class DesignTabla {
                 setHorizontalAlignment(JLabel.CENTER);
             }
         });
+    }
+
+    public static void designRequerimientosCurso(IFrmCapacitaciones frm, String idCurso) {
+        TableRequerimientosCurso tableModel = new TableRequerimientosCurso(
+                CargarTabla.cargarTablaRequerimientosCurso(idCurso));
+        JTable table = frm.JTable_requerimientos_curso;
+        table.setModel(tableModel);
+        // Alinear el texto del encabezado al centro
+        JTableHeader header = table.getTableHeader();
+        header.setDefaultRenderer(new DefaultTableCellRenderer() {
+            {
+                setBackground(new Color(175, 196, 174));
+                setHorizontalAlignment(JLabel.CENTER);
+            }
+        });
+        table.setComponentPopupMenu(frm.PopMenu_RequerimientoCurso);
     }
 
     public static DefaultTableCellRenderer createTooltipRenderer() {

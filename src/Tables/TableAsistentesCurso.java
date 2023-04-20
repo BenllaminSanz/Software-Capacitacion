@@ -8,7 +8,7 @@ import javax.swing.table.AbstractTableModel;
 public class TableAsistentesCurso extends AbstractTableModel {
 
     private List<AsistenteCurso> TBR = new ArrayList<>();
-    private final String[] columnas = {"ID", "Nombre", "Rol", "Tipo", "Status"};
+    private final String[] columnas = {"ID", "Nombre", "Puesto", "Entrenamiento", "Status"};
 
     public TableAsistentesCurso(List<AsistenteCurso> tbr) {
         this.TBR = tbr;
