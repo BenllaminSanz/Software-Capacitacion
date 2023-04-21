@@ -574,7 +574,7 @@ public class CargarTabla {
         List<Puesto> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
 
-        int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area));
+        int idArea = Integer.parseInt(QueryFuctions.CapturaCondicional("area", "idArea", "nombre_Area", Area));
         String sql = "SELECT * FROM sistema_capacitacion.puesto WHERE area_idArea = ?";
 
         try {
@@ -1334,7 +1334,7 @@ public class CargarTabla {
                     //Folio del trabajador
                     ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
                     int idCer = Integer.parseInt(
-                            QueryFuctions.Capturar("certificado", "idcertificacion", "nombre_certificacion", nomCer));
+                            QueryFuctions.CapturaCondicional("certificado", "idcertificacion", "nombre_certificacion", nomCer));
                     ps.setInt(2, (int) idCer);
                     //Fecha de certificacion
                     Cell cell2 = fila.getCell(15);

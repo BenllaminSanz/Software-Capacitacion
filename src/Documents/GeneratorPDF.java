@@ -390,12 +390,12 @@ public class GeneratorPDF extends Conexion {
                 doc.add(new Paragraph("Fecha: " + FechaS));
                 doc.add(new Paragraph("\n"));
 
-                int idTurno = Integer.parseInt(QueryFuctions.Capturar("turno", "idTurno", "Nombre_Turno", mod.getNombre_Turno()));
+                int idTurno = Integer.parseInt(QueryFuctions.CapturaCondicional("turno", "idTurno", "Nombre_Turno", mod.getNombre_Turno()));
                 PreparedStatement psV = con.prepareStatement("SET @id_turno:=?");
                 psV.setInt(1, idTurno);
                 psV.executeUpdate();
 
-                int idArea = Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "Nombre_Area", mod.getNombre_Area()));
+                int idArea = Integer.parseInt(QueryFuctions.CapturaCondicional("area", "idArea", "Nombre_Area", mod.getNombre_Area()));
                 PreparedStatement psA = con.prepareStatement("SET @id_area:=?");
                 psA.setInt(1, idArea);
                 psA.executeUpdate();

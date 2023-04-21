@@ -102,33 +102,33 @@ public class CtrlLBUGeneral implements ActionListener {
             String turno = frm.cb_turno.getSelectedItem().toString();
 
             if (puesto.equals("Todos...") && turno.equals("Todos...")) {
-                mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setId_Area(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "area", "idArea", "Nombre_Area", area)));
 
                 DesignTabla.designLBUB(frm, mod, 1);
             } else if (puesto.equals("Todos...")) {
-                mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setId_Area(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "area", "idArea", "Nombre_Area", area)));
 
-                mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setId_Turno(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "turno", "idturno", "nombre_turno", turno)));
                 DesignTabla.designLBUB(frm, mod, 2);
             } else if (turno.equals("Todos...")) {
-                mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setId_Area(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "area", "idArea", "Nombre_Area", area)));
 
-                mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setId_Puesto(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
                 DesignTabla.designLBUB(frm, mod, 3);
             } else {
-                mod.setId_Area(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setId_Area(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "area", "idArea", "Nombre_Area", area)));
 
-                mod.setId_Turno(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setId_Turno(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "turno", "idturno", "nombre_turno", turno)));
 
-                mod.setId_Puesto(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setId_Puesto(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
                 DesignTabla.designLBUB(frm, mod, 4);
@@ -203,7 +203,7 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.cb_area.setSelectedItem("Todas las áreas...");
         frm.cb_puesto.removeAllItems();
         frm.cb_puesto.addItem("Todos...");
-        QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
+        QueryFuctions.LlenarComboBox("puesto", "Nombre_Puesto", frm.cb_puesto);
         frm.cb_turno.setSelectedItem("Todos...");
         DesignTabla.designLBU(frm, mod);
     }
@@ -264,9 +264,9 @@ public class CtrlLBUGeneral implements ActionListener {
         frm.cb_area.addItem("Todas las áreas...");
         frm.cb_puesto.addItem("Todos...");
         frm.cb_turno.addItem("Todos...");
-        QueryFuctions.Llenar("area", "Nombre_Area", frm.cb_area);
-        QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.cb_puesto);
-        QueryFuctions.Llenar("turno", "Nombre_Turno", frm.cb_turno);
+        QueryFuctions.LlenarComboBox("area", "Nombre_Area", frm.cb_area);
+        QueryFuctions.LlenarComboBox("puesto", "Nombre_Puesto", frm.cb_puesto);
+        QueryFuctions.LlenarComboBox("turno", "Nombre_Turno", frm.cb_turno);
         frm.lbName.setHorizontalAlignment(0);
         frm.lbPropuesto.setHorizontalAlignment(0);
         frm.lbDiferencia.setHorizontalAlignment(0);

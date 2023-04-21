@@ -88,7 +88,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             try {
                 String Area = frm.jTable_Areas.getValueAt(
                         frm.jTable_Areas.getSelectedRow(), 0).toString();
-                int folio = Integer.parseInt(QueryFuctions.Capturar("Area", "idArea", "Nombre_Area", Area));
+                int folio = Integer.parseInt(QueryFuctions.CapturaCondicional("Area", "idArea", "Nombre_Area", Area));
                 String txtBoton = "Actualizar";
                 ContextoEditarArea contexto = new ContextoEditarArea(txtBoton, folio, frm);
                 CtrlEditarArea ctrl = new CtrlEditarArea(contexto);
@@ -104,7 +104,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         if (e.getSource() == frm.ItemEliminarA) {
             String Area = frm.jTable_Areas.getValueAt(
                     frm.jTable_Areas.getSelectedRow(), 0).toString();
-            modA.setIdArea(Integer.parseInt(QueryFuctions.Capturar("area", "idArea", "Nombre_Area", Area)));
+            modA.setIdArea(Integer.parseInt(QueryFuctions.CapturaCondicional("area", "idArea", "Nombre_Area", Area)));
             //Llamada a la funcion de modificar enviando los datos guardados en la instacia
             int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Área?");
             if (option == JOptionPane.OK_OPTION) {
@@ -139,7 +139,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
             try {
                 String Puesto = frm.jTable_Puestos.getValueAt(
                         frm.jTable_Puestos.getSelectedRow(), 0).toString();
-                int folio = Integer.parseInt(QueryFuctions.Capturar("Puesto", "idPuesto", "Nombre_Puesto", Puesto));
+                int folio = Integer.parseInt(QueryFuctions.CapturaCondicional("Puesto", "idPuesto", "Nombre_Puesto", Puesto));
                 String txtBoton = "Actualizar";
                 ContextoEditarPuesto contexto = new ContextoEditarPuesto(txtBoton, folio, frm);
                 CtrlEditarPuesto ctrl = new CtrlEditarPuesto(contexto);
@@ -155,7 +155,7 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
         if (e.getSource() == frm.ItemEliminarP) {
             String Puesto = frm.jTable_Puestos.getValueAt(
                     frm.jTable_Puestos.getSelectedRow(), 0).toString();
-            modP.setIdPuesto(Integer.parseInt(QueryFuctions.Capturar("puesto", "idPuesto", "Nombre_Puesto", Puesto)));
+            modP.setIdPuesto(Integer.parseInt(QueryFuctions.CapturaCondicional("puesto", "idPuesto", "Nombre_Puesto", Puesto)));
             //Llamada a la funcion de modificar enviando los datos guardados en la instacia
             int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja esta Área?");
             if (option == JOptionPane.OK_OPTION) {
@@ -187,8 +187,8 @@ public class CtrlAreasPuestos implements ActionListener, ListSelectionListener {
                 && frm.jTable_Areas.getSelectedRow() < frm.jTable_Areas.getRowCount()) {
             String Area = frm.jTable_Areas.getValueAt(
                     frm.jTable_Areas.getSelectedRow(), 0).toString();
-            String idArea = QueryFuctions.Capturar("area", "idArea", "nombre_Area", Area);
-            frm.txt_descArea.setText(QueryFuctions.Capturar(
+            String idArea = QueryFuctions.CapturaCondicional("area", "idArea", "nombre_Area", Area);
+            frm.txt_descArea.setText(QueryFuctions.CapturaCondicional(
                     "area", "descripcion", "idArea", idArea));
             DesignTabla.designPuestosArea(frm, Integer.parseInt(idArea));
         }

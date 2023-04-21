@@ -90,7 +90,7 @@ public class DesignTabla {
             }
         });
 
-//         Asignar el renderer personalizado a todas las columnas
+        //Asignar el renderer personalizado a todas las columnas
         for (int i = 0; i < table.getColumnModel().getColumnCount(); i++) {
             TableColumn column = table.getColumnModel().getColumn(i);
             column.setCellRenderer(Ttbr.getStatusRenderer());
@@ -484,11 +484,17 @@ public class DesignTabla {
                 setHorizontalAlignment(JLabel.CENTER);
             }
         });
+
+        TableColumnModel colum = table.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(20);
+        colum.getColumn(1).setPreferredWidth(150);
+        colum.getColumn(1).setCellRenderer(createTooltipRenderer());
+
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setComponentPopupMenu(frm.PopMenu_HistorialCurso);
     }
-    
-      public static void designAllHistorialCursosB(String fecha_inicio, IFrmCapacitaciones frm) {
+
+    public static void designAllHistorialCursosB(String fecha_inicio, IFrmCapacitaciones frm) {
         TableHistorialCursos tableModel = new TableHistorialCursos(CargarTabla.buscarTablaHistorialCursos(fecha_inicio));
         JTable table = frm.JTable_HistorialCurso;
         table.setModel(tableModel);
@@ -500,10 +506,14 @@ public class DesignTabla {
                 setHorizontalAlignment(JLabel.CENTER);
             }
         });
+
+        TableColumnModel colum = table.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(20);
+
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setComponentPopupMenu(frm.PopMenu_HistorialCurso);
     }
-    
+
     public static void designHistorialCurso(IFrmCapacitaciones frm, int idCurso) {
         TableHistorialCurso tableModel = new TableHistorialCurso(CargarTabla.cargarTablaHistorialCurso(idCurso));
         JTable table = frm.JTable_HistorialCurso;
@@ -516,6 +526,9 @@ public class DesignTabla {
                 setHorizontalAlignment(JLabel.CENTER);
             }
         });
+
+        TableColumnModel colum = table.getColumnModel();
+        colum.getColumn(0).setPreferredWidth(20);
         table.setEnabled(true);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.setComponentPopupMenu(frm.PopMenu_HistorialCurso);

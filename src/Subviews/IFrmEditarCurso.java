@@ -25,7 +25,7 @@ public class IFrmEditarCurso extends javax.swing.JInternalFrame {
         jLabel2 = new javax.swing.JLabel();
         cb_tipoCurso = new javax.swing.JComboBox<>();
         btn_agregarCurso = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btn_cancelar = new javax.swing.JButton();
 
         setClosable(true);
 
@@ -33,7 +33,7 @@ public class IFrmEditarCurso extends javax.swing.JInternalFrame {
 
         jLabel2.setText("Tipo de Curso:");
 
-        jButton2.setText("Cancelar");
+        btn_cancelar.setText("Cancelar");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -55,7 +55,7 @@ public class IFrmEditarCurso extends javax.swing.JInternalFrame {
                         .addGap(104, 104, 104)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btn_agregarCurso, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE))
+                            .addComponent(btn_cancelar, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE))
                         .addGap(0, 124, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -73,7 +73,7 @@ public class IFrmEditarCurso extends javax.swing.JInternalFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btn_agregarCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2)
+                .addComponent(btn_cancelar)
                 .addContainerGap(21, Short.MAX_VALUE))
         );
 
@@ -83,8 +83,8 @@ public class IFrmEditarCurso extends javax.swing.JInternalFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JButton btn_agregarCurso;
+    public javax.swing.JButton btn_cancelar;
     public javax.swing.JComboBox<String> cb_tipoCurso;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     public javax.swing.JTextField txt_nombreCurso;

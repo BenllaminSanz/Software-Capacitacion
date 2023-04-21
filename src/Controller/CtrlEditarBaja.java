@@ -59,13 +59,13 @@ public class CtrlEditarBaja implements ActionListener {
             String fecha = ((JTextField) frm.dt_Ingreso.getDateEditor().getUiComponent()).getText();
             mod.setFecha_Antiguedad(fecha);
             String area = frm.txt_area.getSelectedItem().toString();
-            mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+            mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "area", "idArea", "Nombre_Area", area)));
             String turno = frm.txt_turno.getSelectedItem().toString();
-            mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+            mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "turno", "idturno", "nombre_turno", turno)));
             String puesto = frm.txt_puesto.getSelectedItem().toString();
-            mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+            mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "puesto", "idPuesto", "Nombre_Puesto", puesto)));
             mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
             String fecha1 = ((JTextField) frm.dt_Cumpleaños1.getDateEditor().getUiComponent()).getText();
@@ -104,14 +104,14 @@ public class CtrlEditarBaja implements ActionListener {
             frm.txt_RFC.setText(mod.getRFC_Trabajador());
             frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
             frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
-            QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
+            QueryFuctions.LlenarComboBox("area", "Nombre_Area", frm.txt_area);
             frm.txt_area.setSelectedIndex(mod.getÁrea_Trabajador() - 1);
-            QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
-            String idx1 = QueryFuctions.CapturarAnidado(
+            QueryFuctions.LlenarComboBox("puesto", "Nombre_Puesto", frm.txt_puesto);
+            String idx1 = QueryFuctions.CapturaCondicionalAnidado(
                     "puesto", "area", "area_idArea", "idArea", "Nombre_Puesto",
                     "idPuesto", String.valueOf(mod.getPuesto_Trabajador()));
             frm.txt_puesto.setSelectedItem(idx1);
-            QueryFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
+            QueryFuctions.LlenarComboBox("turno", "nombre_turno", frm.txt_turno);
             frm.txt_turno.setSelectedIndex(mod.getTurno_Trabajador() - 1);
             frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
             frm.dt_Cumpleaños1.setDate(DateTools.StringtoDatePDF(mod.getFecha_Cumpleaños()));

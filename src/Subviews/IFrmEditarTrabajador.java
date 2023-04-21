@@ -6,14 +6,14 @@ import java.awt.event.ItemEvent;
 import javax.swing.ImageIcon;
 
 public class IFrmEditarTrabajador extends javax.swing.JInternalFrame {
-    
+
     ImageIcon icon = new ImageIcon(ClassLoader.getSystemResource("Images/IconParkdale.png"));
 
     public IFrmEditarTrabajador() {
         initComponents();
         this.setFrameIcon(icon);
     }
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -299,11 +299,16 @@ public class IFrmEditarTrabajador extends javax.swing.JInternalFrame {
 
     private void txt_areaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_txt_areaItemStateChanged
         if (evt.getStateChange() == ItemEvent.SELECTED) {
-            if (txt_area.getSelectedIndex()>=0) {
-                String idx = QueryFuctions.Capturar("area", "idArea",
-                    "Nombre_Area", txt_area.getSelectedItem().toString());
-                QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
-                    idx, "Nombre_Puesto", txt_puesto);
+            if (txt_area.getSelectedIndex() == 0) {
+                txt_puesto.removeAllItems();
+                txt_puesto.addItem("Seleccionar Puesto...");
+                QueryFuctions.LlenarComboBox("puesto", "nombre_puesto", txt_puesto);
+            } else {
+                String idx = QueryFuctions.CapturaCondicional("area", "idArea",
+                        "Nombre_Area", txt_area.getSelectedItem().toString());
+                txt_puesto.removeAllItems();
+                QueryFuctions.LlenarComboBoxAnidado("puesto", "area", "area_idArea", "idArea",
+                        idx, "Nombre_Puesto", txt_puesto);
             }
         }
     }//GEN-LAST:event_txt_areaItemStateChanged
@@ -331,7 +336,7 @@ public class IFrmEditarTrabajador extends javax.swing.JInternalFrame {
         }
     }//GEN-LAST:event_txt_FolioKeyTyped
 
-    
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JButton btn_cancelar;
     public javax.swing.JButton btn_guardar;

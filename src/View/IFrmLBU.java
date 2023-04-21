@@ -481,9 +481,9 @@ public class IFrmLBU extends javax.swing.JInternalFrame {
             if (cb_area.getSelectedIndex() > 0) {
                 cb_puesto.removeAllItems();
                 cb_puesto.addItem("Todos...");
-                String idx = QueryFuctions.Capturar("area", "idArea",
+                String idx = QueryFuctions.CapturaCondicional("area", "idArea",
                         "Nombre_Area", cb_area.getSelectedItem().toString());
-                QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
+                QueryFuctions.LlenarComboBoxAnidado("puesto", "area", "area_idArea", "idArea",
                         idx, "Nombre_Puesto", cb_puesto);
             }
         }

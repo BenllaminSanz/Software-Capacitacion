@@ -22,6 +22,7 @@ import Tables.DesignTabla;
 import View.FrmAdministrador;
 import View.IFrmCapacitaciones;
 import com.toedter.calendar.JDateChooser;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
@@ -31,7 +32,9 @@ import java.awt.event.KeyListener;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
@@ -81,14 +84,17 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
         this.frm.item_EliminarRequerimiento.addActionListener(this);
         this.frm.item_RequerimientosAsistente.addActionListener(this);
         this.frm.btn_filtrarhistorial.addActionListener(this);
+        this.frm.AgregarRegistro.addActionListener(this);
+        this.frm.AgregarRequerimiento.addActionListener(this);
     }
 
     public void iniciar() {
         setPlaceholderText();
         frm.txt_curso_titulo.setText("Todos los cursos impartidos");
         DesignTabla.designAllHistorialCursos(frm);
+        frm.txt_total.setText("No.Cursos: " + QueryFuctions.CapturaSimple("historial_curso", "COUNT(*)"));
         frm.cb_tipo_curso.addItem("Todos los cursos");
-        QueryFuctions.Llenar("tipo_curso", "nombre_tipo", frm.cb_tipo_curso);
+        QueryFuctions.LlenarComboBox("tipo_curso", "nombre_tipo", frm.cb_tipo_curso);
     }
 
     @Override
@@ -120,39 +126,62 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
             modCr.setNombre_Curso(curso);
             int option = JOptionPane.showConfirmDialog(null,
                     "¿Seguro de dar de baja este Curso?"
-                    + "\n Esto eliminara permanentemente los registros asociados al curso");
+                    + "\n Esto eliminara permanentemente los registros asociados al curso",
+                    "Eliminar Curso", JOptionPane.OK_CANCEL_OPTION);
             if (option == JOptionPane.OK_OPTION) {
                 if (modCCr.eliminar(modCr)) {
-                    JOptionPane.showMessageDialog(null, "Baja de Curso realizada");
+                    JOptionPane.showMessageDialog(null, "Baja de Curso realizada con exito");
                     DesignTabla.designCursos(frm);
                 }
             }
         }
 
-        List<Object> validSourcesAgregarHistorial = Arrays.asList(frm.btn_agregarCursoH, frm.item_AgregarHistorialCurso);
+        List<Object> validSourcesAgregarHistorial = Arrays.asList(
+                frm.AgregarRegistro, frm.btn_agregarCursoH, frm.item_AgregarHistorialCurso);
         if (validSourcesAgregarHistorial.contains(e.getSource())) {
-            String txtBoton = "Guardar";
-            ContextoEditarHistorialCurso contexto = new ContextoEditarHistorialCurso(null, txtBoton, frm);
-            CtrlEditarHistorialCurso ctrl = new CtrlEditarHistorialCurso(contexto);
-            ctrl.iniciar();
-            ViewTools.Centrar(frmA, contexto.ventanaEditarHistorialCurso);
+            int selectedRow = frm.jTable_Cursos.getSelectedRow();
+            if (selectedRow == -1) {
+                String txtBoton = "Guardar";
+                ContextoEditarHistorialCurso contexto = new ContextoEditarHistorialCurso(null, null, txtBoton, frm);
+                CtrlEditarHistorialCurso ctrl = new CtrlEditarHistorialCurso(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.ventanaEditarHistorialCurso);
+            } else {
+                String Curso = frm.jTable_Cursos.getValueAt(frm.jTable_Cursos.getSelectedRow(), 0).toString();
+                String txtBoton = "Guardar";
+                ContextoEditarHistorialCurso contexto = new ContextoEditarHistorialCurso(Curso, null, txtBoton, frm);
+                CtrlEditarHistorialCurso ctrl = new CtrlEditarHistorialCurso(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.ventanaEditarHistorialCurso);
+            }
         }
 
         if (e.getSource() == frm.item_ModificarHistorialCurso) {
             String historial = frm.JTable_HistorialCurso.getValueAt(
                     frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
-            String txtBoton = "Actualizar";
-            ContextoEditarHistorialCurso contexto = new ContextoEditarHistorialCurso(historial, txtBoton, frm);
-            CtrlEditarHistorialCurso ctrl = new CtrlEditarHistorialCurso(contexto);
-            ctrl.iniciar();
-            ViewTools.Centrar(frmA, contexto.ventanaEditarHistorialCurso);
+            int selectedRow = frm.jTable_Cursos.getSelectedRow();
+            if (selectedRow == -1) {
+                String txtBoton = "Actualizar";
+                ContextoEditarHistorialCurso contexto = new ContextoEditarHistorialCurso(null, historial, txtBoton, frm);
+                CtrlEditarHistorialCurso ctrl = new CtrlEditarHistorialCurso(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.ventanaEditarHistorialCurso);
+            } else {
+                String Curso = frm.jTable_Cursos.getValueAt(frm.jTable_Cursos.getSelectedRow(), 0).toString();
+                String txtBoton = "Actualizar";
+                ContextoEditarHistorialCurso contexto = new ContextoEditarHistorialCurso(Curso, null, txtBoton, frm);
+                CtrlEditarHistorialCurso ctrl = new CtrlEditarHistorialCurso(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.ventanaEditarHistorialCurso);
+            }
         }
 
         if (e.getSource() == frm.item_EliminarHistorialCurso) {
             String historial = frm.JTable_HistorialCurso.getValueAt(
                     frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
 
-            int option = JOptionPane.showConfirmDialog(null, "¿Seguro de dar de baja este registro del Curso?");
+            int option = JOptionPane.showConfirmDialog(null,
+                    "¿Seguro de dar de baja este registro del Curso?");
             if (option == JOptionPane.OK_OPTION) {
                 if (modCH.eliminar(historial)) {
                     DesignTabla.designAllHistorialCursos(frm);
@@ -174,7 +203,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
         if (e.getSource() == frm.btn_AgrTrabajador) {
             String idHistorial = frm.JTable_HistorialCurso.getValueAt(
                     frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
-            String idCurso = QueryFuctions.Capturar(
+            String idCurso = QueryFuctions.CapturaCondicional(
                     "historial_curso", "idCurso", "idHistorial_curso", idHistorial);
             ContextoAgregarAsistentes contexto = new ContextoAgregarAsistentes(
                     idCurso, idHistorial, frm);
@@ -190,7 +219,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
             String asistente = frm.jTable_Asistentes_Curso.getValueAt(
                     frm.jTable_Asistentes_Curso.getSelectedRow(), 1).toString();
 
-            String idasistente = QueryFuctions.Capturar(
+            String idasistente = QueryFuctions.CapturaCondicional(
                     "asistentes_curso", "asistente_id", "nombre_asistente", asistente);
 
             if (modCAc.eliminar(idHistorial, asistente, idasistente)) {
@@ -203,10 +232,9 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
         if (e.getSource() == frm.item_ConcluirCurso) {
             int Curso = Integer.parseInt(frm.JTable_HistorialCurso.getValueAt(
                     frm.JTable_HistorialCurso.getSelectedRow(), 0).toString());
-            String estado = QueryFuctions.Capturar(
+            String estado = QueryFuctions.CapturaCondicional(
                     "historial_curso", "estado_curso",
                     "idHistorial_Curso", String.valueOf(Curso));
-            System.out.println(estado);
             if (estado.equals("Concluido")) {
                 int option = JOptionPane.showConfirmDialog(null,
                         "Se restuarara como Activo el Curso seleccionado",
@@ -220,67 +248,78 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
             } else {
                 // Crear el DateChooser
                 JDateChooser dateChooser = new JDateChooser();
-                // Mostrar el JOptionPane con el DateChooser
-                int option = JOptionPane.showOptionDialog(null, dateChooser,
-                        "Ingresa la fehca de conclusión del curso:", JOptionPane.OK_CANCEL_OPTION,
+
+                // Crear un panel para el DateChooser y etiqueta descriptiva
+                JPanel panel = new JPanel(new GridLayout(0, 1));
+                panel.add(new JLabel("Seleccione la fecha de conclusión del curso:"));
+                panel.add(dateChooser);
+
+                // Mostrar el JOptionPane con el panel y botones personalizados
+                int option = JOptionPane.showOptionDialog(frm, panel,
+                        "Concluir Curso", JOptionPane.OK_CANCEL_OPTION,
                         JOptionPane.QUESTION_MESSAGE, null, null, null);
 
                 // Obtener la fecha seleccionada si se presionó el botón "OK"
                 if (option == JOptionPane.OK_OPTION) {
+                    System.out.println("Hola: " + dateChooser.getDate());
                     modH.setIdHistorialCurso(Curso);
                     Date selectedDate = dateChooser.getDate();
                     String fecha_cierre = DateTools.MySQLtoString(selectedDate);
                     modH.setFecha_cierre(fecha_cierre);
                     if (modCH.concluir(modH)) {
-                        JOptionPane.showMessageDialog(frm, "Curso Concluido");
-                        DesignTabla.designAllHistorialCursos(frm);
+                        JOptionPane.showMessageDialog(frm, "Curso concluido");
                     }
                 }
             }
         }
 
-        if (e.getSource() == frm.btn_requerimientos) {
-            if (frm.jTable_Cursos.getSelectedRow() != -1 && frm.JTable_HistorialCurso.getSelectedRow() == -1) {
+        List<Object> validSourcesAgregarRequerimiento = Arrays.asList(frm.btn_requerimientos, frm.AgregarRequerimiento, frm.item_AgregarRequerimiento);
+        if (validSourcesAgregarRequerimiento.contains(e.getSource())) {
+            int selectedRow = frm.jTable_Cursos.getSelectedRow();
+            if (selectedRow > 0) {
                 String Curso = frm.jTable_Cursos.getValueAt(
                         frm.jTable_Cursos.getSelectedRow(), 0).toString();
-                String idCurso = QueryFuctions.Capturar(
-                        "curso", "idCurso", "nombre_curso", Curso);
                 String txtBoton = "Guardar";
-                ContextoEditarDocumento contexto = new ContextoEditarDocumento(txtBoton, idCurso, frm);
-                CtrlEditarDocumento ctrl = new CtrlEditarDocumento(contexto);
+                ContextoEditarDocumento contexto = new ContextoEditarDocumento(Curso, txtBoton, null, frm);
+                CtrlEditarRequerimiento ctrl = new CtrlEditarRequerimiento(contexto);
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.ventanaEditarDocumento);
-            } else if (frm.JTable_HistorialCurso.getSelectedRow() != -1) {
-                String Curso = frm.JTable_HistorialCurso.getValueAt(
-                        frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
-                String idCurso = QueryFuctions.Capturar(
-                        "historial_curso", "idCurso", "idHistorial_Curso", Curso);
+            } else {
                 String txtBoton = "Guardar";
-                ContextoEditarDocumento contexto = new ContextoEditarDocumento(txtBoton, idCurso, frm);
-                CtrlEditarDocumento ctrl = new CtrlEditarDocumento(contexto);
+                ContextoEditarDocumento contexto = new ContextoEditarDocumento(null, txtBoton, null, frm);
+                CtrlEditarRequerimiento ctrl = new CtrlEditarRequerimiento(contexto);
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.ventanaEditarDocumento);
             }
         }
 
         if (e.getSource() == frm.item_ModificarRequerimiento) {
-            if (frm.jTable_Cursos.getSelectedRow() != -1 && frm.JTable_HistorialCurso.getSelectedRow() == -1) {
+            int selectedRow = frm.JTable_requerimientos_curso.getSelectedRow();
+            if (selectedRow > 0) {
+                String Curso = frm.jTable_Cursos.getValueAt(
+                        frm.jTable_Cursos.getSelectedRow(), 0).toString();
                 String Requerimiento = frm.JTable_requerimientos_curso.getValueAt(
                         frm.JTable_requerimientos_curso.getSelectedRow(), 0).toString();
+
                 String txtBoton = "Actualizar";
-                ContextoEditarDocumento contexto = new ContextoEditarDocumento(txtBoton, Requerimiento, frm);
-                CtrlEditarDocumento ctrl = new CtrlEditarDocumento(contexto);
+                ContextoEditarDocumento contexto
+                        = new ContextoEditarDocumento(Curso, txtBoton, Requerimiento, frm);
+                CtrlEditarRequerimiento ctrl = new CtrlEditarRequerimiento(contexto);
                 ctrl.iniciar();
                 ViewTools.Centrar(frmA, contexto.ventanaEditarDocumento);
             }
         }
-        
-        if(e.getSource() == frm.item_EliminarRequerimiento){
-            modRa.setIdRequerimiento(Integer.parseInt(
-            frm.JTable_requerimientos_curso.getValueAt(
-                    frm.JTable_requerimientos_curso.getSelectedRow(), 0).toString()));
-            if(modCRa.eliminar(modRa)){
-                 JOptionPane.showMessageDialog(frm, "Requerimiento eliminado");
+
+        if (e.getSource() == frm.item_EliminarRequerimiento) {
+            String idRequerimiento = frm.JTable_requerimientos_curso.getValueAt(
+                    frm.JTable_requerimientos_curso.getSelectedRow(), 0).toString();
+            modRa.setIdRequerimiento(Integer.parseInt(idRequerimiento));
+            if (modCRa.eliminar(modRa)) {
+                JOptionPane.showMessageDialog(frm, "Requerimiento eliminado");
+                String idCurso = QueryFuctions.CapturaCondicional(
+                        "requerimientos", "curso_idcurso", "idRequerimientos", idRequerimiento);
+                System.out.print(idCurso);
+                DesignTabla.designRequerimientosCurso(frm, idCurso);
             }
         }
 
@@ -290,25 +329,25 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
             modRa.setIdHistorial(Integer.parseInt(idHistorial));
             String asistente = frm.jTable_Asistentes_Curso.getValueAt(
                     frm.jTable_Asistentes_Curso.getSelectedRow(), 1).toString();
-            String idasistente = QueryFuctions.Capturar(
+            String idasistente = QueryFuctions.CapturaCondicional(
                     "asistentes_curso", "idAsistentes_curso", "nombre_asistente", asistente);
             modRa.setIdAsistente(Integer.parseInt(idasistente));
-            String idCurso = QueryFuctions.Capturar(
+            String idCurso = QueryFuctions.CapturaCondicional(
                     "historial_curso", "idcurso", "idHistorial_curso", idHistorial);
-            
+
             List<RequerimientosCurso> requisitos = modCRa.consultar(idCurso);
-            if(!requisitos.isEmpty()){
-            ContextoEditarRequerimientos contexto = new ContextoEditarRequerimientos(requisitos, modRa, frm);
-            CtrlEditarRequerimientos ctrl = new CtrlEditarRequerimientos(contexto);
-            ctrl.iniciar();
-            ViewTools.Centrar(frmA, contexto.ventanaEditarAvance);
+            if (!requisitos.isEmpty()) {
+                ContextoEditarRequerimientos contexto = new ContextoEditarRequerimientos(requisitos, modRa, frm);
+                CtrlEditarRequerimientos ctrl = new CtrlEditarRequerimientos(contexto);
+                ctrl.iniciar();
+                ViewTools.Centrar(frmA, contexto.ventanaEditarAvance);
             }
         }
-        
-        if(e.getSource()== frm.btn_filtrarhistorial){
+
+        if (e.getSource() == frm.btn_filtrarhistorial) {
             String fecha_inicio = ((JTextField) frm.jDateChooser1.getDateEditor().getUiComponent()).getText();
-            if(!fecha_inicio.isEmpty()){
-            DesignTabla.designAllHistorialCursosB(fecha_inicio, frm);
+            if (!fecha_inicio.isEmpty()) {
+                DesignTabla.designAllHistorialCursosB(fecha_inicio, frm);
             }
         }
     }
@@ -332,7 +371,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                     "Todos los cursos")) {
                 DesignTabla.designCursos(frm);
             } else {
-                String idTipo = QueryFuctions.Capturar(
+                String idTipo = QueryFuctions.CapturaCondicional(
                         "tipo_curso", "idTipo_curso", "nombre_tipo",
                         frm.cb_tipo_curso.getSelectedItem().toString());
                 System.out.println(idTipo);
@@ -362,9 +401,12 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                         && frm.jTable_Cursos.getSelectedRow() < frm.jTable_Cursos.getRowCount()) {
                     String Curso = frm.jTable_Cursos.getValueAt(
                             frm.jTable_Cursos.getSelectedRow(), 0).toString();
-                    int idCurso = Integer.parseInt(QueryFuctions.Capturar(
+                    int idCurso = Integer.parseInt(QueryFuctions.CapturaCondicional(
                             "curso", "idCurso", "nombre_Curso", Curso));
                     frm.txt_curso_titulo.setText(Curso);
+                    frm.txt_total.setText("No.Cursos: " + QueryFuctions.CapturaCondicional(
+                            "historial_curso", "COUNT(*)", "idCurso",
+                            String.valueOf(idCurso)));
                     DesignTabla.designHistorialCurso(frm, idCurso);
                     DesignTabla.designRequerimientosCurso(frm, String.valueOf(idCurso));
                     DesignTabla.designAsistentesCurso(frm, 0);
@@ -380,7 +422,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                             frm.JTable_HistorialCurso.getSelectedRow(), 0).toString());
                     DatosCurso(Curso);
                     DesignTabla.designAsistentesCurso(frm, Curso);
-                    String idCurso = QueryFuctions.Capturar(
+                    String idCurso = QueryFuctions.CapturaCondicional(
                             "historial_curso", "idCurso", "idHistorial_curso",
                             String.valueOf(Curso));
                     DesignTabla.designRequerimientosCurso(frm, idCurso);
@@ -392,22 +434,22 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
     private void DatosCurso(int Curso) {
         frm.txt_esperado.setText(
                 "Asistencia Esperada: "
-                + QueryFuctions.Capturar(
+                + QueryFuctions.CapturaCondicional(
                         "historial_curso", "asistentes_esperados",
                         "idHistorial_Curso", String.valueOf(Curso)));
         frm.txt_asistencia.setText(
                 "Asistencia Actual: "
-                + QueryFuctions.Capturar(
+                + QueryFuctions.CapturaCondicional(
                         "historial_curso", "num_asistentes",
                         "idHistorial_Curso", String.valueOf(Curso)));
         frm.txt_esperado1.setText(
                 "Duración del Curso: "
-                + QueryFuctions.Capturar(
+                + QueryFuctions.CapturaCondicional(
                         "historial_curso", "duracion_curso",
                         "idHistorial_Curso", String.valueOf(Curso)));
         frm.txt_asistencia1.setText(
                 "Tiempo total por persona: "
-                + QueryFuctions.Capturar(
+                + QueryFuctions.CapturaCondicional(
                         "historial_curso", "horas_asistentes",
                         "idHistorial_Curso", String.valueOf(Curso)));
     }

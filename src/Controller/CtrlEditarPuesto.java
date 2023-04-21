@@ -62,7 +62,7 @@ public class CtrlEditarPuesto implements ActionListener {
             mod.setPropuesto_Trabajadores(Integer.parseInt(frm.txt_totaltbr.getText()));
             mod.setPropuesto_Turno(Integer.parseInt(frm.txt_totalturno_tbr.getText()));
             String area = frm.cb_AreaPuesto.getSelectedItem().toString();
-            mod.setArea_idArea(Integer.parseInt(QueryFuctions.Capturar(
+            mod.setArea_idArea(Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "area", "idArea", "Nombre_Area", area)));
 
             //Llamada a la funcion de modificar enviando los datos guardados en la instacia
@@ -86,7 +86,7 @@ public class CtrlEditarPuesto implements ActionListener {
                 mod.setPropuesto_Trabajadores(Integer.parseInt(frm.txt_totaltbr.getText()));
                 mod.setPropuesto_Turno(Integer.parseInt(frm.txt_totalturno_tbr.getText()));
                 String area = frm.cb_AreaPuesto.getSelectedItem().toString();
-                mod.setArea_idArea(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setArea_idArea(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "area", "idArea", "Nombre_Area", area)));
 
                 //Llamada a la funcion de modificar enviando los datos guardados en la instacia

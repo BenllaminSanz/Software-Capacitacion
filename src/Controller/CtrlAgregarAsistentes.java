@@ -79,7 +79,7 @@ public class CtrlAgregarAsistentes implements ActionListener, KeyListener {
             for (int i = 0; i < selectedRows.length; i++) {
                 AsistenteCurso ac = new AsistenteCurso();
                 String nombreSupervisor = frm.jTable_Trabajadores1.getValueAt(selectedRows[i], 0).toString();
-                String idSupervisor = QueryFuctions.Capturar(
+                String idSupervisor = QueryFuctions.CapturaCondicional(
                         "supervisor", "idSupervisor", "nombre_supervisor", nombreSupervisor);
                 ac.setId(idSupervisor);
                 ac.setNombre(frm.jTable_Trabajadores1.getValueAt(selectedRows[i], 0).toString());

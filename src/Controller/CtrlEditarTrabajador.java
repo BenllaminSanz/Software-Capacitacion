@@ -61,15 +61,15 @@ public class CtrlEditarTrabajador implements ActionListener {
                 mod.setFecha_Antiguedad(fecha);
 
                 String area = frm.txt_area.getSelectedItem().toString();
-                mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "area", "idArea", "Nombre_Area", area)));
 
                 String turno = frm.txt_turno.getSelectedItem().toString();
-                mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "turno", "idturno", "nombre_turno", turno)));
 
                 String puesto = frm.txt_puesto.getSelectedItem().toString();
-                mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+                mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "puesto", "idPuesto", "Nombre_Puesto", puesto)));
 
                 mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
@@ -115,13 +115,13 @@ public class CtrlEditarTrabajador implements ActionListener {
             String fecha = ((JTextField) frm.dt_Ingreso.getDateEditor().getUiComponent()).getText();
             mod.setFecha_Antiguedad(fecha);
             String area = frm.txt_area.getSelectedItem().toString();
-            mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+            mod.setÁrea_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "area", "idArea", "Nombre_Area", area)));
             String turno = frm.txt_turno.getSelectedItem().toString();
-            mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+            mod.setTurno_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "turno", "idturno", "nombre_turno", turno)));
             String puesto = frm.txt_puesto.getSelectedItem().toString();
-            mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.Capturar(
+            mod.setPuesto_Trabajador(Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "puesto", "idPuesto", "Nombre_Puesto", puesto)));
             mod.setSalarioDiario_Trabajador(Double.valueOf(frm.txt_salario.getText()));
             String fecha1 = ((JTextField) frm.dt_Cumpleaños.getDateEditor().getUiComponent()).getText();

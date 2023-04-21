@@ -324,7 +324,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         if (e.getSource() == frmTrabajador.btn_guardar_sup) {
             if (frmTrabajador.btn_guardar_sup.getText().equals("Guardar")) {
                 modSupervisor.setNombre_supervisor(frmTrabajador.txt_NombreSupervisor.getText());
-                String idArea = QueryFuctions.Capturar("area", "idArea", "nombre_Area",
+                String idArea = QueryFuctions.CapturaCondicional("area", "idArea", "nombre_Area",
                         frmTrabajador.cb_Area.getSelectedItem().toString());
                 modSupervisor.setArea_idarea(Integer.parseInt(idArea));
                 obtenerTurnosSeleccionados();
@@ -334,7 +334,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
                 }
             } else if (frmTrabajador.btn_guardar_sup.getText().equals("Actualizar")) {
                 modSupervisor.setNombre_supervisor(frmTrabajador.txt_NombreSupervisor.getText());
-                String idArea = QueryFuctions.Capturar("area", "idArea", "nombre_Area",
+                String idArea = QueryFuctions.CapturaCondicional("area", "idArea", "nombre_Area",
                         frmTrabajador.cb_Area.getSelectedItem().toString());
                 modSupervisor.setArea_idarea(Integer.parseInt(idArea));
                 modSupervisor.setPropuesto_trabajadores(Integer.parseInt(frmTrabajador.txt_Propuesto.getText()));
@@ -377,7 +377,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         }
 
         if (e.getSource() == frmTrabajador.btn1) {
-            int cont = Integer.parseInt(QueryFuctions.Capturar(
+            int cont = Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "trabajador", "count(*)", "status_trabajador", "Incapacidad"));
             if (cont > 0) {
                 DesignTabla.designTrabajadorBStatus(frmTrabajador, "Incapacidad");
@@ -385,7 +385,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         }
 
         if (e.getSource() == frmTrabajador.btn2) {
-            int cont = Integer.parseInt(QueryFuctions.Capturar(
+            int cont = Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "trabajador", "count(*)", "status_trabajador", "Baja Tentativa"));
             if (cont > 0) {
                 DesignTabla.designTrabajadorBStatus(frmTrabajador, "Baja tentativa");
@@ -393,7 +393,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         }
 
         if (e.getSource() == frmTrabajador.btn_incapacidad3) {
-            int cont = Integer.parseInt(QueryFuctions.Capturar(
+            int cont = Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "trabajador", "count(*)", "status_trabajador", "Maternidad"));
             if (cont > 0) {
                 DesignTabla.designTrabajadorBStatus(frmTrabajador, "Maternidad");
@@ -401,14 +401,14 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         }
 
         if (e.getSource() == frmTrabajador.btn_incapacidad4) {
-            int cont = Integer.parseInt(QueryFuctions.Capturar(
+            int cont = Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "trabajador", "count(*)", "status_trabajador", "Lactancia"));
             if (cont > 0) {
                 DesignTabla.designTrabajadorBStatus(frmTrabajador, "Lactancia");
             }
         }
         if (e.getSource() == frmTrabajador.btn_incapacidad5) {
-            int cont = Integer.parseInt(QueryFuctions.Capturar(
+            int cont = Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "trabajador", "count(*)", "status_trabajador", "Promoción"));
             if (cont > 0) {
                 DesignTabla.designTrabajadorBStatus(frmTrabajador, "Promoción");
@@ -416,7 +416,7 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         }
 
         if (e.getSource() == frmTrabajador.btn_incapacidad6) {
-            int cont = Integer.parseInt(QueryFuctions.Capturar(
+            int cont = Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "trabajador", "count(*)", "status_trabajador", "No listado"));
             if (cont > 0) {
                 DesignTabla.designTrabajadorBStatus(frmTrabajador, "No listado");
@@ -546,23 +546,23 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
     public void actualizarVistaTrabajador() {
         frmTrabajador.txt_total.setText(String.valueOf(conTrabajador.contar()));
         frmTrabajador.txt1.setText("En Incapacidad: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Incapacidad"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Incapacidad"));
         frmTrabajador.txt2.setText("En Baja Tentativa: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Baja Tentativa"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Baja Tentativa"));
         frmTrabajador.txt_baja1.setText("En Maternidad: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Maternidad"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Maternidad"));
         frmTrabajador.txt_baja2.setText("En Lactancia: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Lactancia"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Lactancia"));
         frmTrabajador.txt_baja3.setText("En Promoción: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Promoción"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Promoción"));
         frmTrabajador.txt_baja4.setText("No Listado: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "No Listado"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "No Listado"));
         limpiar();
     }
 
     public void DesingSupervisor() {
         DesignTabla.designSupervisorEdit(frmTrabajador);
-        QueryFuctions.Llenar("area", "Nombre_Area", frmTrabajador.cb_Area);
+        QueryFuctions.LlenarComboBox("area", "Nombre_Area", frmTrabajador.cb_Area);
     }
 
     private void setPlaceholderText() {
@@ -575,17 +575,17 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         frmTrabajador.setSize(930, 615);
         frmTrabajador.txt_total.setText(String.valueOf(conTrabajador.contar()));
         frmTrabajador.txt1.setText("En Incapacidad: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Incapacidad"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Incapacidad"));
         frmTrabajador.txt2.setText("En Baja Tentativa: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Baja Tentativa"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Baja Tentativa"));
         frmTrabajador.txt_baja1.setText("En Maternidad: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Maternidad"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Maternidad"));
         frmTrabajador.txt_baja2.setText("En Lactancia: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Lactancia"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Lactancia"));
         frmTrabajador.txt_baja3.setText("En Promoción: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "Promoción"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "Promoción"));
         frmTrabajador.txt_baja4.setText("No Listado: "
-                + QueryFuctions.Capturar("trabajador", "count(*)", "status_trabajador", "No Listado"));
+                + QueryFuctions.CapturaCondicional("trabajador", "count(*)", "status_trabajador", "No Listado"));
     }
 
     @Override

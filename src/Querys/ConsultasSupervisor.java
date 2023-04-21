@@ -20,7 +20,7 @@ public class ConsultasSupervisor extends Conexion {
         ResultSet rs = null;
         Connection con = getConnection();
 
-        tbr.setId_supervisor(Integer.parseInt(QueryFuctions.Capturar(
+        tbr.setId_supervisor(Integer.parseInt(QueryFuctions.CapturaCondicional(
                 "supervisor", "idSupervisor", "Nombre_Supervisor", tbr.getNombre_supervisor())));
 
         String sql = "SELECT * FROM sistema_capacitacion.view_supervisor WHERE idSupervisor = ?";

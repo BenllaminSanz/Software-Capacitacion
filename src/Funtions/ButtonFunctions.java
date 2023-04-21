@@ -17,7 +17,7 @@ import Querys.ConsultasHistorialCurso;
 import Querys.ConsultasRequerimientosCurso;
 import Subviews.IFrmEditarArea;
 import Subviews.IFrmEditarCurso;
-import Subviews.IFrmEditarDocumento;
+import Subviews.IFrmEditarRequerimiento;
 import Subviews.IFrmEditarHistorialCurso;
 import Subviews.IFrmEditarPuesto;
 import Subviews.IFrmEditarTrabajador;
@@ -48,19 +48,19 @@ public class ButtonFunctions {
                     frm.txt_RFC.setText(mod.getRFC_Trabajador());
                     frm.txt_IMSS.setText(mod.getIMSS_Trabajador());
                     frm.dt_Ingreso.setDate(DateTools.StringtoDatePDF(mod.getFecha_Antiguedad()));
-                    String idx2 = QueryFuctions.Capturar("area", "idArea",
+                    String idx2 = QueryFuctions.CapturaCondicional("area", "idArea",
                             "Nombre_Area", mod.getNombre_Area());
-                    QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
+                    QueryFuctions.LlenarComboBox("area", "Nombre_Area", frm.txt_area);
                     frm.txt_area.setSelectedIndex(Integer.parseInt(idx2) - 1);
-                    String idx = QueryFuctions.Capturar("area", "idArea",
+                    String idx = QueryFuctions.CapturaCondicional("area", "idArea",
                             "Nombre_Area", frm.txt_area.getSelectedItem().toString());
-                    QueryFuctions.LlenarAnidado("puesto", "area", "area_idArea", "idArea",
+                    QueryFuctions.LlenarComboBoxAnidado("puesto", "area", "area_idArea", "idArea",
                             idx, "Nombre_Puesto", frm.txt_puesto);
                     String puesto = mod.getNombre_Puesto();
                     frm.txt_puesto.setSelectedItem(puesto);
-                    String idx3 = QueryFuctions.Capturar("turno", "idTurno",
+                    String idx3 = QueryFuctions.CapturaCondicional("turno", "idTurno",
                             "nombre_turno", mod.getNombre_Turno());
-                    QueryFuctions.Llenar("turno", "nombre_turno", frm.txt_turno);
+                    QueryFuctions.LlenarComboBox("turno", "nombre_turno", frm.txt_turno);
                     frm.txt_turno.setSelectedIndex(Integer.parseInt(idx3) - 1);
                     frm.txt_salario.setText(String.valueOf(mod.getSalarioDiario_Trabajador()));
                     if (mod.getFecha_Cumpleaños() != null) {
@@ -112,8 +112,8 @@ public class ButtonFunctions {
                     frm.txt_Puesto.setText(mod.getNombre_Puesto());
                     frm.txt_PuestoIngles.setText(mod.getNombre_Puesto_Ingles());
                     frm.txt_descPuesto.setText(mod.getDescripcion());
-                    QueryFuctions.Llenar("area", "Nombre_Area", frm.cb_AreaPuesto);
-                    String puesto = QueryFuctions.Capturar("area", "Nombre_Area", "idArea", String.valueOf(mod.getArea_idArea()));
+                    QueryFuctions.LlenarComboBox("area", "Nombre_Area", frm.cb_AreaPuesto);
+                    String puesto = QueryFuctions.CapturaCondicional("area", "Nombre_Area", "idArea", String.valueOf(mod.getArea_idArea()));
                     frm.cb_AreaPuesto.setSelectedItem(puesto);
                     frm.txt_nivel.setText(mod.getNivel());
                     frm.txt_centrocosto.setText(String.valueOf(mod.getCentro_de_Costo()));
@@ -130,21 +130,21 @@ public class ButtonFunctions {
             case "Guardar":
                 frm.setTitle("Agregar Curso");
                 frm.btn_agregarCurso.setText(texto);
-                QueryFuctions.Llenar("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
+                QueryFuctions.LlenarComboBox("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
                 frm.repaint();
                 break;
 
             case "Actualizar":
                 frm.setTitle("Modificar Curso");
                 frm.btn_agregarCurso.setText(texto);
-                QueryFuctions.Llenar("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
-                int id = Integer.parseInt(QueryFuctions.Capturar(
+                QueryFuctions.LlenarComboBox("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
+                int id = Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "curso", "idCurso", "nombre_curso", folio));
                 mod.setIdCurso(id);
                 if (modC.buscar(mod)) {
                     frm.txt_nombreCurso.setText(mod.getNombre_Curso());
                     frm.cb_tipoCurso.setSelectedItem(
-                            QueryFuctions.Capturar(
+                            QueryFuctions.CapturaCondicional(
                                     "tipo_curso", "nombre_tipo", "idtipo_curso",
                                     String.valueOf(mod.getIdTipo_Curso())));
                     frm.repaint();
@@ -154,13 +154,13 @@ public class ButtonFunctions {
     }
 
     private static void llenarComboBoxesTrabajador(IFrmEditarTrabajador frm) {
-        QueryFuctions.Llenar("area", "Nombre_Area", frm.txt_area);
-        QueryFuctions.Llenar("puesto", "Nombre_Puesto", frm.txt_puesto);
-        QueryFuctions.Llenar("turno", "Nombre_Turno", frm.txt_turno);
+        QueryFuctions.LlenarComboBox("area", "Nombre_Area", frm.txt_area);
+        QueryFuctions.LlenarComboBox("puesto", "Nombre_Puesto", frm.txt_puesto);
+        QueryFuctions.LlenarComboBox("turno", "Nombre_Turno", frm.txt_turno);
     }
 
     private static void llenarComboBoxesPuesto(IFrmEditarPuesto frm) {
-        QueryFuctions.Llenar("area", "Nombre_Area", frm.cb_AreaPuesto);
+        QueryFuctions.LlenarComboBox("area", "Nombre_Area", frm.cb_AreaPuesto);
     }
 
     public static void TxtBtnHistorialCurso(String texto, String folio, IFrmEditarHistorialCurso frm, HistorialCurso mod, ConsultasHistorialCurso modC) {
@@ -168,7 +168,6 @@ public class ButtonFunctions {
             case "Guardar":
                 frm.setTitle("Agregar registro del Curso");
                 frm.btn_guardar.setText(texto);
-                QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_curso);
                 frm.setSize(430, 320);
                 frm.repaint();
                 break;
@@ -176,7 +175,6 @@ public class ButtonFunctions {
             case "Actualizar":
                 frm.setTitle("Modificar registro del Curso");
                 frm.btn_guardar.setText(texto);
-                QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_curso);
                 mod.setIdHistorialCurso(Integer.parseInt(folio));
                 if (modC.buscar(mod)) {
                     frm.cb_curso.setSelectedItem(mod.getNombre_Curso());
@@ -189,22 +187,20 @@ public class ButtonFunctions {
         }
     }
 
-    public static void TxtBtnRequerimiento(String texto, String folio, IFrmEditarDocumento frm, RequerimientosCurso mod, ConsultasRequerimientosCurso modC) {
+    public static void TxtBtnRequerimiento(String texto, String folio, IFrmEditarRequerimiento frm, RequerimientosCurso mod, ConsultasRequerimientosCurso modC) {
         switch (texto) {
             case "Guardar":
                 frm.setTitle("Agregar requerimiento al Curso");
                 frm.btn_guardar.setText(texto);
-                QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_cursos);
                 frm.repaint();
                 break;
 
             case "Actualizar":
                 frm.setTitle("Modificar requerimiento del Curso");
                 frm.btn_guardar.setText(texto);
-                QueryFuctions.Llenar("curso", "nombre_curso", frm.cb_cursos);
                 mod.setIdRequerimiento(Integer.parseInt(folio));
                 if (modC.buscar(mod)) {
-                    String curso = QueryFuctions.Capturar("curso", "nombre_curso", "idCurso", 
+                    String curso = QueryFuctions.CapturaCondicional("curso", "nombre_curso", "idCurso", 
                             String.valueOf(mod.getIdCurso()));
                     frm.cb_cursos.setSelectedItem(curso);
                     frm.txt_requerimiento.setText(mod.getNombre_requerimiento());

@@ -5,7 +5,8 @@ import Funtions.ButtonFunctions;
 import Funtions.QueryFuctions;
 import Model.RequerimientosCurso;
 import Querys.ConsultasRequerimientosCurso;
-import Subviews.IFrmEditarDocumento;
+import Subviews.IFrmEditarRequerimiento;
+import Tables.DesignTabla;
 import View.IFrmCapacitaciones;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -20,30 +21,38 @@ import javax.sql.rowset.serial.SerialBlob;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-public class CtrlEditarDocumento implements ActionListener {
-    
+public class CtrlEditarRequerimiento implements ActionListener {
+
     private final RequerimientosCurso mod;
     private final ConsultasRequerimientosCurso modC;
-    private final IFrmEditarDocumento frm;
+    private final IFrmEditarRequerimiento frm;
     private final IFrmCapacitaciones frmA;
+    private final String curso;
     private final String boton;
     private final String folio;
-    
-    CtrlEditarDocumento(ContextoEditarDocumento contexto) {
+
+    CtrlEditarRequerimiento(ContextoEditarDocumento contexto) {
         this.mod = contexto.modeloRequerimientos;
         this.modC = contexto.consultasRequerimientos;
         this.frm = contexto.ventanaEditarDocumento;
         this.frmA = contexto.ventanaCapacitaciones;
+        this.curso = contexto.curso;
         this.boton = contexto.boton;
         this.folio = contexto.folio;
         this.frm.btn_filechooser.addActionListener(this);
         this.frm.btn_guardar.addActionListener(this);
     }
-    
+
     void iniciar() {
+        QueryFuctions.LlenarComboBox("curso", "nombre_curso", frm.cb_cursos);
+        if (curso == null) {
+            frm.cb_cursos.setSelectedIndex(0);
+        } else {
+            frm.cb_cursos.setSelectedItem(curso);
+        }
         ButtonFunctions.TxtBtnRequerimiento(boton, folio, frm, mod, modC);
     }
-    
+
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == frm.btn_filechooser) {
@@ -64,21 +73,21 @@ public class CtrlEditarDocumento implements ActionListener {
                     mod.setArchivo_requerimiento(new SerialBlob(contenido));
                     frm.txt_documento.setText(nombreArchivo);
                 } catch (FileNotFoundException ex) {
-                    Logger.getLogger(CtrlEditarDocumento.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(CtrlEditarRequerimiento.class.getName()).log(Level.SEVERE, null, ex);
                 } catch (IOException | SQLException ex) {
-                    Logger.getLogger(CtrlEditarDocumento.class.getName()).log(Level.SEVERE, null, ex);
+                    Logger.getLogger(CtrlEditarRequerimiento.class.getName()).log(Level.SEVERE, null, ex);
                 } finally {
                     try {
                         fis.close();
                     } catch (IOException ex) {
-                        Logger.getLogger(CtrlEditarDocumento.class.getName()).log(Level.SEVERE, null, ex);
+                        Logger.getLogger(CtrlEditarRequerimiento.class.getName()).log(Level.SEVERE, null, ex);
                     }
                 }
             }
         }
-        
+
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Guardar")) {
-            int idCurso = Integer.parseInt(QueryFuctions.Capturar("curso", "idCurso", "nombre_curso", 
+            int idCurso = Integer.parseInt(QueryFuctions.CapturaCondicional("curso", "idCurso", "nombre_curso",
                     frm.cb_cursos.getSelectedItem().toString()));
             mod.setIdCurso(idCurso);
             mod.setNombre_requerimiento(frm.txt_requerimiento.getText());
@@ -87,11 +96,15 @@ public class CtrlEditarDocumento implements ActionListener {
             if (modC.agregar(mod)) {
                 JOptionPane.showMessageDialog(frm, "Registro Exitoso del Requerimiento");
                 frm.dispose();
+                int selectedRow = frmA.jTable_Cursos.getSelectedRow();
+                if(selectedRow > 0){
+                    DesignTabla.designRequerimientosCurso(frmA, String.valueOf(idCurso));
+                }
             }
         }
 
         if (e.getSource() == frm.btn_guardar && frm.btn_guardar.getText().equals("Actualizar")) {
-            int idCurso = Integer.parseInt(QueryFuctions.Capturar(
+            int idCurso = Integer.parseInt(QueryFuctions.CapturaCondicional(
                     "requerimientos", "curso_idCurso", "idRequerimientos", folio));
             mod.setIdCurso(idCurso);
             mod.setNombre_requerimiento(frm.txt_requerimiento.getText());
