@@ -11,13 +11,15 @@ public class ContextoAgregarAsistentes {
     public ConsultasAsistentesCurso consutlasAsistentes;
     public IFrmAsistenteCurso ventanaAgregarAsistente;
     public IFrmCapacitaciones ventanaCapacitaciones;
+    public String idCurso;
     public String idHistorial;
 
-    public ContextoAgregarAsistentes(String IDHistorial, IFrmCapacitaciones frm) {
+    public ContextoAgregarAsistentes(String IDCurso, String IDHistorial, IFrmCapacitaciones frm) {
         this.modeloAsistenteCurso = new AsistenteCurso();
         this.consutlasAsistentes = new ConsultasAsistentesCurso();
         this.ventanaAgregarAsistente = new IFrmAsistenteCurso();
         this.ventanaCapacitaciones = frm;
+        this.idCurso = IDCurso;
         this.idHistorial = IDHistorial;
     }
 }

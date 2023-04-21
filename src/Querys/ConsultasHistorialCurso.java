@@ -2,6 +2,7 @@ package Querys;
 
 import Funtions.DateTools;
 import Model.HistorialCurso;
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -147,12 +148,28 @@ public class ConsultasHistorialCurso extends Conexion {
                 + "`fecha_cierre` = ?,\n"
                 + "`estado_curso` = ?\n"
                 + "WHERE `idHistorial_Curso` = ?;";
+
+        String sql1 = "SET @estado_curso:=?;";
+        String sql2 = "SET @id_historial_curso:=?;";
+        String call = "{CALL `sistema_capacitacion`.`concluir_curso`()}";
+
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, DateTools.StringtoMySQL(mod.getFecha_cierre()));
             ps.setString(2, "Concluido");
             ps.setInt(3, mod.getIdHistorialCurso());
             ps.execute();
+
+            ps = con.prepareStatement(sql1);
+            ps.setString(1, "Concluido");
+            ps.execute();
+
+            ps = con.prepareStatement(sql2);
+            ps.setInt(1, mod.getIdHistorialCurso());
+            ps.execute();
+
+            CallableStatement cs = con.prepareCall(call);
+            cs.execute();
             return true;
         } catch (SQLException ex) {
             Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
@@ -175,12 +192,28 @@ public class ConsultasHistorialCurso extends Conexion {
                 + "`fecha_cierre` = ?,\n"
                 + "`estado_curso` = ?\n"
                 + "WHERE `idHistorial_Curso` = ?;";
+
+        String sql1 = "SET @estado_curso:=?;";
+        String sql2 = "SET @id_historial_curso:=?;";
+        String call = "{CALL `sistema_capacitacion`.`concluir_curso`()}";
+
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, null);
             ps.setString(2, "Activo");
             ps.setInt(3, mod.getIdHistorialCurso());
             ps.execute();
+
+            ps = con.prepareStatement(sql1);
+            ps.setString(1, "Activo");
+            ps.execute();
+
+            ps = con.prepareStatement(sql2);
+            ps.setInt(1, mod.getIdHistorialCurso());
+            ps.execute();
+
+            CallableStatement cs = con.prepareCall(call);
+            cs.execute();
             return true;
         } catch (SQLException ex) {
             Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);

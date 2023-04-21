@@ -488,6 +488,22 @@ public class DesignTabla {
         table.setComponentPopupMenu(frm.PopMenu_HistorialCurso);
     }
     
+      public static void designAllHistorialCursosB(String fecha_inicio, IFrmCapacitaciones frm) {
+        TableHistorialCursos tableModel = new TableHistorialCursos(CargarTabla.buscarTablaHistorialCursos(fecha_inicio));
+        JTable table = frm.JTable_HistorialCurso;
+        table.setModel(tableModel);
+        // Alinear el texto del encabezado al centro
+        JTableHeader header = table.getTableHeader();
+        header.setDefaultRenderer(new DefaultTableCellRenderer() {
+            {
+                setBackground(new Color(175, 196, 174));
+                setHorizontalAlignment(JLabel.CENTER);
+            }
+        });
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        table.setComponentPopupMenu(frm.PopMenu_HistorialCurso);
+    }
+    
     public static void designHistorialCurso(IFrmCapacitaciones frm, int idCurso) {
         TableHistorialCurso tableModel = new TableHistorialCurso(CargarTabla.cargarTablaHistorialCurso(idCurso));
         JTable table = frm.JTable_HistorialCurso;

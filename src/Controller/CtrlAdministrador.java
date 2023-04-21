@@ -240,7 +240,7 @@ public class CtrlAdministrador implements ActionListener {
     //Metodo para definir las propiedades generales de la vista
     private void setWindowProperties() {
         frame.setTitle("Vista Administrador");
-        frame.setSize(1200, 750);
+        frame.setSize(1300, 750);
         frame.setExtendedState(MAXIMIZED_BOTH);
         frame.setLocationRelativeTo(null);
     }

@@ -1,6 +1,7 @@
 package Querys;
 
 import Model.RequerimientosCurso;
+import Model.RequerimientosCursoAsistente;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -120,6 +121,30 @@ public class ConsultasRequerimientosCurso extends Conexion {
         return false;
     }
 
+    public boolean eliminar(RequerimientosCursoAsistente modRa) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "DELETE FROM `sistema_capacitacion`.`requerimientos`\n"
+                + "WHERE idRequerimientos=?;";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, modRa.getIdRequerimiento());
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return false;
+    }
+
     public List<RequerimientosCurso> consultar(String idCurso) {
         List<RequerimientosCurso> lbu = new ArrayList<>();
         PreparedStatement ps = null;
@@ -127,7 +152,8 @@ public class ConsultasRequerimientosCurso extends Conexion {
         Connection con = getConnection();
 
         String sql = "SELECT"
-                + "    `requerimientos`.`nombre_Requerimiento`"
+                + "`requerimientos`.`idRequerimientos`,"
+                + "`requerimientos`.`nombre_Requerimiento`"
                 + "FROM `sistema_capacitacion`.`requerimientos`"
                 + "WHERE `curso_idCurso` = ?";
 
@@ -137,9 +163,10 @@ public class ConsultasRequerimientosCurso extends Conexion {
             rs = ps.executeQuery();
 
             while (rs.next()) {
-                 RequerimientosCurso tbr = new RequerimientosCurso();
-                 tbr.setNombre_requerimiento(rs.getString("nombre_Requerimiento"));
-                 lbu.add(tbr);
+                RequerimientosCurso tbr = new RequerimientosCurso();
+                tbr.setIdRequerimiento(rs.getInt("idRequerimientos"));
+                tbr.setNombre_requerimiento(rs.getString("nombre_Requerimiento"));
+                lbu.add(tbr);
             }
         } catch (SQLException ex) {
             Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
@@ -151,5 +178,96 @@ public class ConsultasRequerimientosCurso extends Conexion {
             }
         }
         return lbu;
+    }
+
+    public boolean estadoRequerimiento(int idRequerimiento, RequerimientosCursoAsistente mod) {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Connection con = getConnection();
+
+        String sql = "SELECT `requerimientos_cumplidos`.`fecha_entrega`\n"
+                + "FROM `sistema_capacitacion`.`requerimientos_cumplidos`"
+                + "WHERE `idAsistentes_curso` = ? "
+                + "AND `idHistorial_curso` = ? AND `idRequerimientos` = ?;";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, mod.getIdAsistente());
+            ps.setInt(2, mod.getIdHistorial());
+            ps.setInt(3, idRequerimiento);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                mod.setFecha_entrega(rs.getString("fecha_entrega"));
+                return true;
+            }
+        } catch (SQLException e) {
+            System.err.println("Error en Query buscar: " + e);
+            return false;
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException e) {
+                System.err.println(e);
+            }
+        }
+        return false;
+    }
+
+    public boolean agregarRequerimiento(RequerimientosCursoAsistente mod, String fecha) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "INSERT INTO `sistema_capacitacion`.`requerimientos_cumplidos`\n"
+                + "(`idAsistentes_Curso`,\n"
+                + "`idHistorial_curso`,\n"
+                + "`idRequerimientos`,\n"
+                + "`fecha_entrega`)\n"
+                + "VALUES (?,?,?,?)"
+                + "ON DUPLICATE KEY UPDATE fecha_entrega = ?;";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, mod.getIdAsistente());
+            ps.setInt(2, mod.getIdHistorial());
+            ps.setInt(3, mod.getIdRequerimiento());
+            ps.setString(4, fecha);
+            ps.setString(5, fecha);
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return false;
+    }
+
+    public boolean eliminarRequerimiento(RequerimientosCursoAsistente mod) {
+        PreparedStatement ps = null;
+        Connection con = getConnection();
+
+        String sql = "DELETE FROM `sistema_capacitacion`.`requerimientos_cumplidos`\n"
+                + "WHERE `idAsistentes_curso`=? "
+                + "AND `idHistorial_curso`=? AND `idrequerimientos`=?;";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, mod.getIdAsistente());
+            ps.setInt(2, mod.getIdHistorial());
+            ps.setInt(3, mod.getIdRequerimiento());
+            ps.execute();
+            return true;
+        } catch (SQLException ex) {
+            Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(ConsultasHistorialCurso.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return false;
     }
 }

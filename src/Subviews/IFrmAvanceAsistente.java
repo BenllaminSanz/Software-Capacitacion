@@ -1,6 +1,8 @@
 package Subviews;
 
 import Model.RequerimientosCurso;
+import Model.RequerimientosCursoAsistente;
+import Querys.ConsultasRequerimientosCurso;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.util.List;
@@ -9,9 +11,13 @@ import javax.swing.JPanel;
 
 public class IFrmAvanceAsistente extends javax.swing.JInternalFrame {
 
-    private List<RequerimientosCurso> requisitos;
+    private final RequerimientosCursoAsistente modAc;
+    private final ConsultasRequerimientosCurso modC;
+    private final List<RequerimientosCurso> requisitos;
 
-    public IFrmAvanceAsistente(List<RequerimientosCurso> rq) {
+    public IFrmAvanceAsistente(List<RequerimientosCurso> rq, RequerimientosCursoAsistente mod) {
+        this.modAc = mod;
+        this.modC = new ConsultasRequerimientosCurso();
         this.requisitos = rq;
         initComponents();
         setTitle("Requisitos del curso");
@@ -23,11 +29,22 @@ public class IFrmAvanceAsistente extends javax.swing.JInternalFrame {
 
         // Crear los paneles de los requisitos
         for (RequerimientosCurso r : requisitos) {
-            RequerimientoItem pnlRequisito = new RequerimientoItem();
+            modAc.setIdRequerimiento(r.getIdRequerimiento());
+            RequerimientoItem pnlRequisito = new RequerimientoItem(modAc);
             pnlRequisito.setLayout(new FlowLayout(FlowLayout.LEFT));
             pnlRequisito.jLabel1.setText(r.getNombre_requerimiento());
             pnlRequisito.jLabel1.setPreferredSize(new Dimension(300, 25));
             pnlRequisito.setMaximumSize(pnlRequisito.getPreferredSize());
+            System.out.println(r.getIdRequerimiento());
+            modAc.setIdRequerimiento(r.getIdRequerimiento());
+            if (modC.estadoRequerimiento(
+                    r.getIdRequerimiento(), modAc)) {
+                if (mod.getFecha_entrega() == null) {
+                    pnlRequisito.jRadioButton1.setSelected(false);
+                } else {
+                    pnlRequisito.jRadioButton1.setSelected(true);
+                }
+            }
             pnlContenedor.add(pnlRequisito);
         }
         // Agregar el panel contenedor al JScrollPane

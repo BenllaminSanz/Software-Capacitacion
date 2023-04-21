@@ -32,6 +32,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
@@ -77,7 +78,9 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
         this.frm.item_ConcluirCurso.addActionListener(this);
         this.frm.btn_requerimientos.addActionListener(this);
         this.frm.item_ModificarRequerimiento.addActionListener(this);
+        this.frm.item_EliminarRequerimiento.addActionListener(this);
         this.frm.item_RequerimientosAsistente.addActionListener(this);
+        this.frm.btn_filtrarhistorial.addActionListener(this);
     }
 
     public void iniciar() {
@@ -171,7 +174,10 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
         if (e.getSource() == frm.btn_AgrTrabajador) {
             String idHistorial = frm.JTable_HistorialCurso.getValueAt(
                     frm.JTable_HistorialCurso.getSelectedRow(), 0).toString();
-            ContextoAgregarAsistentes contexto = new ContextoAgregarAsistentes(idHistorial, frm);
+            String idCurso = QueryFuctions.Capturar(
+                    "historial_curso", "idCurso", "idHistorial_curso", idHistorial);
+            ContextoAgregarAsistentes contexto = new ContextoAgregarAsistentes(
+                    idCurso, idHistorial, frm);
             CtrlAgregarAsistentes ctrl = new CtrlAgregarAsistentes(contexto);
             ctrl.iniciar();
             ViewTools.Centrar(frmA, contexto.ventanaAgregarAsistente);
@@ -268,6 +274,15 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                 ViewTools.Centrar(frmA, contexto.ventanaEditarDocumento);
             }
         }
+        
+        if(e.getSource() == frm.item_EliminarRequerimiento){
+            modRa.setIdRequerimiento(Integer.parseInt(
+            frm.JTable_requerimientos_curso.getValueAt(
+                    frm.JTable_requerimientos_curso.getSelectedRow(), 0).toString()));
+            if(modCRa.eliminar(modRa)){
+                 JOptionPane.showMessageDialog(frm, "Requerimiento eliminado");
+            }
+        }
 
         if (e.getSource() == frm.item_RequerimientosAsistente) {
             String idHistorial = frm.JTable_HistorialCurso.getValueAt(
@@ -276,16 +291,25 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
             String asistente = frm.jTable_Asistentes_Curso.getValueAt(
                     frm.jTable_Asistentes_Curso.getSelectedRow(), 1).toString();
             String idasistente = QueryFuctions.Capturar(
-                    "asistentes_curso", "asistente_id", "nombre_asistente", asistente);
+                    "asistentes_curso", "idAsistentes_curso", "nombre_asistente", asistente);
             modRa.setIdAsistente(Integer.parseInt(idasistente));
             String idCurso = QueryFuctions.Capturar(
                     "historial_curso", "idcurso", "idHistorial_curso", idHistorial);
+            
             List<RequerimientosCurso> requisitos = modCRa.consultar(idCurso);
-
+            if(!requisitos.isEmpty()){
             ContextoEditarRequerimientos contexto = new ContextoEditarRequerimientos(requisitos, modRa, frm);
             CtrlEditarRequerimientos ctrl = new CtrlEditarRequerimientos(contexto);
             ctrl.iniciar();
             ViewTools.Centrar(frmA, contexto.ventanaEditarAvance);
+            }
+        }
+        
+        if(e.getSource()== frm.btn_filtrarhistorial){
+            String fecha_inicio = ((JTextField) frm.jDateChooser1.getDateEditor().getUiComponent()).getText();
+            if(!fecha_inicio.isEmpty()){
+            DesignTabla.designAllHistorialCursosB(fecha_inicio, frm);
+            }
         }
     }
 
@@ -313,6 +337,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                         frm.cb_tipo_curso.getSelectedItem().toString());
                 System.out.println(idTipo);
                 DesignTabla.designCursosBTipo(frm, idTipo);
+                DesignTabla.designAsistentesCurso(frm, 0);
             }
         }
     }
@@ -342,6 +367,7 @@ public class CtrlCapacitacionCertificados implements ActionListener, KeyListener
                     frm.txt_curso_titulo.setText(Curso);
                     DesignTabla.designHistorialCurso(frm, idCurso);
                     DesignTabla.designRequerimientosCurso(frm, String.valueOf(idCurso));
+                    DesignTabla.designAsistentesCurso(frm, 0);
                 }
             }
         }

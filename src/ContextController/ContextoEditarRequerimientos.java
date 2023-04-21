@@ -17,7 +17,7 @@ public class ContextoEditarRequerimientos {
     public ContextoEditarRequerimientos(List<RequerimientosCurso> rq, RequerimientosCursoAsistente modAc, IFrmCapacitaciones frm) {
         this.modeloRequerimientosCurso = modAc;
         this.consultaRequerimientosCurso = new ConsultasRequerimientosCurso();
-        this.ventanaEditarAvance = new IFrmAvanceAsistente(rq);
+        this.ventanaEditarAvance = new IFrmAvanceAsistente(rq, modAc);
         this.ventanaCapacitaciones = frm;
     }
 }

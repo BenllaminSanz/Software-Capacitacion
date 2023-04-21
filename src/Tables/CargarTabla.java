@@ -800,7 +800,7 @@ public class CargarTabla {
         }
         return lbu;
     }
-    
+
     public static List<RequerimientosCurso> cargarTablaRequerimientosCurso(String idCurso) {
         List<RequerimientosCurso> lbu = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -833,7 +833,7 @@ public class CargarTabla {
         }
         return lbu;
     }
-  
+
     public static List<Trabajador> buscarTablaTrabajadorCapacitacionAgregar(int id_Capacitacion, String texto) {
         List<Trabajador> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -1195,6 +1195,44 @@ public class CargarTabla {
         return lbu;
     }
 
+    public static List<HistorialCurso> buscarTablaHistorialCursos(String fecha_inicio) {
+        List<HistorialCurso> lbu = new ArrayList<>();
+        Connection con = conn.getConnection();
+
+        String sql = "SELECT * FROM sistema_capacitacion.view_historialcursos "
+                + "WHERE fecha_inicio = ?";
+
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, DateTools.StringtoMySQL(fecha_inicio));
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                HistorialCurso tbr = new HistorialCurso();
+                tbr.setIdHistorialCurso(rs.getInt("idHistorial"));
+//                tbr.setNombre_Taller(rs.getString("nombre_Taller"));
+                tbr.setIdCurso(rs.getInt("idCurso"));
+                tbr.setNombre_Curso(rs.getString("nombre_curso"));
+                tbr.setFecha_inicio(DateTools.MySQLtoString(rs.getDate("fecha_inicio")));
+                tbr.setFecha_estimada(DateTools.MySQLtoString(rs.getDate("fecha_estimada")));
+                tbr.setFecha_cierre(DateTools.MySQLtoString(rs.getDate("fecha_cierre")));
+                tbr.setTiempo_estimado(rs.getDouble("duracion_curso"));
+                tbr.setNum_asistentes(rs.getInt("num_asistentes"));
+                tbr.setHoras_asistente(rs.getDouble("horas_asistentes"));
+                tbr.setStatus_curso(rs.getString("estado_curso"));
+                lbu.add(tbr);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(CargarTabla.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return lbu;
+    }
+
     public static List<AsistenteCurso> buscarTablaAsistentesCursoTrabajadores(String idHistorial, String texto) {
         List<AsistenteCurso> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -1227,8 +1265,8 @@ public class CargarTabla {
         }
         return trabajador;
     }
-    
-     static List<AsistenteCurso> buscarTablaAsistentesCursoSupervisores(String idHistorial, String texto) {
+
+    static List<AsistenteCurso> buscarTablaAsistentesCursoSupervisores(String idHistorial, String texto) {
 
         List<AsistenteCurso> trabajador = new ArrayList<>();
         Connection con = conn.getConnection();
@@ -1243,7 +1281,7 @@ public class CargarTabla {
             rs = ps.executeQuery();
 
             while (rs.next()) {
-               AsistenteCurso tbr = new AsistenteCurso();
+                AsistenteCurso tbr = new AsistenteCurso();
                 tbr.setId(rs.getString("idSupervisor"));
                 tbr.setNombre(rs.getString("nombre_supervisor"));
                 tbr.setPuesto(rs.getString("nombre_area"));

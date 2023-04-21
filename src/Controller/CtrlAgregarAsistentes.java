@@ -22,6 +22,7 @@ public class CtrlAgregarAsistentes implements ActionListener, KeyListener {
     private final ConsultasAsistentesCurso modC;
     private final IFrmAsistenteCurso frm;
     private final IFrmCapacitaciones frmA;
+    private final String idCurso;
     private final String idHistorial;
 
     public CtrlAgregarAsistentes(ContextoAgregarAsistentes contexto) {
@@ -29,6 +30,7 @@ public class CtrlAgregarAsistentes implements ActionListener, KeyListener {
         this.modC = contexto.consutlasAsistentes;
         this.frm = contexto.ventanaAgregarAsistente;
         this.frmA = contexto.ventanaCapacitaciones;
+        this.idCurso = contexto.idCurso;
         this.idHistorial = contexto.idHistorial;
         this.frm.txt_buscar_Tbr.addKeyListener(this);
         this.frm.txt_buscar_Tbr1.addKeyListener(this);
@@ -59,7 +61,7 @@ public class CtrlAgregarAsistentes implements ActionListener, KeyListener {
                 rows.add(ac);
             }
 
-            if (modC.registrarTrabajador(idHistorial, rows)) {
+            if (modC.registrarTrabajador(idCurso,idHistorial, rows)) {
                 JOptionPane.showMessageDialog(null, "Trabajador(es) agregados al curso");
                 int Curso = Integer.parseInt(frmA.JTable_HistorialCurso.getValueAt(
                         frmA.JTable_HistorialCurso.getSelectedRow(), 0).toString());
