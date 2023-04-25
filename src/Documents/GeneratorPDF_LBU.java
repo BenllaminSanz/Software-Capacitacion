@@ -31,12 +31,12 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
-public class GeneratorPDF extends Conexion {
+public class GeneratorPDF_LBU extends Conexion {
 
     private static int cont = 0;
     private static final Conexion conn = new Conexion();
 
-    public static boolean Nuevos_Trabajadores(Trabajador mod) throws ParseException {
+    public static boolean Nuevos_Trabajadores(Trabajador mod) {
         Document doc = new Document();
         String fecha = String.valueOf(mod.getFecha_Antiguedad());
         String fecha1 = DateTools.StringtoMySQL(fecha);
@@ -101,15 +101,15 @@ public class GeneratorPDF extends Conexion {
                 System.err.println(e);
             }
             doc.close();
-            JOptionPane.showMessageDialog(null, "Archivo Creado con: " + cont + " nuevos.");
+            JOptionPane.showMessageDialog(null, "Archivo Creado con: " + cont + " trabajadores nuevos.");
             return true;
-        } catch (DocumentException | FileNotFoundException e) {
-            System.err.println(e);
+        } catch (DocumentException | FileNotFoundException  | ParseException ex) {
+             Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, ex);
             return false;
         }
     }
 
-    public static boolean Bajas_Trabajadores(LocalDate fechaMoth) throws ParseException {
+    public static boolean Bajas_Trabajadores(LocalDate fechaMoth) {
         Document doc = new Document();
         String fecha = DateTools.DateLocaltoString(fechaMoth.toString());
         Connection con = conn.getConnection();
@@ -134,17 +134,17 @@ public class GeneratorPDF extends Conexion {
                     + "WHERE MONTH(Fecha_Baja) = " + fechaMoth.getMonthValue() + " AND YEAR(Fecha_Baja) =" + fechaMoth.getYear());
             ResultSet rs = ps.executeQuery();
 
-            PdfPTable TeBajas = Desing_PDF.encabezadoBajas(font);
+            PdfPTable TeBajas = DesingPDF_LBU.encabezadoBajas(font);
             doc.add(TeBajas);
 
             while (rs.next()) {
-                PdfPTable tablaBajas = Desing_PDF.tablaBajas(font, rs);
+                PdfPTable tablaBajas = DesingPDF_LBU.tablaBajas(font, rs);
                 doc.add(tablaBajas);
             }
             doc.close();
             return true;
         } catch (DocumentException | FileNotFoundException | SQLException e) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, e);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, e);
         }
         return false;
     }
@@ -176,14 +176,14 @@ public class GeneratorPDF extends Conexion {
                 PreparedStatement ps1 = con.prepareStatement("SELECT * FROM view_lbu_puesto where Area = '" + rs.getString("Nombre_Area") + "'");
                 ResultSet rs1 = ps1.executeQuery();
                 while (rs1.next()) {
-                    PdfPTable tablaPuesto = Desing_PDF.tablaPuesto(font, rs1);
+                    PdfPTable tablaPuesto = DesingPDF_LBU.tablaPuesto(font, rs1);
                     doc.add(tablaPuesto);
                     if (rs1.getInt("Plantilla") > 0) {
-                        doc.add(Desing_PDF.encabezadoTrabajador());
+                        doc.add(DesingPDF_LBU.encabezadoTrabajador());
 
                         for (String workerType : Arrays.asList("A", "B", "C", "D", "LV")) {
-                            PdfPTable tablaTrabajador = Desing_PDF.tablaTrabajador(workerType);
-                            ResultSet datosTrabajadorRs = Desing_PDF.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaTrabajador = DesingPDF_LBU.tablaTrabajador(workerType);
+                            ResultSet datosTrabajadorRs = DesingPDF_LBU.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
 
                             while (datosTrabajadorRs.next()) {
                                 tablaTrabajador.addCell(new Phrase(datosTrabajadorRs.getString("Folio_Trabajador"), font));
@@ -200,13 +200,13 @@ public class GeneratorPDF extends Conexion {
                 } else {
                     doc.add(new Paragraph("\n"));
                     doc.add(new Phrase("Resúmen de todas las Áreas:"));
-                    PdfPTable tablaSt = Desing_PDF.encabezadoSupervisorTotal();
+                    PdfPTable tablaSt = DesingPDF_LBU.encabezadoSupervisorTotal();
                     doc.add(tablaSt);
                     PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_total");
                     ResultSet rs2 = ps2.executeQuery();
 
                     if (rs2.next()) {
-                        PdfPTable tablaEt = Desing_PDF.tablaSupervisoresTotal(font, rs2);
+                        PdfPTable tablaEt = DesingPDF_LBU.tablaSupervisoresTotal(font, rs2);
                         doc.add(tablaEt);
                     }
                 }
@@ -215,7 +215,7 @@ public class GeneratorPDF extends Conexion {
             JOptionPane.showMessageDialog(null, "Archivo Creado Correctamente");
             return true;
         } catch (DocumentException | FileNotFoundException | SQLException e) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, e);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, e);
             return false;
         }
     }
@@ -253,14 +253,14 @@ public class GeneratorPDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuesto = Desing_PDF.tablaPuesto(font, rs1);
+                    PdfPTable tablaPuesto = DesingPDF_LBU.tablaPuesto(font, rs1);
                     doc.add(tablaPuesto);
                     if (rs1.getInt("Plantilla") > 0) {
-                        doc.add(Desing_PDF.encabezadoTrabajador());
+                        doc.add(DesingPDF_LBU.encabezadoTrabajador());
 
                         for (String workerType : Arrays.asList("A", "B", "C", "D", "LV")) {
-                            PdfPTable tablaTrabajador = Desing_PDF.tablaTrabajador(workerType);
-                            ResultSet datosTrabajadorRs = Desing_PDF.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaTrabajador = DesingPDF_LBU.tablaTrabajador(workerType);
+                            ResultSet datosTrabajadorRs = DesingPDF_LBU.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
 
                             while (datosTrabajadorRs.next()) {
                                 tablaTrabajador.addCell(new Phrase(datosTrabajadorRs.getString("Folio_Trabajador"), font));
@@ -280,7 +280,7 @@ public class GeneratorPDF extends Conexion {
             System.err.println(e);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -329,14 +329,14 @@ public class GeneratorPDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 if (rs1.next()) {
-                    PdfPTable tablaPuesto = Desing_PDF.tablaPuesto(font, rs1);
+                    PdfPTable tablaPuesto = DesingPDF_LBU.tablaPuesto(font, rs1);
                     doc.add(tablaPuesto);
                     if (rs1.getInt("Plantilla") > 0) {
-                        doc.add(Desing_PDF.encabezadoTrabajador());
+                        doc.add(DesingPDF_LBU.encabezadoTrabajador());
 
                         for (String workerType : Arrays.asList("A", "B", "C", "D", "LV")) {
-                            PdfPTable tablaTrabajador = Desing_PDF.tablaTrabajador(workerType);
-                            ResultSet datosTrabajadorRs = Desing_PDF.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaTrabajador = DesingPDF_LBU.tablaTrabajador(workerType);
+                            ResultSet datosTrabajadorRs = DesingPDF_LBU.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
 
                             while (datosTrabajadorRs.next()) {
                                 tablaTrabajador.addCell(new Phrase(datosTrabajadorRs.getString("Folio_Trabajador"), font));
@@ -356,7 +356,7 @@ public class GeneratorPDF extends Conexion {
             System.err.println(e);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -404,11 +404,11 @@ public class GeneratorPDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuestoTurno = Desing_PDF.tablaPuestoTurno(font, rs1);
-                    PdfPTable tablaE = Desing_PDF.encabezadoTrabajadorTurno();
+                    PdfPTable tablaPuestoTurno = DesingPDF_LBU.tablaPuestoTurno(font, rs1);
+                    PdfPTable tablaE = DesingPDF_LBU.encabezadoTrabajadorTurno();
                     String turno = mod.getNombre_Turno();
-                    PdfPTable tablaA = Desing_PDF.tablaTrabajadorTurno();
-                    ResultSet rsA = Desing_PDF.datosTrabajador(turno, rs1.getString("Puesto"), con).executeQuery();
+                    PdfPTable tablaA = DesingPDF_LBU.tablaTrabajadorTurno();
+                    ResultSet rsA = DesingPDF_LBU.datosTrabajador(turno, rs1.getString("Puesto"), con).executeQuery();
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
@@ -429,7 +429,7 @@ public class GeneratorPDF extends Conexion {
             System.err.println(ex);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -478,13 +478,13 @@ public class GeneratorPDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuesto = Desing_PDF.tablaPuesto(font, rs1);
-                    PdfPTable tablaE = Desing_PDF.encabezadoTrabajador();
+                    PdfPTable tablaPuesto = DesingPDF_LBU.tablaPuesto(font, rs1);
+                    PdfPTable tablaE = DesingPDF_LBU.encabezadoTrabajador();
                     String turno = mod.getNombre_Turno();
                     switch (turno) {
                         case "A":
-                            PdfPTable tablaA = Desing_PDF.tablaTrabajador("A");
-                            ResultSet rsA = Desing_PDF.datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaA = DesingPDF_LBU.tablaTrabajador("A");
+                            ResultSet rsA = DesingPDF_LBU.datosTrabajador("A", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsA.next()) {
                                 tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font1));
                                 tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font1));
@@ -497,8 +497,8 @@ public class GeneratorPDF extends Conexion {
                             break;
 
                         case "B":
-                            PdfPTable tablaB = Desing_PDF.tablaTrabajador("B");
-                            ResultSet rsB = Desing_PDF.datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaB = DesingPDF_LBU.tablaTrabajador("B");
+                            ResultSet rsB = DesingPDF_LBU.datosTrabajador("B", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsB.next()) {
                                 tablaB.addCell(new Phrase(rsB.getString("Folio_Trabajador"), font1));
                                 tablaB.addCell(new Phrase(rsB.getString("Nombre_Trabajador"), font1));
@@ -511,8 +511,8 @@ public class GeneratorPDF extends Conexion {
                             break;
 
                         case "C":
-                            PdfPTable tablaC = Desing_PDF.tablaTrabajador("C");
-                            ResultSet rsC = Desing_PDF.datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaC = DesingPDF_LBU.tablaTrabajador("C");
+                            ResultSet rsC = DesingPDF_LBU.datosTrabajador("C", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsC.next()) {
                                 tablaC.addCell(new Phrase(rsC.getString("Folio_Trabajador"), font1));
                                 tablaC.addCell(new Phrase(rsC.getString("Nombre_Trabajador"), font1));
@@ -524,8 +524,8 @@ public class GeneratorPDF extends Conexion {
                             PageNumber(writer, doc);
                             break;
                         case "D":
-                            PdfPTable tablaD = Desing_PDF.tablaTrabajador("D");
-                            ResultSet rsD = Desing_PDF.datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaD = DesingPDF_LBU.tablaTrabajador("D");
+                            ResultSet rsD = DesingPDF_LBU.datosTrabajador("D", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsD.next()) {
                                 tablaD.addCell(new Phrase(rsD.getString("Folio_Trabajador"), font1));
                                 tablaD.addCell(new Phrase(rsD.getString("Nombre_Trabajador"), font1));
@@ -537,8 +537,8 @@ public class GeneratorPDF extends Conexion {
                             PageNumber(writer, doc);
                             break;
                         case "LV":
-                            PdfPTable tablaLV = Desing_PDF.tablaTrabajador("LV");
-                            ResultSet rsLV = Desing_PDF.datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            PdfPTable tablaLV = DesingPDF_LBU.tablaTrabajador("LV");
+                            ResultSet rsLV = DesingPDF_LBU.datosTrabajador("LV", rs1.getString("Nombre_Puesto"), con).executeQuery();
                             while (rsLV.next()) {
                                 tablaLV.addCell(new Phrase(rsLV.getString("Folio_Trabajador"), font1));
                                 tablaLV.addCell(new Phrase(rsLV.getString("Nombre_Trabajador"), font1));
@@ -562,7 +562,7 @@ public class GeneratorPDF extends Conexion {
             System.err.println(e);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -610,11 +610,11 @@ public class GeneratorPDF extends Conexion {
                 ResultSet rs1 = ps1.executeQuery();
 
                 while (rs1.next()) {
-                    PdfPTable tablaPuestoTurno = Desing_PDF.tablaPuestoTurnoS(font, rs1);
-                    PdfPTable tablaE = Desing_PDF.encabezadoTrabajadorTurno();
+                    PdfPTable tablaPuestoTurno = DesingPDF_LBU.tablaPuestoTurnoS(font, rs1);
+                    PdfPTable tablaE = DesingPDF_LBU.encabezadoTrabajadorTurno();
                     String turno = rs.getString("Nombre_Turno");
-                    PdfPTable tablaA = Desing_PDF.tablaTrabajadorTurno();
-                    ResultSet rsA = Desing_PDF.datosTrabajador(turno, rs1.getString("Puesto"), con).executeQuery();
+                    PdfPTable tablaA = DesingPDF_LBU.tablaTrabajadorTurno();
+                    ResultSet rsA = DesingPDF_LBU.datosTrabajador(turno, rs1.getString("Puesto"), con).executeQuery();
                     while (rsA.next()) {
                         tablaA.addCell(new Phrase(rsA.getString("Folio_Trabajador"), font));
                         tablaA.addCell(new Phrase(rsA.getString("Nombre_Trabajador"), font));
@@ -630,7 +630,7 @@ public class GeneratorPDF extends Conexion {
             }
             doc.add(new Phrase("Resúmen de todas los Puestos del Supervisor:"));
 
-            PdfPTable tablaSt = Desing_PDF.encabezadoSupervisorTotal();
+            PdfPTable tablaSt = DesingPDF_LBU.encabezadoSupervisorTotal();
             doc.add(tablaSt);
 
             PreparedStatement ps2 = con.prepareStatement(
@@ -638,14 +638,14 @@ public class GeneratorPDF extends Conexion {
             ps2.setString(1, mod.getNombre_Supervisor());
             ResultSet rs2 = ps2.executeQuery();
             if (rs2.next()) {
-                PdfPTable tablaEt = Desing_PDF.tablaSupervisores(font, rs2);
+                PdfPTable tablaEt = DesingPDF_LBU.tablaSupervisores(font, rs2);
                 doc.add(tablaEt);
             }
             doc.close();
             JOptionPane.showMessageDialog(null, "Archivo Creado");
             return true;
         } catch (DocumentException | FileNotFoundException | SQLException ex) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }
@@ -676,21 +676,21 @@ public class GeneratorPDF extends Conexion {
             doc.add(new Paragraph("Fecha: " + FechaS));
             doc.add(new Paragraph("\n"));
 
-            PdfPTable tablaE = Desing_PDF.encabezadoSupervisor();
+            PdfPTable tablaE = DesingPDF_LBU.encabezadoSupervisor();
             doc.add(tablaE);
             while (rs.next()) {
-                PdfPTable tableS = Desing_PDF.tablaSupervisoresResumen(font, rs);
+                PdfPTable tableS = DesingPDF_LBU.tablaSupervisoresResumen(font, rs);
                 doc.add(tableS);
             }
             doc.add(new Phrase("Resúmen de todas las Áreas:"));
 
-            PdfPTable tablaSt = Desing_PDF.encabezadoSupervisorTotal();
+            PdfPTable tablaSt = DesingPDF_LBU.encabezadoSupervisorTotal();
             doc.add(tablaSt);
 
             PreparedStatement ps2 = con.prepareStatement("SELECT * FROM sistema_capacitacion.view_lbu_total");
             ResultSet rs2 = ps2.executeQuery();
             if (rs2.next()) {
-                PdfPTable tablaEt = Desing_PDF.tablaSupervisoresTotal(font, rs2);
+                PdfPTable tablaEt = DesingPDF_LBU.tablaSupervisoresTotal(font, rs2);
                 doc.add(tablaEt);
             }
             doc.close();
@@ -700,7 +700,7 @@ public class GeneratorPDF extends Conexion {
             System.err.println(ex);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, ex);
         }
         return false;
     }

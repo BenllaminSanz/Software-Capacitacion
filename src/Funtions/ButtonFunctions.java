@@ -131,6 +131,7 @@ public class ButtonFunctions {
                 frm.setTitle("Agregar Curso");
                 frm.btn_agregarCurso.setText(texto);
                 QueryFuctions.LlenarComboBox("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
+                QueryFuctions.LlenarComboBox("certificado", "nombre_certificado", frm.jComboBox1);
                 frm.repaint();
                 break;
 
@@ -138,6 +139,7 @@ public class ButtonFunctions {
                 frm.setTitle("Modificar Curso");
                 frm.btn_agregarCurso.setText(texto);
                 QueryFuctions.LlenarComboBox("tipo_curso", "nombre_tipo", frm.cb_tipoCurso);
+                QueryFuctions.LlenarComboBox("certificado", "nombre_certificado", frm.jComboBox1);
                 int id = Integer.parseInt(QueryFuctions.CapturaCondicional(
                         "curso", "idCurso", "nombre_curso", folio));
                 mod.setIdCurso(id);
@@ -147,6 +149,22 @@ public class ButtonFunctions {
                             QueryFuctions.CapturaCondicional(
                                     "tipo_curso", "nombre_tipo", "idtipo_curso",
                                     String.valueOf(mod.getIdTipo_Curso())));
+                    frm.jComboBox1.setSelectedItem(
+                            QueryFuctions.CapturaCondicional(
+                                    "certificado", "nombre_certificado", "idcertificado",
+                                    String.valueOf(mod.getIdCertificado())));
+                    frm.txt_objetivo.setText(mod.getObjetivo_curso());
+                    System.out.println(mod.getIdCertificado());
+                    if(mod.getIdCertificado()!= 0){
+                        frm.jCheckBox1.setSelected(true);
+                        frm.jLabel3.setVisible(true);
+                        frm.jComboBox1.setVisible(true);
+                        frm.jButton1.setVisible(true);
+                    } else{
+                        frm.jLabel3.setVisible(false);
+                        frm.jComboBox1.setVisible(false);
+                        frm.jButton1.setVisible(false);
+                    }
                     frm.repaint();
                 }
                 break;

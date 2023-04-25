@@ -54,9 +54,10 @@ public class ConsultasHistorialCurso extends Conexion {
                 + "(`idCurso`,\n"
                 + "`fecha_inicio`,\n"
                 + "`fecha_estimada`,\n"
-                + "`duracion_curso`)\n"
+                + "`duracion_curso`,\n"
+                + "`asistentes_esperados`)\n"
                 + "VALUES\n"
-                + "(?,?,?,?);";
+                + "(?,?,?,?,?);";
 
         try {
             ps = con.prepareStatement(sql);
@@ -64,6 +65,7 @@ public class ConsultasHistorialCurso extends Conexion {
             ps.setString(2, DateTools.StringtoMySQL(mod.getFecha_inicio()));
             ps.setString(3, DateTools.StringtoMySQL(mod.getFecha_estimada()));
             ps.setDouble(4, mod.getTiempo_estimado());
+            ps.setInt(5, mod.getAsistentes_estimados());
             ps.execute();
             return true;
         } catch (SQLException ex) {

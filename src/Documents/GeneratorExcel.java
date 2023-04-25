@@ -71,7 +71,7 @@ public class GeneratorExcel extends Conexion {
                         row.createCell(6).setCellValue("Turno");
 
                         for (String workerType : Arrays.asList("A", "B", "C", "D", "LV")) {
-                            ResultSet datosTrabajadorRs = Desing_PDF.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
+                            ResultSet datosTrabajadorRs = DesingPDF_LBU.datosTrabajador(workerType, rs1.getString("Nombre_Puesto"), con).executeQuery();
 
                             while (datosTrabajadorRs.next()) {
                                 // Escribir los datos de cada trabajador en la hoja de cálculo
@@ -224,7 +224,7 @@ public class GeneratorExcel extends Conexion {
             System.err.println(ex);
             return false;
         } catch (SQLException ex) {
-            Logger.getLogger(GeneratorPDF.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(GeneratorPDF_LBU.class.getName()).log(Level.SEVERE, null, ex);
         } catch (IOException ex) {
             Logger.getLogger(GeneratorExcel.class.getName()).log(Level.SEVERE, null, ex);
         }

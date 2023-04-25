@@ -97,7 +97,7 @@ public class CtrlEditarRequerimiento implements ActionListener {
                 JOptionPane.showMessageDialog(frm, "Registro Exitoso del Requerimiento");
                 frm.dispose();
                 int selectedRow = frmA.jTable_Cursos.getSelectedRow();
-                if(selectedRow > 0){
+                if(selectedRow >= 0){
                     DesignTabla.designRequerimientosCurso(frmA, String.valueOf(idCurso));
                 }
             }

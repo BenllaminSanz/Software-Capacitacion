@@ -716,7 +716,7 @@ public class CargarTabla {
             rs = ps.executeQuery();
             while (rs.next()) {
                 AsistenteCurso tbr = new AsistenteCurso();
-                tbr.setId(rs.getString("asistente_id"));
+                tbr.setId(rs.getString("idAsistentes_curso"));
                 tbr.setNombre(rs.getString("nombre_asistente"));
                 tbr.setPuesto(rs.getString("asistente_type"));
                 tbr.setEntrenamiento(rs.getString("tipo_entrenamiento"));
@@ -819,6 +819,7 @@ public class CargarTabla {
                 RequerimientosCurso tbr = new RequerimientosCurso();
                 tbr.setIdRequerimiento(rs.getInt("IdRequerimientos"));
                 tbr.setNombre_requerimiento(rs.getString("nombre_Requerimiento"));
+                tbr.setDescp_requerimiento(rs.getString("descp_requerimiento"));
                 tbr.setIdCurso(rs.getInt("idcurso"));
                 lbu.add(tbr);
             }
@@ -1301,10 +1302,10 @@ public class CargarTabla {
 
     public static void cargar() {
         Connection con = conn.getConnection();
-        String sql = "INSERT INTO `sistema_capacitacion`.`capacitacion_trabajador`\n"
-                + "(`trabajador_Folio_Trabajador`,\n"
-                + "`certificado_idcertificacion`,\n"
-                + "`fecha_entrega`,\n"
+        String sql = "INSERT INTO `sistema_capacitacion`.`asistentes_certificados`\n"
+                + "(`asistentes_curso_idAsistente`,\n"
+                + "`certificado_idcertificado`,\n"
+                + "`fecha_certificacion`,\n"
                 + "`tipo_certificacion`)\n"
                 + "VALUES\n"
                 + "(?,?,?,?)";
@@ -1312,7 +1313,7 @@ public class CargarTabla {
             FileInputStream file = new FileInputStream(new File("Y:\\Capacitacion\\Benjamin\\certification.xlsx"));
             XSSFWorkbook wb = new XSSFWorkbook(file);
             //Hoja donde estan los datos
-            XSSFSheet hoja = wb.getSheetAt(0);
+            XSSFSheet hoja = wb.getSheetAt(1);
             int numFilas = 0;
 
             for (Row fila : hoja) {
@@ -1320,27 +1321,27 @@ public class CargarTabla {
                     numFilas++;
                 }
             }
-            System.out.println("Filas: " + numFilas);
-
+            
             // a inicia en 0 por que no hay encabezados
             // Nota: si se agregan encabezados el valor de a seria 1
-            for (int a = 1; a <= numFilas; a++) {
+            for (int a = 85; a <= numFilas; a++) {
                 Row fila = hoja.getRow(a);
                 //Fila con el nombre certificado
-                Cell cell = fila.getCell(16);
+                Cell cell = fila.getCell(13);
                 String nomCer = cell.getStringCellValue();
                 if (nomCer != null && !nomCer.isEmpty()) {
                     ps = con.prepareStatement(sql);
                     //Folio del trabajador
                     ps.setInt(1, (int) fila.getCell(0).getNumericCellValue());
                     int idCer = Integer.parseInt(
-                            QueryFuctions.CapturaCondicional("certificado", "idcertificacion", "nombre_certificacion", nomCer));
+                            QueryFuctions.CapturaCondicional(
+                                    "certificado", "idcertificado", "nombre_certificado", nomCer));
                     ps.setInt(2, (int) idCer);
                     //Fecha de certificacion
-                    Cell cell2 = fila.getCell(15);
+                    Cell cell2 = fila.getCell(12);
                     ps.setString(3, DateTools.ExceltoMySQLfromCell(cell2));
                     //Tipo de la certificacion
-                    ps.setString(4, fila.getCell(17).getStringCellValue());
+                    ps.setString(4, fila.getCell(14).getStringCellValue());
                     System.out.println(ps);
                     ps.execute();
                 }

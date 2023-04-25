@@ -62,7 +62,8 @@ public class CtrlEditarHistorialCurso implements ActionListener {
             mod.setFecha_inicio(fecha_inicio);
             String fecha_estiamda = ((JTextField) frm.dc_estimado.getDateEditor().getUiComponent()).getText();
             mod.setFecha_estimada(fecha_estiamda);
-//            mod.setTiempo_estimado(Double.parseDouble(frm.txt_asistentes.getText()));
+            mod.setTiempo_estimado(Double.parseDouble(frm.txt_duracion.getText()));
+            mod.setAsistentes_estimados(Integer.parseInt(frm.txt_asistentes.getText()));
             if (modC.agregar(mod)) {
                 JOptionPane.showMessageDialog(frm, "Registro exitoso del Curso");
                 frm.dispose();
@@ -84,13 +85,13 @@ public class CtrlEditarHistorialCurso implements ActionListener {
             mod.setFecha_estimada(fecha_estimada);
             mod.setTiempo_estimado(Double.parseDouble(frm.txt_duracion.getText()));
             mod.setAsistentes_estimados(Integer.parseInt(frm.txt_asistentes.getText()));
-            System.out.println(mod.getTiempo_estimado() + " " + mod.getAsistentes_estimados());
+//            System.out.println(mod.getTiempo_estimado() + " " + mod.getAsistentes_estimados());
             if (modC.actualizar(mod)) {
                 JOptionPane.showMessageDialog(frm, "Curso modificado con exito");
                 frm.dispose();
                 frmA.txt_total.setText("No.Cursos: "
                         + QueryFuctions.CapturaSimple("historial_curso", "COUNT(*)"));
-                DesignTabla.designHistorialCurso(frmA, idCurso);
+//                CtrlCapacitacionCertificados.DatosCurso(frmA, idCurso);
             }
         }
 
@@ -110,7 +111,7 @@ public class CtrlEditarHistorialCurso implements ActionListener {
 
             // Obtener la fecha seleccionada si se presionó el botón "OK"
             if (option == JOptionPane.OK_OPTION) {
-                System.out.println("Hola: "+dateChooser.getDate());
+                System.out.println("Hola: " + dateChooser.getDate());
                 mod.setIdHistorialCurso(Integer.parseInt(folio));
                 Date selectedDate = dateChooser.getDate();
                 String fecha_cierre = DateTools.MySQLtoString(selectedDate);

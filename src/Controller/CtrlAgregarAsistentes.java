@@ -61,12 +61,13 @@ public class CtrlAgregarAsistentes implements ActionListener, KeyListener {
                 rows.add(ac);
             }
 
-            if (modC.registrarTrabajador(idCurso,idHistorial, rows)) {
+            if (modC.registrarTrabajador(idCurso, idHistorial, rows)) {
                 JOptionPane.showMessageDialog(null, "Trabajador(es) agregados al curso");
                 int Curso = Integer.parseInt(frmA.JTable_HistorialCurso.getValueAt(
                         frmA.JTable_HistorialCurso.getSelectedRow(), 0).toString());
                 DesignTabla.designAsistentesCurso(frmA, Curso);
                 DesignTabla.designAsistentesTrabajadores(frm, idHistorial);
+                CtrlCapacitacionCertificados.DatosCurso(frmA, Integer.parseInt(idHistorial));
             } else {
                 JOptionPane.showMessageDialog(null, "Error al guardar");
             }
@@ -93,19 +94,21 @@ public class CtrlAgregarAsistentes implements ActionListener, KeyListener {
                         frmA.JTable_HistorialCurso.getSelectedRow(), 0).toString());
                 DesignTabla.designAsistentesCurso(frmA, Curso);
                 DesignTabla.designAsistentesSupervisores(frm, idHistorial);
+                CtrlCapacitacionCertificados.DatosCurso(frmA, Integer.parseInt(idHistorial));
             } else {
                 JOptionPane.showMessageDialog(null, "Error al guardar");
             }
         }
-        
-        if(e.getSource() == frm.btn_agregar_otros){
+
+        if (e.getSource() == frm.btn_agregar_otros) {
             mod.setNombre(frm.txt_nombre.getText());
             mod.setPuesto(frm.txt_puesto.getText());
-            if(modC.registrarOtros(idHistorial, mod)){
+            if (modC.registrarOtros(idHistorial, mod)) {
                 JOptionPane.showMessageDialog(null, "Asistentes agregado al curso");
                 int Curso = Integer.parseInt(frmA.JTable_HistorialCurso.getValueAt(
                         frmA.JTable_HistorialCurso.getSelectedRow(), 0).toString());
                 DesignTabla.designAsistentesCurso(frmA, Curso);
+                CtrlCapacitacionCertificados.DatosCurso(frmA, Integer.parseInt(idHistorial));
             }
         }
 

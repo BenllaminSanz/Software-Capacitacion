@@ -11,7 +11,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-public class Desing_PDF {
+public class DesingPDF_LBU {
 
     public static PdfPTable encabezadoTrabajador() {
         PdfPTable tabla = new PdfPTable(new float[]{0.5F, 1.1F, 0.5F});

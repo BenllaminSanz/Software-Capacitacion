@@ -1,6 +1,6 @@
 package Controller;
 
-import Documents.GeneratorPDF;
+import Documents.GeneratorPDF_LBU;
 import Model.Trabajador;
 import Subviews.IFrmVentanaFecha;
 import com.toedter.calendar.JMonthChooser;
@@ -57,25 +57,17 @@ public class CtrlListaTrabajadores implements ActionListener {
 
             mod.setFecha_Antiguedad(fecha);
 
-            try {
-                if (GeneratorPDF.Nuevos_Trabajadores(mod)) {
-
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar");
-                }
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlListaTrabajadores.class.getName()).log(Level.SEVERE, null, ex);
+            if (GeneratorPDF_LBU.Nuevos_Trabajadores(mod)) {
+                
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al generar");
             }
         } else if (e.getSource() == frm.btn_aceptar && title.equals("Listar Bajas de Trabajadores")) {
             LocalDate fecha = obtenerFechaDesdeJMonthChooser(frm.dc_Mes);
-            try {
-                if (GeneratorPDF.Bajas_Trabajadores(fecha)) {
-                    JOptionPane.showMessageDialog(null, "Archivo Bajas generado correctamente");
-                } else {
-                    JOptionPane.showMessageDialog(null, "Error al generar");
-                }
-            } catch (ParseException ex) {
-                Logger.getLogger(CtrlListaTrabajadores.class.getName()).log(Level.SEVERE, null, ex);
+            if (GeneratorPDF_LBU.Bajas_Trabajadores(fecha)) {
+                JOptionPane.showMessageDialog(null, "Archivo Bajas generado correctamente");
+            } else {
+                JOptionPane.showMessageDialog(null, "Error al generar");
             }
         }
     }

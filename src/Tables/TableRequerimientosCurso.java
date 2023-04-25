@@ -8,7 +8,7 @@ import javax.swing.table.AbstractTableModel;
 public class TableRequerimientosCurso extends AbstractTableModel {
 
     private List<RequerimientosCurso> cap = new ArrayList<>();
-    private final String[] columnas = {"ID","Requerimientos"};
+    private final String[] columnas = {"ID", "Requerimiento", "Descripción"};
 
     public TableRequerimientosCurso(List<RequerimientosCurso> cap) {
         this.cap = cap;
@@ -36,6 +36,8 @@ public class TableRequerimientosCurso extends AbstractTableModel {
                 return cap.get(rowIndex).getIdRequerimiento();
             case 1:
                 return cap.get(rowIndex).getNombre_requerimiento();
+            case 2:
+                return cap.get(rowIndex).getDescp_requerimiento();
         }
         return null;
     }

@@ -288,9 +288,9 @@ public class CtrlTrabajador implements ActionListener, KeyListener, MouseListene
         //
         if (e.getSource() == frmTrabajador.ItemModificarS) {
             limpiarRBSupervisor();
-            String folio = frmTrabajador.jTable_Supervisores.getValueAt(
+            String nombreS = frmTrabajador.jTable_Supervisores.getValueAt(
                     frmTrabajador.jTable_Supervisores.getSelectedRow(), 0).toString();
-            modSupervisor.setNombre_supervisor(folio);
+            modSupervisor.setNombre_supervisor(nombreS);
             List<Supervisor> supervisoresEncontrados = conSupervisor.buscar(modSupervisor);
             for (Supervisor supervisor : supervisoresEncontrados) {
                 frmTrabajador.txt_NombreSupervisor.setText(supervisor.getNombre_supervisor());

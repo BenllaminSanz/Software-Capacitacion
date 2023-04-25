@@ -17,7 +17,7 @@ public class ConsultasAsistentesCurso extends Conexion {
 
         String sql = "INSERT INTO `sistema_capacitacion`.`asistentes_curso`\n"
                 + "(`idHistorial_Curso`,\n"
-                + "`asistente_id`,\n"
+                + "`idAsistentes_curso`,\n"
                 + "`nombre_asistente`,\n"
                 + "`asistente_type`)\n"
                 + "VALUES\n"
@@ -31,7 +31,6 @@ public class ConsultasAsistentesCurso extends Conexion {
 
         try {
             for (AsistenteCurso value : tbr) {
-
                 ps = con.prepareStatement(sql);
                 ps.setInt(1, Integer.parseInt(idHistorial));
                 ps.setString(2, value.getId());
@@ -46,7 +45,7 @@ public class ConsultasAsistentesCurso extends Conexion {
                 ps = con.prepareStatement(sql2);
                 ps.setString(1, value.getId());
                 ps.execute();
-                
+
                 ps = con.prepareStatement(sql3);
                 ps.setInt(1, Integer.parseInt(idCurso));
                 ps.execute();
@@ -73,7 +72,7 @@ public class ConsultasAsistentesCurso extends Conexion {
 
         String sql = "INSERT INTO `sistema_capacitacion`.`asistentes_curso`\n"
                 + "(`idHistorial_Curso`,\n"
-                + "`asistente_id`,\n"
+                + "`idAsistentes_curso`,\n"
                 + "`nombre_asistente`,\n"
                 + "`asistente_type`)\n"
                 + "VALUES\n"
@@ -131,30 +130,18 @@ public class ConsultasAsistentesCurso extends Conexion {
         }
     }
 
-    public boolean eliminar(String idHistorial, String idTrabajador, String idasistente) {
+    public boolean eliminar(String idHistorial, String idAsistente) {
         PreparedStatement ps = null;
         Connection con = getConnection();
         try {
-            if (idasistente == null) {
-                String sql = "DELETE FROM `sistema_capacitacion`.`asistentes_curso`\n"
-                        + "WHERE idHistorial_Curso=? AND nombre_asistente=?;";
+            String sql = "DELETE FROM `sistema_capacitacion`.`asistentes_curso`\n"
+                    + "WHERE idHistorial_Curso=? AND idAsistentes_curso=?;";
 
-                ps = con.prepareStatement(sql);
-                ps.setInt(1, Integer.parseInt(idHistorial));
-                ps.setString(2, idTrabajador);
-                ps.execute();
-                return true;
-            } else {
-                String sql = "DELETE FROM `sistema_capacitacion`.`asistentes_curso`\n"
-                        + "WHERE idHistorial_Curso=? AND nombre_asistente=? AND asistente_id = ?;";
-
-                ps = con.prepareStatement(sql);
-                ps.setInt(1, Integer.parseInt(idHistorial));
-                ps.setString(2, idTrabajador);
-                ps.setString(3, idasistente);
-                ps.execute();
-                return true;
-            }
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, Integer.parseInt(idHistorial));
+            ps.setString(2, idAsistente);
+            ps.execute();
+            return true;
         } catch (SQLException ex) {
             Logger.getLogger(ConsultasAsistentesCurso.class.getName()).log(Level.SEVERE, null, ex);
             return false;
