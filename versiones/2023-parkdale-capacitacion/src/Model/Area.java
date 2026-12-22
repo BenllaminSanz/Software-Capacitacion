@@ -1,0 +1,25 @@
+//Modelo de la Tabla Area
+package Model;
+
+public class Area {
+    private int idArea; 
+    private String Nombre_Area; 
+
+    public int getIdArea() {
+        return idArea;
+    }
+
+    public void setIdArea(int idArea) {
+        this.idArea = idArea;
+    }
+
+    public String getNombre_Area() {
+        return Nombre_Area;
+    }
+
+    public void setNombre_Area(String Nombre_Area) {
+        this.Nombre_Area = Nombre_Area;
+    }
+    
+    
+}

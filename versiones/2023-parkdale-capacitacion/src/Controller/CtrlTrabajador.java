@@ -1,0 +1,255 @@
+//Controlador de la vista Trabajador
+//Recibe la estructura grafica de la vista Trabajador
+/*Esta pantalla da una muestra genreal de los trabajares y sus datos,
+permite acceder a los mismos y modificarlos, asi como hacer consultas la base
+de datos de los trabajadores, asi como facilitar herramientas para adminitar de
+manera eficiente estos datos*/
+package Controller;
+
+import Funtions.ViewTools;
+import Funtions.TextPrompt;
+import Model.Bajas;
+import Model.ConsultasBaja;
+import Model.ConsultasTrabajador;
+import Model.Trabajador;
+import View.FrmAdministrador;
+import Subviews.IFrmEditarTrabajador;
+import Subviews.IFrmVentanaFechaListaTrabajador;
+import Tables.CargarTabla;
+import View.IFrmTrabajador;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.io.File;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.text.ParseException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
+
+public class CtrlTrabajador implements ActionListener, KeyListener {
+
+    private final Trabajador mod;
+    private final ConsultasTrabajador modC;
+    private final Bajas mod2;
+    private final ConsultasBaja modC2;
+    private final IFrmTrabajador frm;
+
+    private final FrmAdministrador frmA;
+    private final JFileChooser jf = new JFileChooser();
+    private File archivo;
+
+    private final FileNameExtensionFilter filter = new FileNameExtensionFilter(
+            "Archivo Excel", "xlsx", "xls");
+
+    //Relacionamos el controlador con la vista
+    public CtrlTrabajador(Trabajador mod, ConsultasTrabajador modC,
+            Bajas mod2, ConsultasBaja modC2, IFrmTrabajador frm, FrmAdministrador frmA) {
+        this.mod = mod;
+        this.modC = modC;
+        this.mod2 = mod2;
+        this.modC2 = modC2;
+        this.frm = frm;
+        this.frmA = frmA;
+        this.frm.btn_AgregarTrabajador.addActionListener(this);
+        this.frm.btn_RefreshTabla.addActionListener(this);
+        this.frm.Item_NuevoTrabajador.addActionListener(this);
+        this.frm.Item_TrabajadoresExcel.addActionListener(this);
+        this.frm.ItemAgregar.addActionListener(this);
+        this.frm.ItemModificar.addActionListener(this);
+        this.frm.ItemEliminar.addActionListener(this);
+        this.frm.Item_Lista_Nuevos_Tbr.addActionListener(this);
+        this.frm.ItemEliminar_Baja.addActionListener(this);
+        this.frm.ItemRestaurar.addActionListener(this);
+        this.frm.txtf_buscar.addKeyListener(this);
+    }
+
+    //Funcion de inicio
+    public void iniciar() throws ParseException {
+        CargarTabla.disignTrabajador(frm);
+        CargarTabla.disignBajas(frm);
+        setPlaceholderText();
+        setWindowProperties();
+        frm.txt_total.setText(String.valueOf(frm.jTable_Trabajadores.getRowCount()));
+    }
+
+    private void setPlaceholderText() {
+        TextPrompt placeholder1 = new TextPrompt("Folio/Nombre", frm.txtf_buscar);
+    }
+
+    private void setWindowProperties() {
+        frm.setResizable(false);
+        frm.setTitle("Trabajadores en Nomina");
+        frm.txt_total.setText(String.valueOf(frm.jTable_Trabajadores.getRowCount()));
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        //Botones "Agregar Trabajador"
+        if (e.getSource() == frm.btn_AgregarTrabajador || e.getSource() == frm.ItemAgregar
+                || e.getSource() == frm.Item_NuevoTrabajador) {
+
+            try {
+                IFrmEditarTrabajador frmT = new IFrmEditarTrabajador();
+                //Llamada al Controlador de trabajador
+                String txtBoton = "Guardar";
+                CtrlEditarTrabajador ctrl = new CtrlEditarTrabajador(mod, modC, frmT, txtBoton, null);
+                ctrl.iniciar();
+
+                ViewTools.Centrar(frmA, frmT);
+            } catch (SQLException ex) {
+                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+//      Refrescar la lista de trabajadores
+        if (e.getSource() == frm.btn_RefreshTabla) {
+            try {
+                actualizar();
+            } catch (ParseException ex) {
+                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+//        Cargar Trabajadores desde archivo Excel
+        if (e.getSource() == frm.Item_TrabajadoresExcel) {
+            jf.setFileFilter(filter);
+            int select = jf.showOpenDialog(frm);
+
+            if (select == JFileChooser.APPROVE_OPTION) {
+                archivo = jf.getSelectedFile();
+                String ruta = archivo.getAbsolutePath();
+                try {
+                    if (modC.cargarExcel(ruta)) {
+                        int registros = modC.registros;
+                        JOptionPane.showMessageDialog(null,
+                                "Carga de exitosa, " + registros + " registros nuevos.");
+                        actualizar();
+                    }
+                } catch (IOException | SQLException | ParseException | InvalidFormatException ex) {
+                    JOptionPane.showMessageDialog(null, "Error al cargar archivo: " + ex);
+                }
+            }
+        }
+
+        //Abre la ventana para modificar el trabajador seleccionado
+        if (e.getSource() == frm.ItemModificar) {
+            try {
+                String folio = frm.jTable_Trabajadores.getValueAt(
+                        frm.jTable_Trabajadores.getSelectedRow(), 0).toString();
+
+                System.out.println(folio);
+
+                IFrmEditarTrabajador frmT = new IFrmEditarTrabajador();
+                //Llamada al Controlador de trabajador
+                String txtBoton = "Actualizar";
+                CtrlEditarTrabajador ctrl = new CtrlEditarTrabajador(mod, modC, frmT, txtBoton, folio);
+                ctrl.iniciar();
+
+                ViewTools.Centrar(frmA, frmT);
+            } catch (SQLException ex) {
+                Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+
+        //Elimina un trabajador seleccionado en la tabla
+        if (e.getSource() == frm.ItemEliminar) {
+            String folio = frm.jTable_Trabajadores.getValueAt(
+                    frm.jTable_Trabajadores.getSelectedRow(), 0).toString();
+
+            mod.setFolio_Trabajador(folio);
+
+            int i = JOptionPane.showConfirmDialog(null, "¿Seguro de Eliminar este Trabajador?");
+
+            if (i == 0) {
+                if (modC.eliminar(mod)) {
+                    JOptionPane.showMessageDialog(null, "Registro Eliminado");
+                    try {
+                        actualizar();
+                    } catch (ParseException ex) {
+                        Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al eliminar");
+                }
+            } else if (i == 1) {
+            }
+        }
+
+        //Elimina un trabajador seleccionado en la tabla
+        if (e.getSource() == frm.ItemEliminar_Baja) {
+            String folio = frm.jTable1.getValueAt(
+                    frm.jTable1.getSelectedRow(), 0).toString();
+
+            mod2.setFolio_Trabajador(folio);
+
+            int i = JOptionPane.showConfirmDialog(null, "¿Seguro de Eliminar este Trabajador permanentemente?");
+
+            if (i == 0) {
+                if (modC2.eliminar(mod2)) {
+                    JOptionPane.showMessageDialog(null, "Registro Eliminado Permanentemente");
+                    try {
+                        actualizar_bajas();
+                    } catch (ParseException ex) {
+                        Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error al eliminar");
+                }
+            } else if (i == 1) {
+            }
+        }
+
+        //
+        if (e.getSource() == frm.Item_Lista_Nuevos_Tbr) {
+            IFrmVentanaFechaListaTrabajador frmT = new IFrmVentanaFechaListaTrabajador();
+            CtrlListaNuevosTrabajadores ctrl = new CtrlListaNuevosTrabajadores(mod, frmT);
+            ctrl.iniciar();
+
+            ViewTools.Centrar(frmA, frmT);
+        }
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        if (e.getSource() == frm.txtf_buscar) {
+            String texto = frm.txtf_buscar.getText();
+            if (texto.equals("")) {
+                try {
+                    CargarTabla.disignTrabajador(frm);
+                } catch (ParseException ex) {
+                    Logger.getLogger(CtrlTrabajador.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            } else {
+                CargarTabla.disignTrabajadorB(frm, texto);
+            }
+        }
+    }
+
+    public void limpiar() {
+        frm.txtf_buscar.setText(null);
+    }
+
+    public void actualizar() throws ParseException {
+        CargarTabla.disignTrabajador(frm);
+        frm.txt_total.setText(String.valueOf(frm.jTable_Trabajadores.getRowCount()));
+        limpiar();
+    }
+
+    public void actualizar_bajas() throws ParseException {
+        CargarTabla.disignBajas(frm);
+    }
+}
